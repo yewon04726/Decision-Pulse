@@ -46,7 +46,7 @@ def _reading(name, value, unit="users", source="sqlite:users"):
 
 class RegistryTest(unittest.TestCase):
     def test_existing_metrics_stay_connected(self):
-        self.assertEqual(KNOWN_METRICS, ["user_count", "search_api_p95_ms", "server_count", "ci_run_count", "ci_failure_count"])
+        self.assertEqual(KNOWN_METRICS, ["user_count", "search_api_p95_ms", "server_count", "ci_failure_rate", "ci_duration_minutes"])
         for name in KNOWN_METRICS[:3]:
             self.assertEqual(metric_registry.get(name).resolver, "check_metric")
         for name in KNOWN_METRICS[3:]:  # 프로젝트에 GitHub 저장소를 연결해야 값이 나온다

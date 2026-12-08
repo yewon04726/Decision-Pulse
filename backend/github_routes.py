@@ -33,8 +33,9 @@ async def github_connection(project_id: int):
     if link is None:
         return GitHubConnection(token=gh.has_token())
     try:
-        found = await gh.read_metrics(link.repo, list(gh.METRICS))
-        return GitHubConnection(token=gh.has_token(), link=link, metrics=list(found.values()))
+        found = await gh.read_metrics(link.repo)
+        empty = None if found else f"최근 {gh.WINDOW_DAYS}일 동안 끝난 CI 실행이 없습니다."
+        return GitHubConnection(token=gh.has_token(), link=link, metrics=list(found.values()), error=empty)
     except gh.GitHubError as e:
         return GitHubConnection(token=gh.has_token(), link=link, error=str(e))
 

@@ -242,3 +242,110 @@ class LongDocumentTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GroundingTest(unittest.TestCase):
+    """원문에 근거가 하나도 없는 후보는 만들지 않는다 (작은 모델이 프롬프트 예시를 그대로 내놓는 경우)"""
+
+    def _extract(self, content: str, items: list[dict]):
+        async def fake_call(llm, messages, schema, name, temperature):
+            if name == "decision_line":
+                return {"line": 0}  # 원문에 결정 줄 없음
+            return {"items": items}
+
+        original = extraction._call_llm
+        extraction._call_llm = fake_call
+        try:
+            return asyncio.run(extraction.extract(content, KNOWN_METRICS, provider="local"))
+        finally:
+            extraction._call_llm = original
+
+    def test_hallucinated_example_is_not_a_candidate(self):
+        content = "숨트립 개요\n서비스명: 숨트립\n한국관광공사 API로 숨은 여행지를 랜덤 추천한다."
+        hallucinated = item("MVP에서는 Kafka를 도입하지 않는다.", ["MVP에서는 Kafka를 도입하지 않는다."],
+                            condition="트래픽이 10,000 이상 발생하면 Kafka 도입을 다시 검토한다.")
+        drafts, warnings = self._extract(content, [hallucinated])
+        self.assertEqual(drafts, [])
+        self.assertTrue(any("candidate skipped" in w for w in warnings))
+
+    def test_grounded_decision_is_kept(self):
+        line = "PM 지현: 캐시는 인메모리 LRU로 가기로 했습니다."
+        drafts, _ = self._extract(line, [item("캐시는 인메모리 LRU로 가기로 했습니다.", [line])])
+        self.assertEqual(len(drafts), 1)
+
+
+class ProvisionalDecisionTest(unittest.TestCase):
+    """개발 문서의 '지금은 임시값/보류 + 추후 교체'를 잠정 결정으로 잡는다 (LLM 호출 없음, 원문 그대로)"""
+
+    DOC = "\n".join([
+        "## 7단계: 스코어링",
+        "  지표 | 가중치 | 상태",
+        "  테마 매칭도 | 45% | 정상 반영",
+        "  혼잡도(관광 수요 강도) | 15% | 미연동, 중립값(50점) 고정",
+        "  예산 매칭도 | 10% | 미연동, 중립값(50점) 고정",
+        "## 아직 미완성/추후 보강",
+        "- 관광 수요 강도 API 연동 → 혼잡도 지표 실제 데이터로 교체 필요",
+        "- 예산 매칭 — TourAPI에 가격 정보가 부족해 근사치 방식 검토 필요",
+        "- 지역(area_code) — 현재 호출 1회당 지역 1곳 랜덤 선택, 여러 지역을 섞는 방식은 API 호출량 문제로 보류. 추후 사용자가 직접 지역을 선택하는 화면과 연결 필요",
+    ])
+
+    def _find(self, content: str, items: list[dict] | None = None) -> list[dict]:
+        return extraction._provisional_items(extraction._units(content), items or [], [])
+
+    def test_scoring_doc_yields_three_grounded_decisions(self):
+        found = {it["decision"]: it for it in self._find(self.DOC)}
+        self.assertEqual(len(found), 3)
+        crowd = found["혼잡도(관광 수요 강도) | 15% | 미연동, 중립값(50점) 고정"]
+        self.assertEqual(crowd["review_condition"], "관광 수요 강도 API 연동 → 혼잡도 지표 실제 데이터로 교체 필요")
+        budget = found["예산 매칭도 | 10% | 미연동, 중립값(50점) 고정"]
+        self.assertIn("근사치 방식 검토 필요", budget["review_condition"])
+        region = found["지역(area_code) — 현재 호출 1회당 지역 1곳 랜덤 선택, 여러 지역을 섞는 방식은 API 호출량 문제로 보류"]
+        self.assertEqual(region["review_condition"], "추후 사용자가 직접 지역을 선택하는 화면과 연결 필요")
+        self.assertEqual(region["rationale"], "여러 지역을 섞는 방식은 API 호출량 문제로 보류")
+        for it in found.values():
+            self.assertEqual(it["preset_trigger"]["type"], "manual")
+            for text in [it["decision"], it["review_condition"], it["rationale"], *it["evidence"]]:
+                if text:
+                    self.assertTrue(extraction.evidence_in_source(text, self.DOC), text)
+
+    def test_todo_alone_is_not_a_decision(self):
+        content = "## 추후 보강\n- 관광 수요 강도 API 연동 → 혼잡도 지표 실제 데이터로 교체 필요\n- 로그인 화면 디자인 검토 필요"
+        self.assertEqual(self._find(content), [])
+
+    def test_status_without_followup_is_not_a_decision(self):
+        content = "  혼잡도 | 15% | 미연동, 중립값(50점) 고정\n  예산 매칭도 | 10% | 정상 반영"
+        self.assertEqual(self._find(content), [])
+
+    def test_ambiguous_pairing_is_skipped(self):
+        content = "\n".join([
+            "  혼잡도 지표 | 15% | 미연동, 중립값(50점) 고정",
+            "  예산 지표 | 10% | 미연동, 중립값(50점) 고정",
+            "## 추후 보강",
+            "- 지표 데이터 교체 필요",  # 두 상태 줄 모두와 맞음 → 어느 결정의 조건인지 모름
+        ])
+        self.assertEqual(self._find(content), [])
+
+    def test_existing_llm_item_is_not_duplicated(self):
+        line = "- 지역(area_code) — 현재 호출 1회당 지역 1곳 랜덤 선택, 여러 지역을 섞는 방식은 API 호출량 문제로 보류. 추후 사용자가 직접 지역을 선택하는 화면과 연결 필요"
+        existing = [item("현재 호출 1회당 지역 1곳 랜덤 선택", [line])]
+        self.assertEqual(self._find(line, existing), [])
+
+    def test_extract_adds_provisional_with_manual_trigger_without_stage2(self):
+        calls: list[str] = []
+
+        async def fake_call(llm, messages, schema, name, temperature):
+            calls.append(name)
+            if name == "decision_line":
+                return {"line": 0}
+            return {"items": []}
+
+        original = extraction._call_llm
+        extraction._call_llm = fake_call
+        try:
+            drafts, warnings = asyncio.run(extraction.extract(self.DOC, KNOWN_METRICS, provider="local"))
+        finally:
+            extraction._call_llm = original
+        self.assertEqual(len(drafts), 3)
+        self.assertTrue(all(d["review_trigger"]["type"] == "manual" and d["evidence_in_source"] for d in drafts))
+        self.assertNotIn("review_trigger", calls)  # 조건은 원문 그대로 manual (모델 구조화 없음)
+        self.assertEqual(sum(extraction.PROVISIONAL_WARNING in w for w in warnings), 3)

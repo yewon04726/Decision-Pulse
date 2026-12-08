@@ -597,7 +597,7 @@ function NotionForm({ projectId, onBusy, onClose }: { projectId: number; onBusy:
           className={cn(inputCls, "font-mono text-xs")}
           disabled={importing}
         />
-        <Button type="submit" disabled={importing || !link.trim()}>
+        <Button type="submit" disabled={importing || !link.trim()} className="shrink-0 whitespace-nowrap">
           {importing ? <Loader2 className="size-4 animate-spin" /> : null}
           가져오기
         </Button>

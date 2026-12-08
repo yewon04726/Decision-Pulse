@@ -450,6 +450,111 @@ def _apply_title_fallback(items: list[dict], content: str, warnings: list[str]) 
     return count
 
 
+# ---------------------------------------------------------------- 잠정 결정 ("지금은 임시값, 추후 교체")
+# 개발 문서는 현재 상태("미연동, 중립값(50점) 고정")와 할 일("~연동 → 교체 필요")을 따로 적는 경우가 많다.
+# 할 일 자체는 결정이 아니지만, 현재 상태는 '교체할 때까지 이렇게 둔다'는 결정이고 할 일은 그 재검토 조건이다.
+# 7B 모델이 자주 놓치므로 코드로 찾는다. 결정/이유/조건 모두 원문 그대로 쓰고(추론 없음),
+# 조건은 사건이라 자동 판정하지 않고 사람이 확인하는 manual로 둔다.
+
+PROVISIONAL_WARNING = "provisional decision added from source (rule)"
+_PROVISIONAL_STATUS = re.compile(r"미연동|미구현|미적용|중립값|임시값|임시\s*처리|더미\s*데이터|하드코딩|목업", re.I)
+_CURRENT = re.compile(r"(?:^|\s)(?:현재|지금은?|당분간|우선|일단)\s")
+_HOLD = re.compile(r"보류|고정|유지|대체|만\s*(?:사용|지원|선택|허용)")
+_LATER = re.compile(r"(?:^|(?<=[.,;])\s*|\s)(?:추후|나중에|향후)\s")
+_FOLLOWUP = re.compile(r"(?:교체|연동|연결|보강|적용|검토|구현|대체|개선)\s*(?:이|가)?\s*필요|→|->")
+_TODO_HEADING = re.compile(r"미완성|추후|보강|TODO|할\s*일|남은\s*(?:작업|일)|향후|개선\s*예정", re.I)
+_REASON_CLAUSE = re.compile(r"때문|문제로|이유로|위해|므로")
+_SUBJECT_SPLIT = re.compile(r"\s*(?:\||—|–|\s-\s|:)\s*")
+_KEYWORD = re.compile(r"[가-힣A-Za-z]{2,}")
+
+
+def _subject(text: str) -> str:
+    """'혼잡도(관광 수요 강도) | 15% | …' / '지역(area_code) — …' → 앞 칸 (짧을 때만)"""
+    head = _SUBJECT_SPLIT.split(text, maxsplit=1)[0].strip()
+    return head if head != text.strip() and len(head) <= 25 else ""
+
+
+def _subject_keywords(subject: str) -> set[str]:
+    words = set(_KEYWORD.findall(subject))
+    words |= {w[:-1] for w in words if len(w) > 2 and w.endswith("도")}  # 매칭도 → 매칭
+    return words
+
+
+def _provisional_item(decision: str, condition: str, evidence: list[str], rationale: str = "") -> dict:
+    subject = _subject(decision)
+    return {
+        "topic": "general",
+        "title": f"{subject} 잠정 결정" if subject else decision.rstrip("."),
+        "decision": decision,
+        "rationale": rationale,
+        "assumptions": [],
+        "evidence": evidence,
+        "review_condition": condition,
+        "status": "confirmed",
+        "preset_trigger": _manual(condition),
+    }
+
+
+def _provisional_items(units: list[str], items: list[dict], warnings: list[str]) -> list[dict]:
+    """원문에서 잠정 결정을 찾는다. 이미 추출된 항목과 겹치면 만들지 않는다.
+
+    A. 한 줄 안: "현재 ~, ~는 ~문제로 보류. 추후 ~ 연결 필요" → 결정 = 추후 앞, 조건 = 추후부터
+    B. 두 줄 짝: 상태 줄("혼잡도 | 15% | 미연동, 중립값(50점) 고정") + 할 일 줄("관광 수요 강도 API 연동 → 혼잡도 … 교체 필요")
+       주제어가 서로 하나씩만 맞을 때만 짝짓는다 (모호하면 만들지 않음)
+    """
+    found: list[dict] = []
+    used: set[int] = set()
+    in_todo = [False] * len(units)
+    section_todo = False
+    for i, u in enumerate(units):
+        if _HEADING.match(u):
+            section_todo = bool(_TODO_HEADING.search(u))
+        in_todo[i] = section_todo
+
+    for i, u in enumerate(units):  # A
+        text = _strip_prefix(u)
+        m = _LATER.search(text)
+        if not m:
+            continue
+        head, tail = text[: m.start()].strip(" ,.;"), text[m.start():].strip(" ,.;")
+        if not (_CURRENT.search(head) and _HOLD.search(head) and tail):
+            continue
+        reason = next((c.strip() for c in head.split(",") if _REASON_CLAUSE.search(c)), "")
+        found.append(_provisional_item(head, tail, [u], reason))
+        used.add(i)
+
+    status = [
+        i for i, u in enumerate(units)
+        if i not in used and not in_todo[i] and not _HEADING.match(u)
+        and _PROVISIONAL_STATUS.search(u) and _subject(_strip_prefix(u))
+    ]
+    todos = [
+        i for i, u in enumerate(units)
+        if i not in used and i not in status and not _HEADING.match(u)
+        and (in_todo[i] or _FOLLOWUP.search(u)) and re.search(r"필요|→|->|예정", u)
+    ]
+    keys = {i: _subject_keywords(_subject(_strip_prefix(units[i]))) for i in status}
+
+    def partners(t: int) -> list[int]:
+        return [s for s in status if any(k in units[t] for k in keys[s])]
+
+    for s in status:  # B
+        matches = [t for t in todos if s in partners(t)]
+        if len(matches) != 1 or len(partners(matches[0])) != 1:
+            continue
+        t = matches[0]
+        found.append(_provisional_item(_strip_prefix(units[s]), _strip_prefix(units[t]), [units[s], units[t]]))
+
+    existing = [x for it in items for x in [it["decision"], *it["evidence"]]]
+    out = []
+    for it in found:
+        if any(_overlaps(e, x) for e in it["evidence"] for x in existing):
+            continue
+        warnings.append(f"{PROVISIONAL_WARNING} [{it['title'][:60]}]")
+        out.append(it)
+    return out
+
+
 # ---------------------------------------------------------------- LLM 호출
 
 
@@ -1360,10 +1465,16 @@ async def extract(
                 if not evidence_in_source(item["decision"], content) and not _has_decision_evidence(item):
                     await _anchor_decision(llm, item, content, units)
         _link_conditions(items, dropped, content, warnings)
+        items += _provisional_items(units, items, warnings)
         drafts = []
         for item in items:
-            trigger = None
-            if item["review_condition"]:
+            # 근거 문장이 하나도 원문에 없고 결정 문장도 원문에 없으면 모델이 지어낸 것으로 보고 후보로 만들지 않는다
+            # (예: 결정이 없는 문서에서 7B 모델이 프롬프트 예시 "MVP Kafka 미도입"을 그대로 내놓은 경우)
+            if not item["evidence"] and not evidence_in_source(item["decision"], content):
+                warnings.append(f"no evidence in source (candidate skipped) [{_clean(item['title'] or item['decision'])[:80]}]")
+                continue
+            trigger = item.get("preset_trigger")
+            if trigger is None and item["review_condition"]:
                 trigger, notes = await _stage2(llm, item, allowed_metrics, content)
                 warnings += notes
             evidence = "\n".join(item["evidence"])  # DB 스키마 유지: 원문 문장들을 줄바꿈으로 구분해 저장

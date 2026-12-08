@@ -16,7 +16,7 @@ Telegram 알림: 새 ACTIVE → REVIEW_DUE 이벤트가 DB에 저장된 직후�
 
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import db
 from config import REVIEW_MONITOR_ENABLED, REVIEW_MONITOR_INTERVAL_SECONDS
@@ -45,6 +45,22 @@ STATUS = {
 }
 
 _DEFINITIVE = ("ACTIVE", "REVIEW_DUE")
+# 승인한 지 이 시간 안의 결정은 처음 확인에서 이미 조건을 넘었어도 알림을 만든다 (한 번만).
+# 그보다 오래된 결정의 첫 확인(모니터를 처음 켰을 때 등)은 기존처럼 기록만 한다 → 알림이 한꺼번에 쏟아지지 않음
+FRESH_APPROVAL_HOURS = 24
+
+
+def _fresh_unalerted(project_id: int) -> set[str]:
+    """최근 승인됐고 아직 REVIEW_DUE 이벤트가 한 번도 없는 결정 id (승인 시각 = candidates.resolved_at)"""
+    since = (datetime.now() - timedelta(hours=FRESH_APPROVAL_HOURS)).isoformat(timespec="seconds")
+    with db.connect() as conn:
+        rows = conn.execute(
+            """SELECT c.decision_id FROM candidates c
+               WHERE c.project_id = ? AND c.status = 'approved' AND c.decision_id IS NOT NULL AND c.resolved_at >= ?
+                 AND NOT EXISTS (SELECT 1 FROM review_events e WHERE e.decision_id = c.decision_id AND e.new_status = 'REVIEW_DUE')""",
+            (project_id, since),
+        ).fetchall()
+    return {r["decision_id"] for r in rows}
 
 
 def _monitored(decisions: list[Decision]) -> list[Decision]:
@@ -70,6 +86,7 @@ async def check_project(project) -> list[int]:
         return []
     found, errors = await resolve_metrics(project, trigger_metric_names(decisions))
     states = db.get_review_states(project.id)
+    fresh = _fresh_unalerted(project.id)
     created = []
     for decision in decisions:
         try:
@@ -92,6 +109,13 @@ async def check_project(project) -> list[int]:
                     "new_status": current,
                     "trigger": decision.review_trigger.model_dump(mode="json", exclude_none=True),
                 }
+            elif current == "REVIEW_DUE" and decision.id in fresh:
+                # 방금 승인한 결정이 승인 시점에 이미 조건을 넘음 → 전환과 같은 알림을 한 번 만든다
+                event = {
+                    "previous_status": "ACTIVE",
+                    "new_status": "REVIEW_DUE",
+                    "trigger": decision.review_trigger.model_dump(mode="json", exclude_none=True),
+                }
             event_id = db.record_review_check(
                 project.id, decision.id, current, new_baseline, observed, ev.error if ev else None, event
             )
@@ -103,8 +127,11 @@ async def check_project(project) -> list[int]:
                     await _notify_review_due(decision, view)
                 log.info(
                     "%s %s → %s (event #%s) | %s %s %s, observed %s=%s",
-                    decision.id, baseline, current, event_id, key, t.operator, t.threshold, key, value,
+                    decision.id, event["previous_status"] if baseline == current else baseline, current, event_id,
+                    key, t.operator, t.threshold, key, value,
                 )
+                if baseline == current:
+                    log.info("%s 승인 직후 이미 조건 충족 → 알림 1회", decision.id)
             elif prev is None:
                 log.info("%s baseline %s (%s=%s)", decision.id, current, key, value)
             elif current == "UNKNOWN" and prev["last_check_status"] != "UNKNOWN":

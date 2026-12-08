@@ -56,6 +56,7 @@ from notion_routes import router as notion_router
 import schedule_routes
 import project_routes
 import github_routes
+import decision_delete_routes
 from services.review import to_view, trigger_metric_names
 
 
@@ -89,6 +90,7 @@ app.include_router(notion_router)  # 노션 회의록 가져오기
 app.include_router(schedule_routes.router)  # 예정된 회의 일정 (Sources 캘린더)
 app.include_router(project_routes.router)  # 프로젝트 이름·설명 수정
 app.include_router(github_routes.router)  # GitHub 저장소 연결 (CI 지표)
+app.include_router(decision_delete_routes.router)  # 결정 삭제
 
 
 def _project(project_id: int) -> Project:

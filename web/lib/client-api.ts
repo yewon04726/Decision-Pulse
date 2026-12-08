@@ -353,3 +353,12 @@ export async function disconnectGitHub(projectId: number) {
   if (!res) throw new Error("backend(:8001)에 연결할 수 없습니다.");
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 }
+
+// ---------------------------------------------------------------- 결정 삭제 (되돌릴 수 없음)
+
+export function deleteDecision(projectId: number, decisionId: string) {
+  return request<{ decision_id: string; removed: Record<string, number>; knowledge: Record<string, string> }>(
+    "DELETE",
+    `/api/decisions/${encodeURIComponent(decisionId)}?project_id=${projectId}`,
+  );
+}

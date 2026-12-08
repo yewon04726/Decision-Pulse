@@ -10,6 +10,7 @@ import { TriggerGauge, V2TriggerView } from "@/components/decision/trigger-gauge
 import { METRIC_TOOL_COMMAND, ServiceAlert } from "@/components/layout/service-alert";
 import { DeepReviewPanel, type DeepReviewMode } from "@/components/review/deep-review-panel";
 import { ReviewMemoPanel } from "@/components/review/review-memo-panel";
+import { DeleteDecisionButton } from "@/components/decision/delete-decision-button";
 import { getDecision, getSources } from "@/lib/api";
 import { getCurrentProject } from "@/lib/project";
 import { formatMetricValue, formatNumber, formatReviewTrigger, formatTrigger, metricKey, metricLabel } from "@/lib/metrics";
@@ -99,6 +100,10 @@ async function DecisionDetail({ id }: { id: string }) {
                 <Sparkles className="size-4" />
                 Review Memo
               </ButtonLink>
+            )}
+            {/* 버전 이력이 있는 결정은 backend가 삭제를 막는다 → 버튼을 보이지 않는다 */}
+            {!decision.supersedes && !decision.superseded_by && (
+              <DeleteDecisionButton projectId={decision.project_id} decisionId={decision.id} />
             )}
           </>
         }

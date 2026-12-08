@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { connectGitHub, disconnectGitHub, getGitHubConnection } from "@/lib/client-api";
 import type { GitHubConnection } from "@/lib/types";
 
-const LABEL: Record<string, string> = { ci_run_count: "CI 실행", ci_failure_count: "CI 실패" };
+const LABEL: Record<string, string> = { ci_failure_rate: "CI 실패율", ci_duration_minutes: "CI 소요 시간" };
 
-/** 프로젝트에 GitHub 저장소 하나를 연결한다. 연결하면 최근 7일 CI 실행/실패 횟수가 재검토 조건 지표로 쓰인다 */
+/** 프로젝트에 GitHub 저장소 하나를 연결한다. 연결하면 최근 7일 CI 실패율 / 소요 시간이 재검토 조건 지표로 쓰인다 */
 export function GitHubConnect({ projectId }: { projectId: number }) {
   const [conn, setConn] = useState<GitHubConnection | null>(null);
   const [editing, setEditing] = useState(false);
@@ -69,7 +69,8 @@ export function GitHubConnect({ projectId }: { projectId: number }) {
             </a>
             {conn?.metrics.map((m) => (
               <span key={m.metric_name} className="text-sm text-ink-2">
-                {LABEL[m.metric_name] ?? m.metric_name} <b className="tabular-nums text-ink">{m.value}</b>회
+                {LABEL[m.metric_name] ?? m.metric_name} <b className="tabular-nums text-ink">{m.value}</b>
+                {m.unit === "%" ? "%" : ` ${m.unit}`}
               </span>
             ))}
             {conn?.metrics.length ? <span className="text-sm text-muted">최근 7일</span> : null}

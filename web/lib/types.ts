@@ -2,7 +2,7 @@
 // 저장되는 lifecycle 상태(DecisionLifecycle)와 metric으로 계산되는 표시 상태(DisplayStatus)를
 // 의도적으로 분리한다. (handoff §29: decision status와 metric state를 섞지 않는다)
 
-export type MetricName = "user_count" | "search_api_p95_ms" | "server_count" | "ci_run_count" | "ci_failure_count";
+export type MetricName = "user_count" | "search_api_p95_ms" | "server_count" | "ci_failure_rate" | "ci_duration_minutes";
 
 export type Operator = ">" | ">=" | "<" | "<=" | "==" | "!=";
 
@@ -642,7 +642,7 @@ export interface ScheduledMeeting {
   created_at: string;
 }
 
-// ---- GitHub 저장소 연결 (CI 지표: 최근 7일 Actions 실행 / 실패 횟수)
+// ---- GitHub 저장소 연결 (CI 지표: 최근 7일 Actions 실패율 / 소요 시간 중앙값)
 export interface GitHubConnection {
   /** backend .env에 GITHUB_TOKEN이 있는지 (값은 오지 않음) */
   token: boolean;

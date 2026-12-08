@@ -1,9 +1,11 @@
-"""GitHub Actions data source adapter — 프로젝트에 연결한 저장소의 최근 7일 CI 실행 / 실패 횟수.
+"""GitHub Actions data source adapter — 프로젝트에 연결한 저장소의 최근 7일 CI 실패율 / 소요 시간.
 
 - 프로젝트마다 저장소 하나(owner/repo)를 project_github_repos 테이블에 둔다 (CREATE TABLE IF NOT EXISTS, DB 스키마 버전과 독립).
 - 저장소가 없으면 not_connected (다른 프로젝트 값을 빌려오지 않는다).
 - GITHUB_TOKEN(.env)은 선택이다. 공개 저장소는 토큰 없이도 읽지만 시간당 60회 제한이 있어 결과를 CACHE_SECONDS 동안 재사용한다.
 - 읽기만 한다 (GET /repos/{repo}, GET /repos/{repo}/actions/runs).
+- 계산 대상은 최근 7일 끝난 run 중 success / failure만이다 (취소·건너뜀은 빼서 비율을 왜곡하지 않는다).
+  해당 run이 하나도 없으면 값을 0으로 만들지 않고 unavailable로 돌려준다 (판정 보류).
 """
 
 from __future__ import annotations
@@ -25,11 +27,12 @@ CACHE_SECONDS = 300
 WINDOW_DAYS = 7
 REPO_RE = re.compile(r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$")
 
-# 이 adapter가 읽는 지표 (metric_registry의 resolver="github_actions")
+# 이 adapter가 읽는 지표 (metric_registry의 resolver="github_actions") → 단위
 METRICS = {
-    "ci_run_count": ("회", None),  # 최근 7일 workflow run 수
-    "ci_failure_count": ("회", "failure"),  # 최근 7일 실패(conclusion=failure) run 수
+    "ci_failure_rate": "%",  # 최근 7일 (failure / (success + failure)) × 100
+    "ci_duration_minutes": "분",  # 최근 7일 run 소요 시간(시작 → 마지막 갱신)의 중앙값
 }
+MAX_PAGES = 3  # 7일에 300회 넘는 run은 앞의 300개로 계산
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS project_github_repos (
@@ -140,34 +143,51 @@ async def check_repo(repo: str, client: httpx.AsyncClient | None = None) -> dict
     return {"repo": data.get("full_name", repo), "private": bool(data.get("private"))}
 
 
-_cache: dict[tuple[str, str], tuple[float, Metric]] = {}
+_cache: dict[str, tuple[float, dict[str, Metric]]] = {}
 
 
-async def read_metrics(repo: str, names: list[str], client: httpx.AsyncClient | None = None) -> dict[str, Metric]:
-    now = time.monotonic()
-    out: dict[str, Metric] = {}
-    todo = []
-    for n in names:
-        hit = _cache.get((repo, n))
-        if hit and now - hit[0] < CACHE_SECONDS:
-            out[n] = hit[1]
-        else:
-            todo.append(n)
-    if not todo:
-        return out
+def _minutes(run: dict) -> float | None:
+    try:
+        a = datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
+        b = datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
+    except (KeyError, AttributeError, ValueError):
+        return None
+    return max(0.0, (b - a).total_seconds() / 60)
+
+
+def summarize(runs: list[dict], repo: str, observed: str) -> dict[str, Metric]:
+    done = [r for r in runs if r.get("status") == "completed" and r.get("conclusion") in ("success", "failure")]
+    if not done:
+        return {}  # 값 없음 → 0%로 만들지 않는다 (adapter가 unavailable로 돌려줌)
+    failed = sum(1 for r in done if r["conclusion"] == "failure")
+    durations = sorted(m for m in (_minutes(r) for r in done) if m is not None)
+    source = f"github:{repo} (최근 {WINDOW_DAYS}일 Actions {len(done)}회)"
+    out = {"ci_failure_rate": Metric(metric_name="ci_failure_rate", value=round(failed / len(done) * 100, 1), unit="%",
+                                     source=source, observed_at=observed)}
+    if durations:
+        mid = len(durations) // 2
+        median = durations[mid] if len(durations) % 2 else (durations[mid - 1] + durations[mid]) / 2
+        out["ci_duration_minutes"] = Metric(metric_name="ci_duration_minutes", value=round(median, 1), unit="분",
+                                            source=source, observed_at=observed)
+    return out
+
+
+async def read_metrics(repo: str, client: httpx.AsyncClient | None = None) -> dict[str, Metric]:
+    hit = _cache.get(repo)
+    if hit and time.monotonic() - hit[0] < CACHE_SECONDS:
+        return hit[1]
     since = (datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    observed = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    runs: list[dict] = []
     async with (client or _client()) as c:
-        for n in todo:
-            unit, status = METRICS[n]
-            params = {"created": f">={since}", "per_page": 1}
-            if status:
-                params["status"] = status
-            data = await _get(c, f"/repos/{repo}/actions/runs", params)
-            m = Metric(metric_name=n, value=int(data.get("total_count", 0)), unit=unit,
-                       source=f"github:{repo} (최근 {WINDOW_DAYS}일 Actions)", observed_at=observed)
-            _cache[(repo, n)] = (now, m)
-            out[n] = m
+        for page in range(1, MAX_PAGES + 1):
+            data = await _get(c, f"/repos/{repo}/actions/runs",
+                              {"created": f">={since}", "status": "completed", "per_page": 100, "page": page})
+            batch = data.get("workflow_runs", [])
+            runs += batch
+            if len(batch) < 100:
+                break
+    out = summarize(runs, repo, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    _cache[repo] = (time.monotonic(), out)
     return out
 
 
@@ -181,7 +201,9 @@ class GitHubActionsAdapter:
         wanted = [n for n in names if n in METRICS]
         errors = {n: MetricError("not_found", f"{n}: GitHub에서 읽지 않는 지표입니다") for n in names if n not in METRICS}
         try:
-            found = await read_metrics(link.repo, wanted)
+            all_found = await read_metrics(link.repo)
         except GitHubError as e:
             return {}, {**errors, **{n: MetricError("unavailable", str(e)) for n in wanted}}
+        found = {n: all_found[n] for n in wanted if n in all_found}
+        errors.update({n: MetricError("unavailable", f"{n}: 최근 {WINDOW_DAYS}일 동안 끝난 CI 실행이 없습니다") for n in wanted if n not in all_found})
         return found, errors

@@ -53,6 +53,7 @@ class MonitorNotificationTest(unittest.TestCase):
         with db.connect() as conn:
             conn.execute("DELETE FROM review_events")
             conn.execute("DELETE FROM decision_review_state")
+            conn.execute("DELETE FROM candidates WHERE id = 'CAND-TEST-FRESH'")
         self.calls.clear()
         type(self).fail = False
 
@@ -93,6 +94,35 @@ class MonitorNotificationTest(unittest.TestCase):
         self.assertEqual(self._events(), [])
         self.assertEqual(self._my_calls(), [])
         self.assertEqual(db.get_review_states(PID)[DEC]["last_review_status"], "REVIEW_DUE")
+
+    def _approve(self, hours_ago: float):
+        """DEC를 hours_ago 시간 전에 승인한 것처럼 approved candidate를 남긴다"""
+        from datetime import datetime, timedelta
+        at = (datetime.now() - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+        with db.connect() as conn:
+            source = conn.execute("SELECT id FROM sources WHERE project_id = ? LIMIT 1", (PID,)).fetchone()["id"]
+            conn.execute(
+                """INSERT INTO candidates (id, project_id, source_id, topic, title, decision, rationale, assumptions_json,
+                       evidence, evidence_in_source, status, decision_id, extractor, created_at, resolved_at)
+                   VALUES ('CAND-TEST-FRESH', ?, ?, 't', 't', 'd', 'r', '[]', 'e', 1, 'approved', ?, 'test', ?, ?)""",
+                (PID, source, DEC, at, at),
+            )
+
+    def test_fresh_approval_already_due_notifies_once(self):
+        self._approve(hours_ago=0.1)  # 방금 승인했는데 이미 조건을 넘음
+        self._cycle(1400)
+        self.assertEqual(len(self._events("REVIEW_DUE")), 1)
+        self.assertEqual(len(self._my_calls()), 1)
+        for _ in range(3):
+            self._cycle(1400)  # 같은 상태 → 다시 알리지 않음
+        self.assertEqual(len(self._events("REVIEW_DUE")), 1)
+        self.assertEqual(len(self._my_calls()), 1)
+
+    def test_old_approval_already_due_stays_quiet(self):
+        self._approve(hours_ago=48)  # 오래전에 승인 (모니터를 처음 켠 경우와 같음) → 기존처럼 기록만
+        self._cycle(1400)
+        self.assertEqual(self._events(), [])
+        self.assertEqual(self._my_calls(), [])
 
     def test_recovery_does_not_notify_then_retrigger_notifies(self):
         self._cycle(900)

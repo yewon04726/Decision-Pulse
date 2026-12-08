@@ -79,19 +79,19 @@ REGISTRY: tuple[MetricDefinition, ...] = (
     ),
     # ---- 연결됨: GitHub Actions (services/github_metrics.py). 프로젝트에 저장소를 연결해야 값이 나온다. 값은 항상 최근 7일
     MetricDefinition(
-        name="ci_run_count", label="CI 실행 횟수", unit="회",
-        aliases=("CI 실행 횟수", "CI 실행 수", "CI 횟수", "빌드 횟수", "GitHub Actions 실행 횟수", "Actions 실행 횟수", "ci runs"),
-        units=("회", "번", "건", "times", "runs"),
+        name="ci_failure_rate", label="CI 실패율", unit="%",
+        aliases=("CI 실패율", "CI 실패 비율", "CI 실패률", "빌드 실패율", "빌드 실패 비율", "GitHub Actions 실패율",
+                 "Actions 실패율", "테스트 실패율", "ci failure rate"),
+        units=("%", "퍼센트", "percent"),
         strippable_windows=("7d",),
-        resolver="github_actions", source="github:actions/runs (7d)",
+        resolver="github_actions", source="github:actions/runs (7d, success+failure)",
     ),
     MetricDefinition(
-        name="ci_failure_count", label="CI 실패 횟수", unit="회",
-        aliases=("CI 실패 횟수", "CI 실패 수", "CI 실패", "CI 실패 건수", "빌드 실패 횟수", "빌드 실패 수", "빌드 실패",
-                 "GitHub Actions 실패 횟수", "Actions 실패 횟수", "ci failures"),
-        units=("회", "번", "건", "times", "runs"),
-        strippable_windows=("7d",),
-        resolver="github_actions", source="github:actions/runs?status=failure (7d)",
+        name="ci_duration_minutes", label="CI 소요 시간", unit="분",
+        aliases=("CI 소요 시간", "CI 시간", "CI 실행 시간", "CI 빌드 시간", "빌드 시간", "빌드 소요 시간",
+                 "GitHub Actions 실행 시간", "Actions 실행 시간", "ci duration"),
+        units=("분", "min", "mins", "minute", "minutes"),
+        resolver="github_actions", source="github:actions/runs (7d median)",
     ),
     MetricDefinition(
         name="error_rate", label="API 오류율", unit="%",
@@ -153,7 +153,10 @@ def connected_names() -> list[str]:
 
 # 지표 이름 앞의 집계 기간 표현 → window. 이 표현을 떼어 낸 나머지가 alias와 '완전 일치'할 때만 쓴다 (부분/유사 일치 아님)
 _WINDOW_PREFIX = re.compile(
-    r"^\s*(?:(?P<d>하루|일일|일간|매일|1일)|(?P<w>일주일|한\s*주|주간|매주|주당|1주일?)|(?P<m>한\s*달|월간|매월|1개월))"
+    # "최근 일주일", "지난 7일"처럼 앞에 붙는 '최근/지난/직전'도 함께 뗀다 (기간 자체는 그대로 window로 남김)
+    r"^\s*(?:(?:최근|지난|직전)\s*)?"
+    r"(?:(?P<d>하루|일일|일간|매일|1\s*일|24\s*시간)|(?P<w>일주일|한\s*주|주간|매주|주당|1\s*주일?|7\s*일)"
+    r"|(?P<m>한\s*달|월간|매월|1\s*개월|30\s*일))"
     r"\s*(?:에|의|간|동안|안|기준|당)?\s+"
 )
 
