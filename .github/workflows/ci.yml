@@ -38,6 +38,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Generate Next.js route types (PageProps / LayoutProps)
+        run: npx next typegen
       - run: npx tsc --noEmit
       - run: npx eslint .
       - run: npm test

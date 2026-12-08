@@ -77,6 +77,22 @@ REGISTRY: tuple[MetricDefinition, ...] = (
         strippable_windows=("7d", "1d", "30d"),
         examples=("GitHub Actions workflow runs", "deploy 이력 테이블"),
     ),
+    # ---- 연결됨: GitHub Actions (services/github_metrics.py). 프로젝트에 저장소를 연결해야 값이 나온다. 값은 항상 최근 7일
+    MetricDefinition(
+        name="ci_run_count", label="CI 실행 횟수", unit="회",
+        aliases=("CI 실행 횟수", "CI 실행 수", "CI 횟수", "빌드 횟수", "GitHub Actions 실행 횟수", "Actions 실행 횟수", "ci runs"),
+        units=("회", "번", "건", "times", "runs"),
+        strippable_windows=("7d",),
+        resolver="github_actions", source="github:actions/runs (7d)",
+    ),
+    MetricDefinition(
+        name="ci_failure_count", label="CI 실패 횟수", unit="회",
+        aliases=("CI 실패 횟수", "CI 실패 수", "CI 실패", "CI 실패 건수", "빌드 실패 횟수", "빌드 실패 수", "빌드 실패",
+                 "GitHub Actions 실패 횟수", "Actions 실패 횟수", "ci failures"),
+        units=("회", "번", "건", "times", "runs"),
+        strippable_windows=("7d",),
+        resolver="github_actions", source="github:actions/runs?status=failure (7d)",
+    ),
     MetricDefinition(
         name="error_rate", label="API 오류율", unit="%",
         aliases=("오류율", "에러율", "API 오류율", "API 에러율", "error rate", "5xx 비율", "API 에러 비율", "API 오류 비율",

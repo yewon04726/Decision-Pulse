@@ -17,6 +17,7 @@ from typing import Protocol
 import metric_registry
 from schemas import Metric, Project
 from services import metrics as metric_service
+from services.github_metrics import GitHubActionsAdapter
 from services.metrics import MetricError
 
 Reading = Metric  # {name, value, unit, source, observed_at}
@@ -39,7 +40,10 @@ class CheckMetricAdapter:
         return await metric_service.check_metrics(project, names)
 
 
-ADAPTERS: dict[str, MetricAdapter] = {"check_metric": CheckMetricAdapter()}
+ADAPTERS: dict[str, MetricAdapter] = {
+    "check_metric": CheckMetricAdapter(),
+    "github_actions": GitHubActionsAdapter(),  # 프로젝트별 연결 저장소의 최근 7일 CI 실행/실패 횟수
+}
 
 
 async def resolve_metrics(project: Project, names: list[str]) -> tuple[dict[str, Reading], dict[str, MetricError]]:

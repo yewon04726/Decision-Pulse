@@ -51,10 +51,11 @@ from services import metrics as metric_service
 from services import deep_review, review_memo, review_monitor
 from services import term_dictionary, decision_library
 from services.metric_adapters import resolve_metrics
-from services import notion_import
+from services import notion_import, github_metrics
 from notion_routes import router as notion_router
 import schedule_routes
 import project_routes
+import github_routes
 from services.review import to_view, trigger_metric_names
 
 
@@ -64,6 +65,7 @@ async def lifespan(_: FastAPI):
     term_dictionary.ensure_schema()  # 프로젝트 기술 용어 사전 테이블 (없으면 생성)
     notion_import.ensure_schema()  # 외부 원문 출처(노션 링크) 테이블 (없으면 생성)
     schedule_routes.ensure_schema()  # 예정된 회의 일정 테이블 (없으면 생성)
+    github_metrics.ensure_schema()  # 프로젝트별 GitHub 저장소 연결 테이블 (없으면 생성)
     interrupted = db.fail_interrupted_transcriptions()  # 재시작 전에 전사 중이던 오디오 → failed (다시 전사 가능)
     if interrupted:
         print(f"[audio] 전사 중이던 오디오 {interrupted}건을 failed로 표시 (다시 전사 필요)")
@@ -86,6 +88,7 @@ app = FastAPI(title="Decision Debt MVP API", version="0.2.0", lifespan=lifespan)
 app.include_router(notion_router)  # 노션 회의록 가져오기
 app.include_router(schedule_routes.router)  # 예정된 회의 일정 (Sources 캘린더)
 app.include_router(project_routes.router)  # 프로젝트 이름·설명 수정
+app.include_router(github_routes.router)  # GitHub 저장소 연결 (CI 지표)
 
 
 def _project(project_id: int) -> Project:
@@ -102,8 +105,11 @@ def _external_model_allowed(project: Project) -> bool:
 
 
 def _allowed_metrics(project: Project) -> list[str]:
-    # 현재 metric source는 기존 check_metric 하나뿐이다. 프로젝트별 source가 생기면 source별 지표 목록으로 바꾼다.
-    return KNOWN_METRICS if project.metrics_connected else []
+    # source별 지표: check_metric(프로젝트 metric_source가 있을 때) + GitHub Actions(저장소를 연결했을 때)
+    names = [m for m in KNOWN_METRICS if m not in github_metrics.METRICS] if project.metrics_connected else []
+    if github_metrics.get_link(project.id) is not None:
+        names += list(github_metrics.METRICS)
+    return names
 
 
 # ---------------------------------------------------------------- health / projects
@@ -142,7 +148,7 @@ def get_project(project_id: int):
 async def list_metrics(project_id: int = Query(...)):
     project = _project(project_id)
     names = _allowed_metrics(project)
-    found, errors = await metric_service.check_metrics(project, names)
+    found, errors = await resolve_metrics(project, names)  # source(adapter)별로 나눠 조회
     return MetricsResponse(
         project_id=project.id,
         connected=project.metrics_connected,

@@ -6,6 +6,7 @@ import { EmptyState, Section, Skeleton } from "@/components/ui/card";
 import { HumanAuthoredTag, SourceTypeBadge } from "@/components/decision/status-badge";
 import { AudioStatus } from "@/components/sources/audio-status";
 import { AddSourceButton } from "@/components/sources/add-source";
+import { GitHubConnect } from "@/components/sources/github-connect";
 import { MeetingCalendar } from "@/components/sources/meeting-calendar";
 import { getCandidates, getDecisions, getScheduledMeetings, getSourceLinks, getSources } from "@/lib/api";
 import { buildMeetingEntries, sourceLinks, writtenDate } from "@/lib/meeting-date";
@@ -89,6 +90,8 @@ async function SourcesContent({ openAdd }: { openAdd: boolean }) {
       >
         <MeetingCalendar entries={entries} initialMonth={initialMonth} today={today} projectId={project.id} scheduled={scheduled} />
       </Section>
+
+      <GitHubConnect projectId={project.id} />
 
       <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-semibold tracking-tight">
         All sources <span className="text-base font-medium tabular-nums text-faint">{sorted.length}</span>

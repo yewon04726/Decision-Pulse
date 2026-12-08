@@ -4,6 +4,8 @@ export const METRIC_LABELS: Record<MetricName, string> = {
   user_count: "User Count",
   search_api_p95_ms: "Search API p95",
   server_count: "Server Count",
+  ci_run_count: "CI Runs (7d)",
+  ci_failure_count: "CI Failures (7d)",
 };
 
 export function formatNumber(n: number) {

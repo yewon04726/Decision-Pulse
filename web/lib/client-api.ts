@@ -10,6 +10,7 @@ import type {
   DemoChange,
   DemoPreview,
   DemoState,
+  GitHubConnection,
   KnowledgeSyncStatus,
   NotionImportResult,
   NotionPageInfo,
@@ -335,4 +336,20 @@ export async function deleteScheduledMeeting(projectId: number, id: string) {
     throw new Error("backend(:8001)에 연결할 수 없습니다.");
   }
   if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
+}
+
+// ---------------------------------------------------------------- GitHub 저장소 연결
+
+export function getGitHubConnection(projectId: number) {
+  return request<GitHubConnection>("GET", `/api/projects/${projectId}/github`);
+}
+
+export function connectGitHub(projectId: number, repo: string) {
+  return request<GitHubConnection>("PUT", `/api/projects/${projectId}/github`, { repo });
+}
+
+export async function disconnectGitHub(projectId: number) {
+  const res = await fetch(`/api/projects/${projectId}/github`, { method: "DELETE" }).catch(() => null);
+  if (!res) throw new Error("backend(:8001)에 연결할 수 없습니다.");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
 }

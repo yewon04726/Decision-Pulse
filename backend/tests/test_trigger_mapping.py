@@ -46,9 +46,11 @@ def _reading(name, value, unit="users", source="sqlite:users"):
 
 class RegistryTest(unittest.TestCase):
     def test_existing_metrics_stay_connected(self):
-        self.assertEqual(KNOWN_METRICS, ["user_count", "search_api_p95_ms", "server_count"])
-        for name in KNOWN_METRICS:
+        self.assertEqual(KNOWN_METRICS, ["user_count", "search_api_p95_ms", "server_count", "ci_run_count", "ci_failure_count"])
+        for name in KNOWN_METRICS[:3]:
             self.assertEqual(metric_registry.get(name).resolver, "check_metric")
+        for name in KNOWN_METRICS[3:]:  # 프로젝트에 GitHub 저장소를 연결해야 값이 나온다
+            self.assertEqual(metric_registry.get(name).resolver, "github_actions")
         self.assertIsNone(metric_registry.get("deployment_count").resolver)  # 정의는 있지만 연결 안 됨
 
     def test_alias_normalization(self):
