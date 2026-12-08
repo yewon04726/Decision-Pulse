@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Folder, FolderPlus, GripVertical, Pencil, Trash2, Undo2, Download } from "lucide-react";
+import { Folder, FolderOpen, FolderPlus, GripVertical, Pencil, Trash2, Undo2, Download, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReviewStateBadge } from "./status-badge";
 import { createDecisionFolder, renameDecisionFolder, deleteDecisionFolder, moveDecisions, undoDecisionMove } from "@/lib/client-api";
@@ -28,6 +29,7 @@ export function DecisionLibrary({ projectId, folders, decisions }: { projectId: 
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [lastMove, setLastMove] = useState<FolderMoveResult | null>(null);
+  const [opened, setOpened] = useState<string | null>(null); // 팝업으로 연 폴더
   const active = decisions.filter((d) => d.status === "active");
   const currentFilter = filter === "all" || filter === "unfiled" || folders.some((f) => f.id === filter) ? filter : "unfiled";
   const visible = active.filter((d) => (currentFilter === "all" || (currentFilter === "unfiled" ? !d.folder_id : d.folder_id === currentFilter)) && `${d.title} ${d.decision}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
@@ -85,14 +87,14 @@ export function DecisionLibrary({ projectId, folders, decisions }: { projectId: 
       <Button type="button" variant="ghost" disabled={locked} onClick={() => setEditing(null)}>취소</Button>
     </form>}
     {/* 폴더는 카드 없이 폴더 모양만: 아이콘 + 이름 + 개수. 이름 변경·삭제는 마우스를 올리면 보인다 */}
-    <div className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-6">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-6 gap-y-6">
       {(expanded ? folders : folders.slice(0, 12)).map((f) => {
-        const on = currentFilter === f.id || hover === f.id;
-        return <div key={f.id} {...dropProps(f.id, f.id)} className="group relative flex flex-col items-center text-center">
-          <button onClick={() => openFolder(f.id)} className="flex w-full flex-col items-center" aria-pressed={currentFilter === f.id}>
-            <Folder strokeWidth={1.1} className={cn("size-20 transition-colors", on ? "fill-ink/10 text-ink" : "fill-soft text-faint group-hover:text-ink-2")} />
-            <span className={cn("mt-1 max-w-full truncate text-sm", on ? "font-semibold text-ink" : "font-medium text-ink-2")}>{f.name}</span>
-            <span className="text-xs tabular-nums text-faint">{f.decision_count}</span>
+        const on = opened === f.id || hover === f.id;
+        return <div key={f.id} {...dropProps(f.id, f.id)} className={cn("group relative flex flex-col items-center rounded-xl px-2 pb-3 pt-2 text-center transition-colors hover:bg-soft", hover === f.id && "bg-soft ring-2 ring-ink")}>
+          <button onClick={() => setOpened(f.id)} className="flex w-full flex-col items-center" aria-haspopup="dialog">
+            <Folder strokeWidth={1} className={cn("size-28 transition-colors", on ? "fill-ink/10 text-ink" : "fill-soft text-faint group-hover:text-ink-2")} />
+            <span className={cn("mt-0.5 max-w-full truncate text-base", on ? "font-semibold text-ink" : "font-medium text-ink-2")}>{f.name}</span>
+            <span className="text-sm tabular-nums text-faint">{f.decision_count}개</span>
           </button>
           <span className="absolute right-0 top-0 flex opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
             <button className="rounded p-1.5 text-muted hover:bg-soft hover:text-ink" disabled={locked} aria-label={`${f.name} 이름 변경`} onClick={() => setEditing({ id: f.id, name: f.name })}><Pencil className="size-3.5" /></button>
@@ -127,6 +129,91 @@ export function DecisionLibrary({ projectId, folders, decisions }: { projectId: 
       </ul>
       {!visible.length && <p className="p-10 text-center text-sm text-muted">{query ? "검색 결과가 없습니다." : "이곳에 보관된 현재 결정이 없습니다."} <Link href="/review" className="underline">후보 검토하기</Link></p>}
     </section>
+    {opened && folders.some((f) => f.id === opened) && <FolderWindow
+      projectId={projectId}
+      folder={folders.find((f) => f.id === opened)!}
+      decisions={active.filter((d) => d.folder_id === opened)}
+      locked={locked}
+      onTakeOut={(id) => move([id], null)}
+      onClose={() => setOpened(null)}
+    />}
     <p className="text-xs text-faint">현재 유효한 결정만 표시합니다. 이전 버전은 결정 상세의 변경 이력에서 확인할 수 있습니다.</p>
   </div>;
+}
+
+
+/** 폴더를 클릭하면 뜨는 창: 폴더 안 결정 목록. 바깥 클릭 / Esc / X로 닫는다 */
+function FolderWindow({ projectId, folder, decisions, locked, onTakeOut, onClose }: {
+  projectId: number;
+  folder: DecisionFolder;
+  decisions: DecisionView[];
+  locked: boolean;
+  onTakeOut: (id: string) => void;
+  onClose: () => void;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  // 열릴 때 한 번만 포커스 (preventScroll: 화면이 스크롤되지 않게)
+  useEffect(() => panel.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  const exportQuery = new URLSearchParams({ project_id: String(projectId), folder_id: folder.id });
+
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/30 p-4" onClick={onClose}>
+      <div
+        ref={panel}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${folder.name} 폴더`}
+        onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[80vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-paper shadow-xl outline-none"
+      >
+        <header className="flex items-center gap-3 border-b border-line px-6 py-4">
+          <FolderOpen strokeWidth={1.4} className="size-7 text-ink-2" />
+          <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">{folder.name}</h2>
+          <span className="text-lg tabular-nums text-faint">{decisions.length}</span>
+          <a className="ml-auto flex items-center gap-1 text-sm text-muted hover:text-ink" href={`/api/decision-folders/export?${exportQuery}`}>
+            <Download className="size-4" />Markdown
+          </a>
+          <button type="button" onClick={onClose} aria-label="닫기" className="rounded-lg p-1.5 text-muted hover:bg-soft hover:text-ink">
+            <X className="size-5" />
+          </button>
+        </header>
+        {decisions.length ? (
+          <ul className="divide-y divide-line overflow-y-auto">
+            {decisions.map((d) => (
+              <li key={d.id} className="group flex items-start gap-4 px-6 py-4">
+                <div className="min-w-0 flex-1">
+                  <Link href={`/decisions/${d.id}`} className="inline-flex items-center gap-1 text-lg font-semibold text-ink hover:underline hover:underline-offset-4">
+                    {d.title}
+                    <ArrowUpRight className="size-4 text-faint" />
+                  </Link>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{d.decision}</p>
+                  <p className="mt-1.5 font-mono text-sm text-muted">{formatReviewTrigger(d.review_trigger)}</p>
+                </div>
+                <div className="flex shrink-0 flex-col items-end gap-2">
+                  <ReviewStateBadge decision={d} />
+                  <button
+                    type="button"
+                    disabled={locked}
+                    onClick={() => onTakeOut(d.id)}
+                    className="text-xs text-muted opacity-0 transition-opacity hover:text-ink group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
+                  >
+                    폴더에서 빼기
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="px-6 py-14 text-center text-muted">빈 폴더입니다. 아래 결정 목록에서 이 폴더로 끌어다 놓으세요.</p>
+        )}
+      </div>
+    </div>,
+    document.body,
+  );
 }

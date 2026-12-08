@@ -6,14 +6,16 @@ streaming 모드로 호출해 이벤트에서 다음을 꺼낸다.
 - 마지막 ROUND의 Thought 출력 → 최종 답변 (ROUND 1 Thought가 앞에 붙는 문제 회피, handoff §12)
 """
 
+import asyncio
 import json
+import logging
 import re
 import time
 from pathlib import PurePath
 
 import httpx
 
-from config import DIFY_TIMEOUT
+from config import ASK_AGENT_DEADLINE_SECONDS, ASK_AGENT_MAX_ANSWER_CHARS, DIFY_TIMEOUT
 from schemas import AgentChatResponse, RetrievedChunk, ToolCall
 from services.text import foreign_han, normalize_cjk_punct
 
@@ -23,6 +25,9 @@ NO_EVIDENCE_ANSWER = "근거 문서에서 확인할 수 없습니다. 확인 필
 # Qwen이 중국어로 답했고 재질문 후에도 중국어일 때 (Dify 설정은 바꾸지 않고 backend에서 처리)
 NON_KOREAN_ANSWER = "Agent 답변이 한국어로 생성되지 않아 표시하지 않습니다. 다시 질문해 주세요."
 MAX_ATTEMPTS = 2  # 중국어 답변이면 새 대화로 한 번 더 묻는다
+_TRANSPORT: httpx.AsyncBaseTransport | None = None  # 테스트에서 가짜 Dify를 끼우는 자리
+
+log = logging.getLogger(__name__)
 
 
 class DifyNotConfigured(Exception):
@@ -35,6 +40,10 @@ class DifyUnavailable(Exception):
 
 class DifyError(Exception):
     pass
+
+
+class DifyTimeout(Exception):
+    """전체 시간 상한을 넘었거나 답변이 비정상적으로 길어 중단함 (Dify 작업도 stop 요청)"""
 
 
 def _parse_tool_response(raw: str) -> dict | str:
@@ -126,7 +135,30 @@ def _parse_events(events: list[dict]) -> dict:
     }
 
 
-async def _run_once(base_url: str, api_key: str, query: str, conversation_id: str | None, user: str) -> dict:
+def _streamed_chars(e: dict) -> int:
+    """생성 중인 글자 수 (답변 토큰 + agent 생각 출력)"""
+    if e.get("event") in ("message", "agent_message"):
+        return len(e.get("answer") or "")
+    if e.get("event") == "agent_log":
+        out = ((e.get("data") or {}).get("data") or {}).get("output")
+        return len(out) if isinstance(out, str) else 0
+    return 0
+
+
+async def _stop_task(client: httpx.AsyncClient, headers: dict, task_id: str | None, user: str) -> None:
+    """Dify에 생성 중단 요청. Dify가 LLM 스트림을 끊으면 llama-server도 생성을 멈춘다. 실패해도 예외를 내지 않는다."""
+    if not task_id:
+        return
+    try:
+        await client.post(f"/chat-messages/{task_id}/stop", headers=headers, json={"user": user}, timeout=10)
+        log.warning("Ask Agent 중단: Dify task %s stop 요청", task_id)
+    except httpx.HTTPError as e:
+        log.warning("Ask Agent 중단: Dify task %s stop 실패 (%s)", task_id, type(e).__name__)
+
+
+async def _run_once(
+    base_url: str, api_key: str, query: str, conversation_id: str | None, user: str, deadline: float
+) -> dict:
     body = {
         "inputs": {},
         "query": query,
@@ -136,18 +168,35 @@ async def _run_once(base_url: str, api_key: str, query: str, conversation_id: st
     }
     headers = {"Authorization": f"Bearer {api_key}"}
     events: list[dict] = []
+    task_id: str | None = None
+    chars = 0
     try:
-        async with httpx.AsyncClient(base_url=base_url, timeout=DIFY_TIMEOUT) as client:
-            async with client.stream("POST", "/chat-messages", headers=headers, json=body) as res:
-                if res.status_code != 200:
-                    detail = (await res.aread()).decode(errors="replace")[:500]
-                    raise DifyError(f"Dify HTTP {res.status_code}: {detail}")
-                async for line in res.aiter_lines():
-                    if line.startswith("data:"):
-                        try:
-                            events.append(json.loads(line[5:].strip()))
-                        except json.JSONDecodeError:
-                            continue
+        async with httpx.AsyncClient(base_url=base_url, timeout=DIFY_TIMEOUT, transport=_TRANSPORT) as client:
+            reason = None
+            try:
+                async with asyncio.timeout(max(deadline - time.perf_counter(), 0)):
+                    async with client.stream("POST", "/chat-messages", headers=headers, json=body) as res:
+                        if res.status_code != 200:
+                            detail = (await res.aread()).decode(errors="replace")[:500]
+                            raise DifyError(f"Dify HTTP {res.status_code}: {detail}")
+                        async for line in res.aiter_lines():
+                            if not line.startswith("data:"):
+                                continue
+                            try:
+                                e = json.loads(line[5:].strip())
+                            except json.JSONDecodeError:
+                                continue
+                            events.append(e)
+                            task_id = e.get("task_id") or task_id
+                            chars += _streamed_chars(e)
+                            if chars > ASK_AGENT_MAX_ANSWER_CHARS:
+                                reason = f"답변이 {ASK_AGENT_MAX_ANSWER_CHARS:,}자를 넘어 생성을 중단했습니다"
+                                break
+            except TimeoutError:
+                reason = f"Agent가 {ASK_AGENT_DEADLINE_SECONDS:.0f}초 안에 답하지 못해 중단했습니다"
+            if reason:
+                await _stop_task(client, headers, task_id, user)
+                raise DifyTimeout(reason + ". 질문을 짧게 바꿔 다시 시도해 주세요.")
     except httpx.TransportError as e:
         raise DifyUnavailable(f"Dify({base_url})에 연결할 수 없습니다: {type(e).__name__}") from e
     return _parse_events(events)
@@ -172,9 +221,10 @@ async def chat(
         raise DifyNotConfigured("backend/.env 에 DIFY_API_KEY가 설정되지 않았습니다.")
 
     started = time.perf_counter()
+    deadline = started + ASK_AGENT_DEADLINE_SECONDS  # 재질문까지 포함한 전체 상한
     for attempt in range(MAX_ATTEMPTS):
         # 재질문은 새 대화로 (중국어 답변이 대화 이력에 남아 다시 영향을 주지 않도록)
-        parsed = await _run_once(base_url, api_key, query, conversation_id if attempt == 0 else None, user)
+        parsed = await _run_once(base_url, api_key, query, conversation_id if attempt == 0 else None, user, deadline)
         if parsed["guard"] == "no_evidence":
             break
         parsed["answer"] = normalize_cjk_punct(parsed["answer"])

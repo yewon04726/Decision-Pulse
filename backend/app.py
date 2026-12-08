@@ -601,6 +601,8 @@ async def agent_chat(req: AgentChatRequest):
         raise HTTPException(500, str(e))
     except dify.DifyUnavailable as e:
         raise HTTPException(503, str(e))
+    except dify.DifyTimeout as e:
+        raise HTTPException(504, str(e))
     except dify.DifyError as e:
         raise HTTPException(502, str(e))
 

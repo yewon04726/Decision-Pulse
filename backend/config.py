@@ -26,6 +26,10 @@ _load_env_file(BASE_DIR / ".env")
 DIFY_BASE_URL = os.environ.get("DIFY_BASE_URL", "http://localhost/v1").rstrip("/")
 DIFY_API_KEY = os.environ.get("DIFY_API_KEY", "")
 DIFY_TIMEOUT = float(os.environ.get("DIFY_TIMEOUT", "180"))
+# Ask Agent 1회 질문의 전체 상한. Dify는 생성 중에도 ping을 보내 DIFY_TIMEOUT(읽기 대기)이 걸리지 않으므로 따로 둔다.
+# 넘으면 Dify 작업을 stop하고 오류로 끝낸다 (로컬 Qwen이 끝없이 생성해 노트북이 과열되는 것을 막기 위해)
+ASK_AGENT_DEADLINE_SECONDS = float(os.environ.get("ASK_AGENT_DEADLINE_SECONDS", "90"))
+ASK_AGENT_MAX_ANSWER_CHARS = int(os.environ.get("ASK_AGENT_MAX_ANSWER_CHARS", "4000"))
 
 # Dify Knowledge(Dataset) API — 승인된 Decision을 Knowledge 문서로 동기화할 때 사용.
 # Chatflow 앱 키(DIFY_API_KEY)와는 다른 Knowledge API 키(dataset-...)를 쓴다. 값은 .env에만 둔다.

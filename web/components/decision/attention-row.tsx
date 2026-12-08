@@ -5,7 +5,7 @@ import type { DecisionView } from "@/lib/types";
 import { StatusBadge, TopicTag } from "./status-badge";
 import { TriggerGauge } from "./trigger-gauge";
 
-/** "Decisions requiring attention"의 한 줄: 큰 제목 + 결정 문장 + Trigger / Observed + 다음 동작 */
+/** Overview "Time to revisit"의 한 줄: 큰 제목 + 결정 문장 + Trigger / Observed + 다음 동작 */
 export function AttentionRow({ decision }: { decision: DecisionView }) {
   const t = decision.review_trigger;
   const metric = decision.evaluation?.metric;

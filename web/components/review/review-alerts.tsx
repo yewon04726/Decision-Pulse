@@ -58,7 +58,7 @@ export function ReviewAlerts({ projectId }: { projectId: number }) {
   const sorted = [...events].sort((a, b) => b.detected_at.localeCompare(a.detected_at));
 
   return (
-    <section className="animate-rise mb-12" role="alert" aria-label="재검토가 필요한 결정">
+    <section className="animate-rise mb-12 rounded-2xl border border-accent/40 bg-surface px-6 pb-3 pt-5" role="alert" aria-label="재검토가 필요한 결정">
       <div className="flex items-center gap-2.5 text-sm font-semibold text-ink">
         <BellRing className="size-4 text-accent-ink" />
         재검토가 필요한 결정이 있습니다

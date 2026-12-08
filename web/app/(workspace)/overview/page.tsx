@@ -97,7 +97,8 @@ async function OverviewContent() {
       {/* 1. 지금 사람이 확인해야 하는 결정 */}
       <Section
         eyebrow="01 — Review due"
-        title="Decisions requiring attention"
+        title="Time to revisit"
+        titleClassName="text-3xl tracking-[-0.03em] sm:text-[38px]"
         count={reviewDue.length}
         description="조건 충족은 자동 변경을 의미하지 않습니다. 사람의 재검토가 필요하다는 신호입니다."
       >

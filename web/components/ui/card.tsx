@@ -38,6 +38,7 @@ export function Section({
   description,
   action,
   className,
+  titleClassName,
   children,
   id,
 }: {
@@ -47,6 +48,7 @@ export function Section({
   description?: React.ReactNode;
   action?: React.ReactNode;
   className?: string;
+  titleClassName?: string;
   children: React.ReactNode;
   id?: string;
 }) {
@@ -55,7 +57,7 @@ export function Section({
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-          <h2 className="flex items-baseline gap-2.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+          <h2 className={cn("flex items-baseline gap-2.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl", titleClassName)}>
             {title}
             {count !== undefined && <span className="text-base font-medium tabular-nums text-faint">{count}</span>}
           </h2>
