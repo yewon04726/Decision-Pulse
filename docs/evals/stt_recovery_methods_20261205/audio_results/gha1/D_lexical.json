@@ -1,0 +1,98 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ko",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:07,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 7980
+			},
+			"text": " 일단 배포부터요. 지금은 제가 서버 들어가서 직접 배포하고 있는데 계속 이렇게 해도 되는지 조금 애매하긴 합니다."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,980",
+				"to": "00:00:19,400"
+			},
+			"offsets": {
+				"from": 7980,
+				"to": 19400
+			},
+			"text": " 지난주에도 한번 명령어 잘못 쳐서 다시 올렸잖아요. 그래서 GitHub Action을 지금 붙일까 생각했는데 또 막상 배포 횟수를 보면 그렇게 많지는 않더라고요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,400",
+				"to": "00:00:25,460"
+			},
+			"offsets": {
+				"from": 19400,
+				"to": 25460
+			},
+			"text": " 한 일주일에 한두 번 정도죠. 많아야 두세 번 정도인 것 같아요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,460",
+				"to": "00:00:31,220"
+			},
+			"offsets": {
+				"from": 25460,
+				"to": 31220
+			},
+			"text": " 그 정도면 지금 바로 CI/CD 구성하는 게 오히려 일이 더 클 수도 있겠네요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,220",
+				"to": "00:00:37,700"
+			},
+			"offsets": {
+				"from": 31220,
+				"to": 37700
+			},
+			"text": " 시크릿 관리하고 워크프로우 만들고 실패했을 때 복구하는 것도 다 챙겨야 하니까요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:37,700",
+				"to": "00:00:39,000"
+			},
+			"offsets": {
+				"from": 37700,
+				"to": 39000
+			},
+			"text": " 그러면 당분간은"
+		}
+	]
+}

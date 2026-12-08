@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ko",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:07,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 7980
+			},
+			"text": " 일단 배포 부터요 지금은 제가 서버 들어가서 직접 배포하고 있는데 계속 이렇게 해도 되는지 조금 애매하긴 합니다"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,980",
+				"to": "00:00:15,800"
+			},
+			"offsets": {
+				"from": 7980,
+				"to": 15800
+			},
+			"text": " 지난주에도 한번 명령어 잘 묻혀서 다시 올렸잖아요 그래서 기터브 액션을 지금 붙일까 생각했는데"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,800",
+				"to": "00:00:22,200"
+			},
+			"offsets": {
+				"from": 15800,
+				"to": 22200
+			},
+			"text": " 또 막상 배포 횟수를 보면 그렇게 많지는 않더라구요 한 일주일에 한두 번 정도죠"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,200",
+				"to": "00:00:31,200"
+			},
+			"offsets": {
+				"from": 22200,
+				"to": 31200
+			},
+			"text": " 네 많아야 두세 번 정도인 것 같아요 그 정도면 지금 바로 CICD 구성하는 게 오히려 일이 더 클 수도 있겠네요"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,200",
+				"to": "00:00:39,000"
+			},
+			"offsets": {
+				"from": 31200,
+				"to": 39000
+			},
+			"text": " 시크릿 관리하고 워크프로우 만들고 실패했을 때 복구하는 것도 다 챙겨야 하니까요 그러면 당분간은"
+		}
+	]
+}

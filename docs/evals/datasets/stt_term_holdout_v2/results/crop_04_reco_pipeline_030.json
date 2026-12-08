@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,840"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1840
+			},
+			"text": " I will see the video again.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.999997,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,060",
+						"to": "00:00:00,080"
+					},
+					"offsets": {
+						"from": 60,
+						"to": 80
+					},
+					"id": 286,
+					"p": 0.933686,
+					"t_dtw": -1
+				},
+				{
+					"text": " will",
+					"timestamps": {
+						"from": "00:00:00,080",
+						"to": "00:00:00,430"
+					},
+					"offsets": {
+						"from": 80,
+						"to": 430
+					},
+					"id": 486,
+					"p": 0.507571,
+					"t_dtw": -1
+				},
+				{
+					"text": " see",
+					"timestamps": {
+						"from": "00:00:00,430",
+						"to": "00:00:00,690"
+					},
+					"offsets": {
+						"from": 430,
+						"to": 690
+					},
+					"id": 536,
+					"p": 0.813689,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,690",
+						"to": "00:00:00,870"
+					},
+					"offsets": {
+						"from": 690,
+						"to": 870
+					},
+					"id": 264,
+					"p": 0.861978,
+					"t_dtw": -1
+				},
+				{
+					"text": " video",
+					"timestamps": {
+						"from": "00:00:00,960",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 960,
+						"to": 1250
+					},
+					"id": 960,
+					"p": 0.898661,
+					"t_dtw": -1
+				},
+				{
+					"text": " again",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,790"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1790
+					},
+					"id": 797,
+					"p": 0.996873,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,830",
+						"to": "00:00:01,830"
+					},
+					"offsets": {
+						"from": 1830,
+						"to": 1830
+					},
+					"id": 13,
+					"p": 0.859883,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_92]",
+					"timestamps": {
+						"from": "00:00:01,840",
+						"to": "00:00:01,840"
+					},
+					"offsets": {
+						"from": 1840,
+						"to": 1840
+					},
+					"id": 50457,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

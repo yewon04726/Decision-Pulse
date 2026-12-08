@@ -20,6 +20,7 @@ from schemas import (
     AgentChatRequest,
     AgentChatResponse,
     ApproveResponse,
+    ApprovalOptions, FolderCreate, FolderRename, FolderMove, FolderUndo,
     Candidate,
     CandidateDeleteRequest,
     CandidateDeleteResponse,
@@ -48,13 +49,21 @@ from services.knowledge_sync import sync_after_approve
 from services import audio_ingest, gbrain_sync, source_title
 from services import metrics as metric_service
 from services import deep_review, review_memo, review_monitor
+from services import term_dictionary, decision_library
 from services.metric_adapters import resolve_metrics
+from services import notion_import
+from notion_routes import router as notion_router
+import schedule_routes
+import project_routes
 from services.review import to_view, trigger_metric_names
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     db.init_db()
+    term_dictionary.ensure_schema()  # 프로젝트 기술 용어 사전 테이블 (없으면 생성)
+    notion_import.ensure_schema()  # 외부 원문 출처(노션 링크) 테이블 (없으면 생성)
+    schedule_routes.ensure_schema()  # 예정된 회의 일정 테이블 (없으면 생성)
     interrupted = db.fail_interrupted_transcriptions()  # 재시작 전에 전사 중이던 오디오 → failed (다시 전사 가능)
     if interrupted:
         print(f"[audio] 전사 중이던 오디오 {interrupted}건을 failed로 표시 (다시 전사 필요)")
@@ -74,6 +83,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Decision Debt MVP API", version="0.2.0", lifespan=lifespan)
+app.include_router(notion_router)  # 노션 회의록 가져오기
+app.include_router(schedule_routes.router)  # 예정된 회의 일정 (Sources 캘린더)
+app.include_router(project_routes.router)  # 프로젝트 이름·설명 수정
 
 
 def _project(project_id: int) -> Project:
@@ -330,13 +342,26 @@ def delete_candidates(body: CandidateDeleteRequest):
 
 
 @app.post("/api/candidates/{candidate_id}/approve", response_model=ApproveResponse)
-async def approve_candidate(candidate_id: str, background: BackgroundTasks):
+async def approve_candidate(candidate_id: str, background: BackgroundTasks, body: ApprovalOptions | None = None):
     # 1) SQLite 승인 (Decision 저장 + candidate approved, 한 트랜잭션). 실패하면 여기서 끝나고 동기화하지 않는다.
-    candidate, decision = _candidate_op(db.approve_candidate, candidate_id)
+    candidate, decision = _candidate_op(db.approve_candidate, candidate_id, body.model_dump(exclude_unset=True) if body else {})
+    return await _approval_result(candidate, decision, background)
+
+
+async def _approval_result(candidate, decision, background):
     # 2) 저장 성공 후에만 Knowledge 동기화. 실패해도 예외 없이 결과만 돌려주므로 승인은 유지된다.
     project = db.get_project(decision.project_id)
     sources = {s.id: s for s in db.list_sources(decision.project_id)}
     knowledge_sync = await sync_after_approve(decision, project, sources)
+    if decision.supersedes:
+        old = db.get_decision(decision.supersedes)
+        old_sync = await sync_after_approve(old, project, sources, refresh_existing=True)
+        if old_sync.status == "failed":
+            knowledge_sync.status = "failed"
+            knowledge_sync.message = "승인은 저장됐지만 이전 버전의 Knowledge 갱신에 실패했습니다. " + old_sync.message
+        if gbrain_sync.GBRAIN_SYNC_ENABLED:
+            db.record_knowledge_sync(old.id, gbrain_sync.TARGET, "pending")
+            background.add_task(gbrain_sync.sync_after_approve, old.id)
     # 3) gbrain(파생 knowledge layer): 응답 이후 background로 Markdown export + import. 실패해도 승인은 유지
     if not gbrain_sync.GBRAIN_SYNC_ENABLED:
         gbrain = GbrainSyncStatus(status="disabled", message="GBRAIN_SYNC_ENABLED=false")
@@ -347,6 +372,111 @@ async def approve_candidate(candidate_id: str, background: BackgroundTasks):
         background.add_task(gbrain_sync.sync_after_approve, decision.id)
         gbrain = GbrainSyncStatus(status="pending", message="승인 후 gbrain 동기화를 시작했습니다")
     return ApproveResponse(candidate=candidate, decision=decision, knowledge_sync=knowledge_sync, gbrain_sync=gbrain)
+
+
+# ---------------------------------------------------------------- folders / explicit batch approval
+
+
+@app.get("/api/folders")
+def folders(project_id: int = Query(...)):
+    return decision_library.list_folders(_project(project_id).id)
+
+
+@app.post("/api/folders", status_code=201)
+def create_folder(body: FolderCreate):
+    return _candidate_op(decision_library.save_folder, _project(body.project_id).id, body.name)
+
+
+@app.patch("/api/folders/{folder_id}")
+def rename_folder(folder_id: str, body: FolderRename, project_id: int = Query(...)):
+    return _candidate_op(decision_library.save_folder, _project(project_id).id, body.name, folder_id)
+
+
+@app.delete("/api/folders/{folder_id}")
+def remove_folder(folder_id: str, project_id: int = Query(...)):
+    return _candidate_op(decision_library.delete_folder, _project(project_id).id, folder_id)
+
+
+@app.post("/api/decision-folders/move")
+def move_decisions(body: FolderMove):
+    return _candidate_op(decision_library.move, _project(body.project_id).id, body.ids, body.folder_id)
+
+
+@app.post("/api/decision-folders/undo")
+def undo_decision_move(body: FolderUndo):
+    return _candidate_op(decision_library.undo, _project(body.project_id).id, body.previous, body.expected_folder_id)
+
+
+@app.get("/api/decision-folders/export")
+def export_decisions(project_id: int = Query(...), folder_id: str | None = None, unfiled: bool = False):
+    text = _candidate_op(decision_library.export_markdown, _project(project_id).id, folder_id, unfiled)
+    return Response(text, media_type="text/markdown", headers={"Content-Disposition": 'attachment; filename="decisions.md"'})
+
+
+@app.post("/api/candidates/approve-selected", response_model=list[ApproveResponse])
+async def approve_selected(body: FolderMove, background: BackgroundTasks):
+    approved = _candidate_op(db.approve_candidates, _project(body.project_id).id, body.ids, body.folder_id)
+    return [await _approval_result(c, d, background) for c, d in approved]
+
+
+# ---------------------------------------------------------------- 프로젝트 기술 용어 사전 (후보 화면 표시용)
+
+
+@app.get("/api/projects/{project_id}/terms", response_model=list[term_dictionary.ProjectTerm])
+def list_project_terms(project_id: int):
+    return term_dictionary.list_terms(_project(project_id).id)
+
+
+@app.post("/api/projects/{project_id}/terms", response_model=term_dictionary.TermCreateResponse, status_code=201)
+async def add_project_term(project_id: int, body: term_dictionary.TermCreate):
+    """정식 표기 등록. surface가 있으면 그 표기(user)도, generate_variants면 LLM 발음 표기(auto)도 함께 등록한다.
+    LLM에는 기술 이름만 보낸다. 생성에 실패해도 정식 표기 등록은 유지한다."""
+    pid = _project(project_id).id
+    canonical = body.canonical.strip()
+    if not canonical:
+        raise HTTPException(422, "정식 표기를 입력하세요")
+    surfaces: list[tuple[str, str]] = [(canonical, "stack")]
+    if body.surface and body.surface.strip():
+        surfaces.append((body.surface, "user"))
+    warning = None
+    if body.generate_variants:
+        try:
+            variants = await term_dictionary.generate_variants([canonical])
+            surfaces += [(v, "auto") for v in variants.get(canonical, [])]
+        except term_dictionary.VariantUnavailable as e:
+            warning = str(e)
+    added = term_dictionary.add_terms(pid, canonical, surfaces)
+    return term_dictionary.TermCreateResponse(added=added, warning=warning)
+
+
+@app.get("/api/term-defaults", response_model=dict[str, list[str]])
+def list_default_terms():
+    """기본 기술 용어 사전 (모든 프로젝트 공통): 정식 표기 → 발음 표기"""
+    return term_dictionary.default_terms()
+
+
+@app.put("/api/projects/{project_id}/term-defaults/{canonical}", status_code=204)
+def set_default_term(project_id: int, canonical: str, enabled: bool = Query(...)):
+    """이 프로젝트에서 기본 사전 용어를 끄거나 다시 켠다"""
+    pid = _project(project_id).id
+    if canonical not in term_dictionary.default_terms():
+        raise HTTPException(404, f"기본 사전에 없는 용어: {canonical}")
+    term_dictionary.set_default_enabled(pid, canonical, enabled)
+    return Response(status_code=204)
+
+
+@app.delete("/api/projects/{project_id}/terms/{term_id}", status_code=204)
+def delete_project_term(project_id: int, term_id: str):
+    if not term_dictionary.delete_term(_project(project_id).id, term_id):
+        raise HTTPException(404, f"Term not found: {term_id}")
+    return Response(status_code=204)
+
+
+@app.get("/api/projects/{project_id}/term-marks", response_model=dict[str, term_dictionary.CandidateTermMarks])
+def candidate_term_marks(project_id: int):
+    """검토 대기 후보의 제목·결정·이유·근거에서 정식 표기와 다르게 적힌 기술 용어 위치 (표시만, 내용은 바꾸지 않음)"""
+    pid = _project(project_id).id
+    return term_dictionary.candidate_marks(db.list_candidates(pid, "pending"), term_dictionary.effective_terms(pid))
 
 
 # ---------------------------------------------------------------- review events (review monitor가 감지한 상태 변화)
@@ -457,7 +587,8 @@ async def agent_chat(req: AgentChatRequest):
     if not req.query.strip():
         raise HTTPException(422, "query is empty")
     try:
-        return await dify.chat(agent, req.query.strip(), req.conversation_id)
+        result = await dify.chat(agent, req.query.strip(), req.conversation_id)
+        return decision_library.guard_superseded_answer(result, db.list_decisions(project.id))
     except dify.DifyNotConfigured as e:
         raise HTTPException(500, str(e))
     except dify.DifyUnavailable as e:

@@ -1,0 +1,243 @@
+[
+  [
+    "pg_anchor",
+    "프로그레스 SQL",
+    "PostgreSQL을 검토했다. 프로그레스 SQL로 옮기지 않는다.",
+    [
+      "PostgreSQL",
+      "SQLite"
+    ],
+    "PostgreSQL"
+  ],
+  [
+    "pg_no_anchor",
+    "프로그레스 SQL",
+    "프로그레스 SQL로 옮기지 않는다.",
+    [
+      "PostgreSQL",
+      "SQLite"
+    ],
+    null
+  ],
+  [
+    "progress_other",
+    "프로그레스 SQL",
+    "PostgreSQL이 아니라 다른 제품 프로그레스 SQL이다.",
+    [
+      "PostgreSQL"
+    ],
+    null
+  ],
+  [
+    "pg_normal",
+    "포스트그레스큐엘",
+    "포스트그레스큐엘을 검토한다.",
+    [
+      "PostgreSQL"
+    ],
+    "PostgreSQL"
+  ],
+  [
+    "sqlite",
+    "에스큐엘라이트",
+    "에스큐엘라이트를 유지한다.",
+    [
+      "SQLite"
+    ],
+    "SQLite"
+  ],
+  [
+    "redis",
+    "레디스",
+    "레디스는 도입하지 않는다.",
+    [
+      "Redis"
+    ],
+    "Redis"
+  ],
+  [
+    "redis_wrong_scope",
+    "레디스",
+    "레디스라는 표현이다.",
+    [
+      "SQLite"
+    ],
+    null
+  ],
+  [
+    "redis_person",
+    "레디스",
+    "레디스는 사람 이름이다.",
+    [
+      "Redis"
+    ],
+    null
+  ],
+  [
+    "redis_boundary",
+    "레디스커버",
+    "프로젝트 레디스커버를 시작한다.",
+    [
+      "Redis"
+    ],
+    null
+  ],
+  [
+    "gha_normal",
+    "깃허브 액션",
+    "깃허브 액션을 도입한다.",
+    [
+      "GitHub Actions",
+      "GitHub"
+    ],
+    "GitHub Actions"
+  ],
+  [
+    "gha_corrupt_anchor",
+    "기터브 액션",
+    "GitHub Actions를 검토했다. 기터브 액션은 보류한다.",
+    [
+      "GitHub Actions",
+      "GitHub"
+    ],
+    "GitHub Actions"
+  ],
+  [
+    "gha_corrupt_unknown",
+    "기터브 액션",
+    "기터브 액션은 보류한다.",
+    [
+      "GitHub Actions",
+      "GitHub"
+    ],
+    null
+  ],
+  [
+    "gha_unseen",
+    "깃허브 액숀",
+    "배포에 깃허브 액숀을 쓴다.",
+    [
+      "GitHub Actions",
+      "GitHub"
+    ],
+    "GitHub Actions"
+  ],
+  [
+    "github",
+    "깃허브",
+    "깃허브 로그인을 쓴다.",
+    [
+      "GitHub",
+      "GitHub Actions"
+    ],
+    "GitHub"
+  ],
+  [
+    "saml",
+    "샘엘",
+    "인증에 샘엘을 쓴다.",
+    [
+      "SAML",
+      "SSO"
+    ],
+    "SAML"
+  ],
+  [
+    "saml_name",
+    "샘엘",
+    "샘엘은 사람 이름이다.",
+    [
+      "SAML"
+    ],
+    null
+  ],
+  [
+    "idp",
+    "아이디피",
+    "사내 아이디피 연동이다.",
+    [
+      "IdP"
+    ],
+    "IdP"
+  ],
+  [
+    "sso",
+    "에스에스오",
+    "에스에스오 계약이다.",
+    [
+      "SSO"
+    ],
+    "SSO"
+  ],
+  [
+    "cicd",
+    "CICD",
+    "CICD를 구성한다.",
+    [
+      "CI/CD"
+    ],
+    "CI/CD"
+  ],
+  [
+    "db",
+    "디비",
+    "디비 쪽은 마무리한다.",
+    [
+      "DB"
+    ],
+    "DB"
+  ],
+  [
+    "db2_other",
+    "DB2",
+    "DB2를 사용한다.",
+    [
+      "DB"
+    ],
+    null
+  ],
+  [
+    "tv",
+    "TV",
+    "TV를 본다.",
+    [
+      "DB"
+    ],
+    null
+  ],
+  [
+    "query_wrong",
+    "검색 에디셋",
+    "검색 에디셋부터 붙인다.",
+    [
+      "Redis"
+    ],
+    null
+  ],
+  [
+    "pg_typo",
+    "포스트그레스큐앨",
+    "포스트그레스큐앨 데이터베이스다.",
+    [
+      "PostgreSQL",
+      "SQLite"
+    ],
+    "PostgreSQL"
+  ],
+  [
+    "none_scope",
+    "기터브",
+    "기터브 표현이다.",
+    [],
+    null
+  ],
+  [
+    "elastic",
+    "일라스틱 서치",
+    "일라스틱 서치는 미결정이다.",
+    [
+      "Elasticsearch"
+    ],
+    "Elasticsearch"
+  ]
+]

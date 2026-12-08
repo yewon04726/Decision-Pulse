@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,260"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1260
+			},
+			"text": " Logo는 운영 환경에서",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " Log",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,750"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 750
+					},
+					"id": 10824,
+					"p": 0.510217,
+					"t_dtw": -1
+				},
+				{
+					"text": "o",
+					"timestamps": {
+						"from": "00:00:00,750",
+						"to": "00:00:01,000"
+					},
+					"offsets": {
+						"from": 750,
+						"to": 1000
+					},
+					"id": 78,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "는",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,230"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1230
+					},
+					"id": 1098,
+					"p": 0.996022,
+					"t_dtw": -1
+				},
+				{
+					"text": " 운영",
+					"timestamps": {
+						"from": "00:00:01,240",
+						"to": "00:00:01,240"
+					},
+					"offsets": {
+						"from": 1240,
+						"to": 1240
+					},
+					"id": 4709,
+					"p": 0.856237,
+					"t_dtw": -1
+				},
+				{
+					"text": " 환",
+					"timestamps": {
+						"from": "00:00:01,240",
+						"to": "00:00:01,240"
+					},
+					"offsets": {
+						"from": 1240,
+						"to": 1240
+					},
+					"id": 29288,
+					"p": 0.999462,
+					"t_dtw": -1
+				},
+				{
+					"text": "경",
+					"timestamps": {
+						"from": "00:00:01,240",
+						"to": "00:00:01,240"
+					},
+					"offsets": {
+						"from": 1240,
+						"to": 1240
+					},
+					"id": 15608,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "에서",
+					"timestamps": {
+						"from": "00:00:01,240",
+						"to": "00:00:01,240"
+					},
+					"offsets": {
+						"from": 1240,
+						"to": 1240
+					},
+					"id": 4885,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_63]",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1260
+					},
+					"id": 50428,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

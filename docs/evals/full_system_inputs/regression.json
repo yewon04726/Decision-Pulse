@@ -1,0 +1,14 @@
+{
+  "measured_at": "2026-12-02T00:50",
+  "backend": {"command": "cd backend && .venv/bin/python -m unittest discover -s tests", "ran": 169, "failures": 0, "errors": 0, "result": "OK", "duration_s": 7.6},
+  "backend_governance_subset": {"command": ".venv/bin/python -m unittest tests.test_deep_review tests.test_trigger_mapping tests.test_review_memo -v", "ran": 86, "result": "OK", "log": "docs/evals/full_system_inputs/governance_unit_tests.txt"},
+  "frontend": {
+    "lint": {"command": "npm run lint", "exit": 0},
+    "typecheck": {"command": "npx tsc --noEmit", "exit": 0},
+    "test": {"command": "npm test", "tests": 8, "pass": 8, "fail": 0},
+    "build": {"command": "npm run build", "attempts": [
+      {"exit": 1, "reason": "Next.js 16.4.0 SecurityFatalError: 알려진 보안 취약점 안내로 build가 멈춤 (코드 오류 아님)", "log": "docs/evals/full_system_inputs/frontend_build.log"},
+      {"exit": 0, "reason": "같은 명령 재실행 — Compiled successfully, 11/11 static pages", "log": "docs/evals/full_system_inputs/frontend_build_retry.log"}]}
+  },
+  "note": "frontend 결과는 이번 세션의 미커밋 변경(demo slider, portfolio carousel, next.config proxyClientMaxBodySize)을 포함한 working tree 기준"
+}

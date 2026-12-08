@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "date_kst": "2026-12-05",
+  "db_before": {
+    "logical_sha256": "e08f548145eb6811016f314507f19cb6be1dac226ec1ef0558e4e16724e0829d",
+    "schema_version": 8
+  },
+  "plan_sha256": "653fd44f91c7ae3a5c85552dd10dea06ddf3a4ba6a4c71013a797838110ffe85",
+  "script_sha256": "f63a5152769fc58fd7134905e328903eabdab2fac70e1264f8652637b60b3a2f",
+  "model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+  "model_sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+  "version": "whisper.cpp version: 1.9.5",
+  "runs": [
+    {
+      "file": "personal_db",
+      "condition": "C0",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-w_3egv1m/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/personal_db/C0",
+        "-np"
+      ],
+      "status": "failed",
+      "seconds": 0.19,
+      "returncode": -6
+    }
+  ],
+  "error": "personal_db/C0 failed; inspect saved logs",
+  "db_after": {
+    "logical_sha256": "e08f548145eb6811016f314507f19cb6be1dac226ec1ef0558e4e16724e0829d",
+    "schema_version": 8
+  }
+}

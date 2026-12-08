@@ -7,8 +7,8 @@ import { setProjectCookie } from "@/lib/project-cookie";
 import { cn } from "@/lib/utils";
 import type { ProjectSummary } from "@/lib/portfolio";
 import { ProjectAside } from "./project-aside";
-import { LAYOUT, ProjectCarousel } from "./project-carousel";
-import { prefersReducedMotion, useCarousel, useMediaQuery } from "./use-carousel";
+import { ProjectCarousel, useLayout } from "./project-carousel";
+import { prefersReducedMotion, useCarousel } from "./use-carousel";
 
 const OPEN_MS = 460;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -19,9 +19,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function ProjectPortfolio({ summaries, initialId }: { summaries: ProjectSummary[]; initialId: number | null }) {
   const router = useRouter();
-  const compact = useMediaQuery("(max-width: 639px)");
+  const { L } = useLayout();
   const initial = Math.max(0, summaries.findIndex((s) => s.project.id === initialId));
-  const carousel = useCarousel(summaries.length, initial, (compact ? LAYOUT.compact : LAYOUT.wide).spread);
+  const carousel = useCarousel(summaries.length, initial, L.spread);
   const [opening, setOpening] = useState(false);
   const selected = summaries[carousel.index];
   const many = summaries.length > 1;
@@ -58,11 +58,11 @@ export function ProjectPortfolio({ summaries, initialId }: { summaries: ProjectS
           <div className="min-w-0">
             <div className="eyebrow">Projects</div>
             <h1 className="mt-3 text-[38px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[52px]">Choose a project</h1>
-            <p className="mt-3 text-[15px] text-muted sm:text-base">
+            <p className="mt-3 text-[18.5px] text-muted sm:text-base">
               Monitor decisions, detect changes, and get notified when it’s time to review.
             </p>
           </div>
-          <div className="hidden shrink-0 text-[15px] tabular-nums text-muted sm:block" aria-live="polite">
+          <div className="hidden shrink-0 text-[18.5px] tabular-nums text-muted sm:block" aria-live="polite">
             <b className="font-semibold text-ink">{pad(carousel.index + 1)}</b> / {pad(summaries.length)}
           </div>
         </div>

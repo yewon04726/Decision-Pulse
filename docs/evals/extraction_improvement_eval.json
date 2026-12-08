@@ -1,0 +1,629 @@
+{
+  "generated_at": "2026-12-02T03:39:05",
+  "protocol": [
+    "FINAL v1 실패 분석 → 개선 (v1은 diagnosis/improvement set으로 강등)",
+    "backend/frontend 회귀",
+    "frozen FINAL v1 1회 재실행 (improvement-set performance)",
+    "새 unseen FINAL v2 작성 (개선 내용·v1·prompt·구현·alias 비공개) → 검증 → freeze",
+    "FINAL v2 production 설정 1회 실행 (blind holdout)",
+    "DEV SET 재실행은 사용자 지시로 생략"
+  ],
+  "production_config": {
+    "mode": "EXTRACTION_MODE=auto (local qwen2.5-7b-instruct → 구조화 실패 시 OpenRouter z-ai/glm-5.3)",
+    "code_hashes": "docs/evals/datasets/improved_pipeline_hashes.txt (v1 재실행 전 기록, v2 실행 후 재확인 동일)"
+  },
+  "final_v1_before": {
+    "documents": 40,
+    "gold": 90,
+    "extracted": 95,
+    "tp": 72,
+    "fp": 23,
+    "fn": 18,
+    "precision": 0.758,
+    "recall": 0.8,
+    "f1": 0.778,
+    "rationale_accuracy": 0.333,
+    "trigger_accuracy": 0.639,
+    "mapping_accuracy": 0.736,
+    "evidence_exact": 0.917,
+    "window_accuracy": 0.455,
+    "critical_errors": 0,
+    "no_decision_fp_candidates": 21,
+    "no_decision_docs_with_fp": "6/7",
+    "must_not_extract_extracted": 6,
+    "invented_rationale": 0,
+    "invented_assumption": 0,
+    "rationale_added_when_gold_none": 3,
+    "very_long_recall": 0.571,
+    "escalation": {
+      "local_only_docs": 29,
+      "escalated_docs": 11,
+      "escalation_rate": 0.275,
+      "reasons": {
+        "stage2_manual_fallback_after_validation_failure": 11
+      },
+      "parse_failures": []
+    },
+    "sum_elapsed_seconds": 2141.5,
+    "avg_seconds_per_doc": 53.5,
+    "openrouter_cost_usd": 0.1524,
+    "llm_calls": 238,
+    "by_length": {
+      "short": {
+        "docs": 8,
+        "gold": 12,
+        "extracted": 10,
+        "tp": 9,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.818,
+        "trigger_accuracy": 0.778,
+        "mapping_accuracy": 0.778,
+        "rationale_accuracy": 0.667,
+        "escalated_docs": 1,
+        "escalation_rate": 0.125,
+        "avg_seconds": 23.9,
+        "max_seconds": 34.0
+      },
+      "medium": {
+        "docs": 14,
+        "gold": 26,
+        "extracted": 29,
+        "tp": 23,
+        "fp": 6,
+        "fn": 3,
+        "precision": 0.793,
+        "recall": 0.885,
+        "f1": 0.836,
+        "trigger_accuracy": 0.696,
+        "mapping_accuracy": 0.739,
+        "rationale_accuracy": 0.348,
+        "escalated_docs": 3,
+        "escalation_rate": 0.214,
+        "avg_seconds": 40.4,
+        "max_seconds": 100.9
+      },
+      "long": {
+        "docs": 12,
+        "gold": 31,
+        "extracted": 40,
+        "tp": 28,
+        "fp": 12,
+        "fn": 3,
+        "precision": 0.7,
+        "recall": 0.903,
+        "f1": 0.789,
+        "trigger_accuracy": 0.643,
+        "mapping_accuracy": 0.714,
+        "rationale_accuracy": 0.286,
+        "escalated_docs": 5,
+        "escalation_rate": 0.417,
+        "avg_seconds": 74.8,
+        "max_seconds": 138.7
+      },
+      "very_long": {
+        "docs": 6,
+        "gold": 21,
+        "extracted": 16,
+        "tp": 12,
+        "fp": 4,
+        "fn": 9,
+        "precision": 0.75,
+        "recall": 0.571,
+        "f1": 0.649,
+        "trigger_accuracy": 0.417,
+        "mapping_accuracy": 0.75,
+        "rationale_accuracy": 0.167,
+        "escalated_docs": 2,
+        "escalation_rate": 0.333,
+        "avg_seconds": 81.3,
+        "max_seconds": 109.4
+      }
+    },
+    "by_trigger_class": {
+      "compound": {
+        "gold": 12,
+        "matched": 10,
+        "recall": 0.833,
+        "trigger_accuracy": 0.6,
+        "mapping_accuracy": 0.8,
+        "critical": 0
+      },
+      "event_date_duration": {
+        "gold": 18,
+        "matched": 14,
+        "recall": 0.778,
+        "trigger_accuracy": 0.929,
+        "mapping_accuracy": 0.929,
+        "critical": 0
+      },
+      "manual_subjective": {
+        "gold": 19,
+        "matched": 14,
+        "recall": 0.737,
+        "trigger_accuracy": 0.929,
+        "mapping_accuracy": 0.929,
+        "critical": 0
+      },
+      "metric_connected": {
+        "gold": 17,
+        "matched": 14,
+        "recall": 0.824,
+        "trigger_accuracy": 0.429,
+        "mapping_accuracy": 0.429,
+        "critical": 0
+      },
+      "needs_mapping": {
+        "gold": 24,
+        "matched": 20,
+        "recall": 0.833,
+        "trigger_accuracy": 0.4,
+        "mapping_accuracy": 0.65,
+        "critical": 0
+      }
+    },
+    "rationale_by_position": {
+      "after": {
+        "correct": 4,
+        "total": 13,
+        "rate": 0.308
+      },
+      "before": {
+        "correct": 6,
+        "total": 34,
+        "rate": 0.176
+      },
+      "explicit": {
+        "correct": 5,
+        "total": 13,
+        "rate": 0.385
+      },
+      "none": {
+        "correct": 9,
+        "total": 12,
+        "rate": 0.75
+      }
+    },
+    "errors_by_type": {
+      "missing_rationale": 30,
+      "wrong_trigger": 26,
+      "false_decision": 23,
+      "wrong_metric_mapping": 19,
+      "missed_decision": 18,
+      "must_not_extract_extracted": 6,
+      "rationale_added_when_gold_none": 3
+    }
+  },
+  "final_v1_after": {
+    "documents": 40,
+    "gold": 90,
+    "extracted": 114,
+    "tp": 83,
+    "fp": 31,
+    "fn": 7,
+    "precision": 0.728,
+    "recall": 0.922,
+    "f1": 0.814,
+    "rationale_accuracy": 0.422,
+    "trigger_accuracy": 0.843,
+    "mapping_accuracy": 0.916,
+    "evidence_exact": 0.976,
+    "window_accuracy": 0.583,
+    "critical_errors": 0,
+    "no_decision_fp_candidates": 17,
+    "no_decision_docs_with_fp": "2/7",
+    "must_not_extract_extracted": 3,
+    "invented_rationale": 0,
+    "invented_assumption": 0,
+    "rationale_added_when_gold_none": 8,
+    "very_long_recall": 0.952,
+    "escalation": {
+      "local_only_docs": 35,
+      "escalated_docs": 5,
+      "escalation_rate": 0.125,
+      "reasons": {
+        "stage2_manual_fallback_after_validation_failure": 4,
+        "compound_trigger_structuring_failed": 1
+      },
+      "parse_failures": []
+    },
+    "sum_elapsed_seconds": 2397.3,
+    "avg_seconds_per_doc": 59.9,
+    "openrouter_cost_usd": 0.0452,
+    "llm_calls": 186,
+    "by_length": {
+      "short": {
+        "docs": 8,
+        "gold": 12,
+        "extracted": 9,
+        "tp": 9,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857,
+        "trigger_accuracy": 0.889,
+        "mapping_accuracy": 0.889,
+        "rationale_accuracy": 0.556,
+        "escalated_docs": 0,
+        "escalation_rate": 0.0,
+        "avg_seconds": 24.8,
+        "max_seconds": 44.4
+      },
+      "medium": {
+        "docs": 14,
+        "gold": 26,
+        "extracted": 28,
+        "tp": 24,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.857,
+        "recall": 0.923,
+        "f1": 0.889,
+        "trigger_accuracy": 0.875,
+        "mapping_accuracy": 0.875,
+        "rationale_accuracy": 0.542,
+        "escalated_docs": 2,
+        "escalation_rate": 0.143,
+        "avg_seconds": 39.4,
+        "max_seconds": 84.1
+      },
+      "long": {
+        "docs": 12,
+        "gold": 31,
+        "extracted": 44,
+        "tp": 30,
+        "fp": 14,
+        "fn": 1,
+        "precision": 0.682,
+        "recall": 0.968,
+        "f1": 0.8,
+        "trigger_accuracy": 0.867,
+        "mapping_accuracy": 0.933,
+        "rationale_accuracy": 0.367,
+        "escalated_docs": 2,
+        "escalation_rate": 0.167,
+        "avg_seconds": 67.7,
+        "max_seconds": 134.7
+      },
+      "very_long": {
+        "docs": 6,
+        "gold": 21,
+        "extracted": 33,
+        "tp": 20,
+        "fp": 13,
+        "fn": 1,
+        "precision": 0.606,
+        "recall": 0.952,
+        "f1": 0.741,
+        "trigger_accuracy": 0.75,
+        "mapping_accuracy": 0.95,
+        "rationale_accuracy": 0.3,
+        "escalated_docs": 1,
+        "escalation_rate": 0.167,
+        "avg_seconds": 139.2,
+        "max_seconds": 217.2
+      }
+    },
+    "by_trigger_class": {
+      "compound": {
+        "gold": 12,
+        "matched": 12,
+        "recall": 1.0,
+        "trigger_accuracy": 0.75,
+        "mapping_accuracy": 1.0,
+        "critical": 0
+      },
+      "event_date_duration": {
+        "gold": 18,
+        "matched": 16,
+        "recall": 0.889,
+        "trigger_accuracy": 0.875,
+        "mapping_accuracy": 0.875,
+        "critical": 0
+      },
+      "manual_subjective": {
+        "gold": 19,
+        "matched": 16,
+        "recall": 0.842,
+        "trigger_accuracy": 1.0,
+        "mapping_accuracy": 1.0,
+        "critical": 0
+      },
+      "metric_connected": {
+        "gold": 17,
+        "matched": 16,
+        "recall": 0.941,
+        "trigger_accuracy": 0.812,
+        "mapping_accuracy": 0.812,
+        "critical": 0
+      },
+      "needs_mapping": {
+        "gold": 24,
+        "matched": 23,
+        "recall": 0.958,
+        "trigger_accuracy": 0.783,
+        "mapping_accuracy": 0.913,
+        "critical": 0
+      }
+    },
+    "rationale_by_position": {
+      "after": {
+        "correct": 6,
+        "total": 14,
+        "rate": 0.429
+      },
+      "before": {
+        "correct": 13,
+        "total": 37,
+        "rate": 0.351
+      },
+      "explicit": {
+        "correct": 10,
+        "total": 18,
+        "rate": 0.556
+      },
+      "none": {
+        "correct": 6,
+        "total": 14,
+        "rate": 0.429
+      }
+    },
+    "errors_by_type": {
+      "false_decision": 31,
+      "wrong_trigger": 13,
+      "missing_rationale": 11,
+      "rationale_added_when_gold_none": 8,
+      "missed_decision": 7,
+      "wrong_metric_mapping": 7,
+      "must_not_extract_extracted": 3
+    }
+  },
+  "final_v2_holdout": {
+    "documents": 20,
+    "gold": 42,
+    "extracted": 47,
+    "tp": 36,
+    "fp": 11,
+    "fn": 6,
+    "precision": 0.766,
+    "recall": 0.857,
+    "f1": 0.809,
+    "rationale_accuracy": 0.333,
+    "trigger_accuracy": 0.611,
+    "mapping_accuracy": 0.694,
+    "evidence_exact": 1.0,
+    "window_accuracy": 0.273,
+    "critical_errors": 0,
+    "no_decision_fp_candidates": 3,
+    "no_decision_docs_with_fp": "3/4",
+    "must_not_extract_extracted": 2,
+    "invented_rationale": 0,
+    "invented_assumption": 0,
+    "rationale_added_when_gold_none": 4,
+    "very_long_recall": 0.667,
+    "escalation": {
+      "local_only_docs": 16,
+      "escalated_docs": 4,
+      "escalation_rate": 0.2,
+      "reasons": {
+        "stage2_manual_fallback_after_validation_failure": 4
+      },
+      "parse_failures": []
+    },
+    "sum_elapsed_seconds": 1156.4,
+    "avg_seconds_per_doc": 57.8,
+    "openrouter_cost_usd": 0.0548,
+    "llm_calls": 101,
+    "by_length": {
+      "short": {
+        "docs": 4,
+        "gold": 6,
+        "extracted": 7,
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.857,
+        "recall": 1.0,
+        "f1": 0.923,
+        "trigger_accuracy": 0.833,
+        "mapping_accuracy": 0.833,
+        "rationale_accuracy": 0.333,
+        "escalated_docs": 0,
+        "escalation_rate": 0.0,
+        "avg_seconds": 26.3,
+        "max_seconds": 38.9
+      },
+      "medium": {
+        "docs": 8,
+        "gold": 15,
+        "extracted": 17,
+        "tp": 14,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.824,
+        "recall": 0.933,
+        "f1": 0.875,
+        "trigger_accuracy": 0.571,
+        "mapping_accuracy": 0.714,
+        "rationale_accuracy": 0.429,
+        "escalated_docs": 2,
+        "escalation_rate": 0.25,
+        "avg_seconds": 44.2,
+        "max_seconds": 74.8
+      },
+      "long": {
+        "docs": 6,
+        "gold": 12,
+        "extracted": 13,
+        "tp": 10,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.769,
+        "recall": 0.833,
+        "f1": 0.8,
+        "trigger_accuracy": 0.6,
+        "mapping_accuracy": 0.7,
+        "rationale_accuracy": 0.1,
+        "escalated_docs": 0,
+        "escalation_rate": 0.0,
+        "avg_seconds": 62.9,
+        "max_seconds": 112.3
+      },
+      "very_long": {
+        "docs": 2,
+        "gold": 9,
+        "extracted": 10,
+        "tp": 6,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.6,
+        "recall": 0.667,
+        "f1": 0.632,
+        "trigger_accuracy": 0.5,
+        "mapping_accuracy": 0.5,
+        "rationale_accuracy": 0.5,
+        "escalated_docs": 2,
+        "escalation_rate": 1.0,
+        "avg_seconds": 160.2,
+        "max_seconds": 174.1
+      }
+    },
+    "by_trigger_class": {
+      "compound": {
+        "gold": 4,
+        "matched": 4,
+        "recall": 1.0,
+        "trigger_accuracy": 0.25,
+        "mapping_accuracy": 0.5,
+        "critical": 0
+      },
+      "event_date_duration": {
+        "gold": 8,
+        "matched": 7,
+        "recall": 0.875,
+        "trigger_accuracy": 1.0,
+        "mapping_accuracy": 1.0,
+        "critical": 0
+      },
+      "manual_subjective": {
+        "gold": 8,
+        "matched": 7,
+        "recall": 0.875,
+        "trigger_accuracy": 0.571,
+        "mapping_accuracy": 0.571,
+        "critical": 0
+      },
+      "metric_connected": {
+        "gold": 11,
+        "matched": 8,
+        "recall": 0.727,
+        "trigger_accuracy": 0.625,
+        "mapping_accuracy": 0.625,
+        "critical": 0
+      },
+      "needs_mapping": {
+        "gold": 11,
+        "matched": 10,
+        "recall": 0.909,
+        "trigger_accuracy": 0.5,
+        "mapping_accuracy": 0.7,
+        "critical": 0
+      }
+    },
+    "rationale_by_position": {
+      "after": {
+        "correct": 4,
+        "total": 6,
+        "rate": 0.667
+      },
+      "before": {
+        "correct": 4,
+        "total": 19,
+        "rate": 0.211
+      },
+      "explicit": {
+        "correct": 1,
+        "total": 4,
+        "rate": 0.25
+      },
+      "none": {
+        "correct": 3,
+        "total": 7,
+        "rate": 0.429
+      }
+    },
+    "errors_by_type": {
+      "wrong_trigger": 14,
+      "false_decision": 11,
+      "wrong_metric_mapping": 11,
+      "missed_decision": 6,
+      "missing_rationale": 6,
+      "rationale_added_when_gold_none": 4,
+      "must_not_extract_extracted": 2
+    }
+  },
+  "mapping_error_directions": {
+    "final_v1_before": {
+      "NEEDS_MAPPING->MANUAL": 9,
+      "CONNECTED->MANUAL": 7,
+      "CONNECTED->NEEDS_MAPPING": 1,
+      "MANUAL->NEEDS_MAPPING": 1,
+      "MANUAL->None": 1
+    },
+    "final_v1_after": {
+      "CONNECTED->NEEDS_MAPPING": 3,
+      "MANUAL->None": 2,
+      "NEEDS_MAPPING->None": 1,
+      "NEEDS_MAPPING->MANUAL": 1
+    },
+    "final_v2_holdout": {
+      "NEEDS_MAPPING->MANUAL": 4,
+      "CONNECTED->NEEDS_MAPPING": 3,
+      "MANUAL->None": 3,
+      "MANUAL->NEEDS_MAPPING": 1
+    },
+    "note": "모든 run에서 → CONNECTED 방향 오류 0 (critical 0)"
+  },
+  "targets": {
+    "F1>=0.85": false,
+    "Precision>=0.85": false,
+    "Recall>=0.85": true,
+    "Trigger>=0.80": false,
+    "Mapping>=0.85": false,
+    "Rationale>=0.60": false,
+    "Critical==0": true
+  },
+  "tests": {
+    "backend": {
+      "ran": 192,
+      "result": "OK",
+      "new": 23,
+      "file": "backend/tests/test_extraction_improvements.py"
+    },
+    "frontend": {
+      "lint": 0,
+      "typecheck": 0,
+      "test": "8/8",
+      "build": "1회차 Next.js SecurityFatalError 안내로 중단 → 2회차 통과 (11/11 pages)"
+    }
+  },
+  "data_integrity": {
+    "final_v1_checksums_after": "45/45 OK",
+    "final_v2_checksums_after": "25/25 OK",
+    "production_decision_candidate_db": "평가는 scripts/run_extraction_comparison.py (DB 저장 없음) — Decision/Candidate DB 미변경"
+  },
+  "files": {
+    "v1_after_scoring": "docs/evals/final_v1_improved_scoring.json",
+    "v1_after_report": "docs/evals/final_v1_improved_report.json",
+    "v2_scoring": "docs/evals/final_v2_scoring.json",
+    "v2_report": "docs/evals/final_v2_report.json",
+    "v2_dataset": "docs/evals/datasets/final_extraction_v2/",
+    "run_logs": [
+      "docs/evals/datasets/final_v1_improved_run.log",
+      "docs/evals/datasets/final_v2_run.log"
+    ]
+  }
+}

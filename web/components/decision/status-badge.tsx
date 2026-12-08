@@ -13,7 +13,7 @@ const STATUS: Record<DisplayStatus, { label: string; text: string; dot: string }
 export function StatusBadge({ status, className }: { status: DisplayStatus; className?: string }) {
   const { label, text, dot } = STATUS[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em]", text, className)}>
+    <span className={cn("inline-flex items-center gap-1.5 text-[14.5px] font-semibold uppercase tracking-[0.08em]", text, className)}>
       <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden />
       {label}
     </span>
@@ -30,20 +30,20 @@ const SOURCE_LABEL: Record<SourceType, string> = {
 
 export function SourceTypeBadge({ type }: { type: SourceType }) {
   return (
-    <span className="inline-flex shrink-0 items-center rounded border border-line-strong px-1.5 py-px text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-2">
+    <span className="inline-flex shrink-0 items-center rounded border border-line-strong px-1.5 py-px text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-2">
       {SOURCE_LABEL[type]}
     </span>
   );
 }
 
 export function TopicTag({ topic }: { topic: string }) {
-  return <span className="font-mono text-[11px] text-muted">#{topic}</span>;
+  return <span className="font-mono text-[14.5px] text-muted">#{topic}</span>;
 }
 
 /** 사람이 작성한 원문 표시 (Review Queue 승인 여부와는 별개) */
 export function HumanAuthoredTag() {
   return (
-    <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-faint" title="사람이 작성한 원문">
+    <span className="text-[14px] font-medium uppercase tracking-[0.08em] text-faint" title="사람이 작성한 원문">
       human-authored
     </span>
   );
@@ -61,7 +61,7 @@ const MAPPING: Record<MappingStatus, { label: string; short: string; filled: boo
 export function MappingBadge({ status, className }: { status: MappingStatus; className?: string }) {
   const m = MAPPING[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-2", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-ink-2", className)}>
       <span aria-hidden className={cn("size-2 shrink-0 rounded-full", m.filled ? "bg-ink" : "border border-ink-2")} />
       {m.label}
     </span>
@@ -79,7 +79,7 @@ export function ReviewStateBadge({ decision, className }: { decision: DecisionVi
     return <StatusBadge status={status} className={className} />;
   }
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 text-[14.5px] font-semibold uppercase tracking-[0.08em] text-muted", className)}>
       <span aria-hidden className="size-1.5 shrink-0 rounded-full border border-muted" />
       {MAPPING[ts.mapping_status].short}
     </span>

@@ -28,7 +28,7 @@ export function TriggerGauge({
   return (
     <div>
       <div className={cn("flex items-baseline justify-between gap-3", bare && "sr-only")}>
-        <span className={cn("font-mono text-muted", size === "sm" ? "text-[11px]" : "text-xs")}>
+        <span className={cn("font-mono text-muted", size === "sm" ? "text-[14.5px]" : "text-xs")}>
           {formatTriggerRaw(trigger)}
         </span>
         <span
@@ -57,7 +57,7 @@ export function TriggerGauge({
         <div className="absolute inset-y-[-4px] left-3/4 w-px bg-ink" title={`threshold ${trigger.threshold}`} />
       </div>
       {size === "md" && (
-        <div className="mt-1.5 flex justify-between text-[11px] text-faint">
+        <div className="mt-1.5 flex justify-between text-[14.5px] text-faint">
           <span>{metricLabel(trigger)}</span>
           <span className="tabular-nums">threshold {formatNumber(trigger.threshold)}</span>
         </div>
@@ -94,10 +94,10 @@ export function V2TriggerView({
       <div className="flex flex-wrap items-center gap-1.5">
         <MappingBadge status={mapping} />
         {trigger.type === "compound" && (
-          <span className="rounded border border-line-strong px-1 text-[10px] font-semibold text-ink-2">{trigger.logic}</span>
+          <span className="rounded border border-line-strong px-1 text-[14px] font-semibold text-ink-2">{trigger.logic}</span>
         )}
       </div>
-      <p className={cn("mt-1.5 font-mono text-ink-2", size === "sm" ? "line-clamp-2 text-[11px]" : "text-xs")}>{summary}</p>
+      <p className={cn("mt-1.5 font-mono text-ink-2", size === "sm" ? "line-clamp-2 text-[14.5px]" : "text-xs")}>{summary}</p>
       {size === "md" && raw && raw !== summary && <p className="mt-1 text-xs text-muted">원문: {raw}</p>}
     </div>
   );

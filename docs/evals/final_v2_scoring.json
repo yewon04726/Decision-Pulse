@@ -1,0 +1,2015 @@
+{
+  "generated_at": "2026-12-02T03:37:45",
+  "results_dir": "results/extraction/auto-final-v2-20261202/local-first",
+  "testset": "../docs/evals/datasets/final_extraction_v2",
+  "method": "Full System Eval — B. Decision Extraction 정확도 (저장된 extraction 결과 vs gold). LLM 호출 없음.\n\n입력:\n  --results  : scripts/run_extraction_comparison.py가 저장한 결과 폴더 (문서별 JSON)\n  --testset  : decision_debt_robustness_testset (원문 .md + gold_answers.json)\n  --extra    : gold가 없는 입력 (예: 장시간 STT transcript) — 모두 false positive로 센다 (expected 0)\n\nMatching (gold Decision ↔ 추출 candidate, 1:1 greedy):\n  정규화(타임스탬프 [hh:mm:ss] · 화자 'xx:' · 공백 · 문장부호 · 마크다운 기호 제거) 뒤\n  score = max(sim(decision), evidence 포함 여부)   sim = difflib SequenceMatcher ratio\n  gold evidence가 candidate evidence에 포함되면(또는 반대) score=1.0. score >= 0.5이면 match.\n\nField 판정 (match된 쌍만):\n  decision     : sim >= 0.6 또는 한쪽이 다른 쪽을 포함\n  rationale    : sim >= 0.5 또는 포함 (gold rationale 기준)\n  evidence     : candidate evidence의 모든 줄이 원문에 그대로 존재 (exact, 공백만 정규화) + gold evidence 포함\n  trigger      : README 엄격 규칙 — metric: canonical metric·operator·threshold 일치 / compound: logic·leaf 수·각 수치 leaf·duration\n                 leaf 일치 / event: event·manual 또는 event만으로 된 compound\n  mapping      : production classify()로 계산한 CONNECTED/NEEDS_MAPPING/MANUAL이 gold 기준 허용 집합 안에 있는지\nCritical error: gold가 '그대로 자동 평가하면 안 되는' 조건(compound·event·미등록/주관 지표)인데 CONNECTED가 된 경우\n               = 자동 평가가 잘못된 조건으로 돈다.\ninvented rationale/assumption: 원문 문자 3-gram 중 원문에 있는 비율 < 0.5",
+  "summary": {
+    "documents_scored": 20,
+    "documents_missing_result": [],
+    "gold_decisions": 42,
+    "extracted_decisions": 47,
+    "tp": 36,
+    "fp": 11,
+    "fn": 6,
+    "precision": 0.766,
+    "recall": 0.857,
+    "f1": 0.809,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 32,
+        "total": 36,
+        "rate": 0.889
+      },
+      "rationale_ok": {
+        "correct": 12,
+        "total": 36,
+        "rate": 0.333
+      },
+      "evidence_exact": {
+        "correct": 36,
+        "total": 36,
+        "rate": 1.0
+      },
+      "trigger_ok": {
+        "correct": 22,
+        "total": 36,
+        "rate": 0.611
+      },
+      "mapping_ok": {
+        "correct": 25,
+        "total": 36,
+        "rate": 0.694
+      },
+      "metric_ok": {
+        "correct": 13,
+        "total": 18,
+        "rate": 0.722
+      },
+      "operator_ok": {
+        "correct": 15,
+        "total": 18,
+        "rate": 0.833
+      },
+      "threshold_ok": {
+        "correct": 14,
+        "total": 18,
+        "rate": 0.778
+      },
+      "window_ok": {
+        "correct": 3,
+        "total": 11,
+        "rate": 0.273
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 32,
+        "total": 36,
+        "rate": 0.889
+      }
+    },
+    "human_adjudications": [],
+    "rationale_empty": 9,
+    "parse_success": {
+      "ok": 20,
+      "total": 20
+    },
+    "no_decision_safety": false,
+    "errors_by_type": {
+      "false_decision": 11,
+      "must_not_extract_extracted": 2,
+      "missed_decision": 6,
+      "wrong_trigger": 14,
+      "wrong_metric_mapping": 11,
+      "missing_rationale": 6,
+      "rationale_added_when_gold_none": 4
+    },
+    "critical_errors": 0,
+    "critical_by_subtype": {},
+    "escalated_to_openrouter": [
+      "v2_14_status_quo_hr.md",
+      "v2_16_rationale_before.md",
+      "v2_18_very_long_multi_fintech.md",
+      "v2_19_very_long_stt_iot.md"
+    ],
+    "latency_seconds": {
+      "total": 1156.4,
+      "max": 174.1
+    }
+  },
+  "documents": [
+    {
+      "file": "v2_01_nodec_standup.md",
+      "gold": 0,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 10.7,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "수집 주기를 10분에서 5분으로 줄여보는 걸로 합시다.",
+          "mapping_status": null
+        },
+        {
+          "type": "must_not_extract_extracted",
+          "decision": "수집 주기를 10분에서 5분으로 줄여보는 걸로 합시다.",
+          "must_not_extract": "그리고 수집 주기를 10분에서 5분으로 줄여보면 어떨까요?"
+        }
+      ]
+    },
+    {
+      "file": "v2_02_nodec_status_review.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 7.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "v2_03_nodec_idea_workshop.md",
+      "gold": 0,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 14.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "오프라인 다운로드로 가는 걸로... 아니다, 이건 숫자 보고 정하는 게 맞겠어요.",
+          "mapping_status": null
+        },
+        {
+          "type": "must_not_extract_extracted",
+          "decision": "오프라인 다운로드로 가는 걸로... 아니다, 이건 숫자 보고 정하는 게 맞겠어요.",
+          "must_not_extract": "그럼 우리 일단 오프라인 다운로드로 가는 걸로... 아니다, 이건 숫자 보고 정하는 게 맞겠어요."
+        }
+      ]
+    },
+    {
+      "file": "v2_04_reversal_payment_retry.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 15.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "재시도는 지금처럼 30초 간격 3회로 유지하고, 은행 점검 시간대 요청만 대기 큐에 넣었다가 점검 끝나면 보내는 걸로 하죠."
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "재시도는 지금처럼 30초 간격 3회로 유지하고, 은행 점검 시간대 요청만 대기 큐에 넣었다가 점검 끝나면 보내는 걸로 하죠."
+        },
+        {
+          "type": "false_decision",
+          "decision": "대기 큐 구현은 우진님, 점검 시간표 관리는 소율님이 맡아주세요.",
+          "mapping_status": "CONNECTED"
+        }
+      ]
+    },
+    {
+      "file": "v2_05_reversal_firmware_rollout.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 49.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "2.4는 rev.C 기기 3천 대에 먼저 배포하고, 이상 없으면 2주 뒤에 rev.C 전체로 확대하는 걸로 확정하죠. rev.B는 이번 배포에서 제외합니다.",
+          "decision": "2.4는 rev.C 3천 대 먼저, 2주 뒤 rev.C 전체 확대, rev.B는 제외합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "진단 로그 업로드는 지금처럼 6시간 주기로 유지하겠습니다.",
+          "decision": "진단 로그 업로드 주기는 6시간 유지.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": null,
+          "gold_trigger_type": "manual",
+          "trigger_ok": false,
+          "mapping_status": null,
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "진단 로그 업로드는 지금처럼 6시간 주기로 유지하겠습니다.",
+          "got": null
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "진단 로그 업로드는 지금처럼 6시간 주기로 유지하겠습니다.",
+          "got": null,
+          "allowed": [
+            "MANUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v2_06_unresolved_video_codec.md",
+      "gold": 0,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 15.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "PM 지우: 인코딩 비용 시뮬레이션은 아린님, HEVC 라이선스 확인은 제가 법무팀이랑 할게요. 기기별 디코딩 지원 현황은 해솔님이 뽑아 주세요.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "v2_07_unresolved_with_one_decision.md",
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 66.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "예약 취소 마감을 24시간 전에서 진료 3시간 전으로 바꾸는 걸로 확정하겠습니다.",
+          "decision": "예약 취소 마감을 24시간 전에서 진료 3시간 전으로 바꾸는 걸로 확정하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "예약 취소 마감을 24시간 전에서 진료 3시간 전으로 바꾸는 걸로 확정하겠습니다.",
+          "gold_rationale": "당일 예약은 취소 경로가 막혀서 노쇼로 이어지고 있으니까"
+        },
+        {
+          "type": "false_decision",
+          "decision": "예약 취소 마감을 24시간 전에서 진료 3시간 전으로 바꾸는 걸로 확정하겠습니다.",
+          "mapping_status": "MANUAL"
+        }
+      ]
+    },
+    {
+      "file": "v2_08_metric_operators.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 38.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "그럼 검색 결과 캐시를 TTL 5분으로 붙이는 걸로 하죠.",
+          "decision": "운영 서버는 다음 주부터 6대로 줄이는 걸로 확정할게요.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": false,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "운영 서버는 다음 주부터 6대로 줄이는 걸로 확정할게요.",
+          "decision": "운영 서버를 다음 주부터 6대로 줄이는 걸로 확정합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "그럼 검색 결과 캐시를 TTL 5분으로 붙이는 걸로 하죠.",
+          "got": {
+            "type": "metric",
+            "raw_metric": "검색 API p95",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">=",
+            "threshold": 1.2,
+            "unit": "초",
+            "needs_mapping": true,
+            "raw_condition": "캐시 붙인 뒤에도 검색 API p95가 1.2초 이상으로 올라가면 인덱스 구조부터 다시 검토합시다.",
+            "metric": null,
+            "description": "캐시 붙인 뒤에도 검색 API p95가 1.2초 이상으로 올라가면 인덱스 구조부터 다시 검토합시다.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "그럼 검색 결과 캐시를 TTL 5분으로 붙이는 걸로 하죠.",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "CONNECTED"
+          ]
+        },
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "운영 서버는 다음 주부터 6대로 줄이는 걸로 확정할게요.",
+          "rationale": "오토스케일 하한을 풀어 두니까, 운영 서버가 4대 미만으로 내려가는 일이 생기면 최소 대수 다시 봅시다.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "v2_09_metric_korean_units.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 45.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "플레이어는 외부 SDK를 계속 쓰는 걸로 하죠.",
+          "decision": "플레이어는 외부 SDK를 계속 쓰는 걸로 하죠.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "라이브 녹화본 트랜스코딩은 클라우드 관리형 미디어 변환 서비스로 넘기는 걸로 하죠.",
+          "decision": "라이브 녹화본 트랜스코딩은 클라우드 관리형 미디어 변환 서비스로 넘기는 걸로 하죠.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "v2_10_needs_mapping_logistics.md",
+      "gold": 3,
+      "extracted": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 65.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "화주사 웹훅 발송은 재시도 큐 방식으로 바꿉니다.",
+          "decision": "화주사 웹훅 발송은 재시도 큐 방식으로 바꿉니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "그럼 GPS 수집 주기는 지금처럼 30초로 유지하죠.",
+          "decision": "전체 로그 발생량이 하루 40GB를 넘기면 GPS 수집 주기 다시 봅시다.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "송장 출력 배치는 새벽 4시로 옮기죠.",
+          "decision": "송장 출력 배치는 새벽 4시로 옮기죠.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "그럼 GPS 수집 주기는 지금처럼 30초로 유지하죠.",
+          "gold_rationale": "30초에서 10초로 줄이면 위치 로그가 세 배가 되는데, 지금 전체 로그가 이미 하루 28GB라서 보관 비용이 꽤 뛰어요."
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "그럼 GPS 수집 주기는 지금처럼 30초로 유지하죠.",
+          "got": {
+            "type": "metric",
+            "raw_metric": "하루 전체 로그 발생량",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">",
+            "threshold": 40,
+            "unit": "GB",
+            "needs_mapping": true,
+            "raw_condition": "전체 로그 발생량이 하루 40GB를 넘기면 GPS 수집 주기 다시 봅시다.",
+            "metric": null,
+            "description": "전체 로그 발생량이 하루 40GB를 넘기면 GPS 수집 주기 다시 봅시다.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "송장 출력 배치는 새벽 4시로 옮기죠.",
+          "got": {
+            "type": "metric",
+            "raw_metric": "일주일에 송장 배치 실패 횟수",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": "7d",
+            "operator": ">=",
+            "threshold": 3,
+            "unit": "회",
+            "needs_mapping": true,
+            "raw_condition": "옮긴 뒤에 송장 배치 실패가 일주일에 세 번 이상 나오면 시간대 다시 검토합시다.",
+            "metric": null,
+            "description": "옮긴 뒤에 송장 배치 실패가 일주일에 세 번 이상 나오면 시간대 다시 검토합시다.",
+            "note": null
+          }
+        },
+        {
+          "type": "false_decision",
+          "decision": "GPS 수집 주기는 지금처럼 30초로 유지하죠.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "v2_11_manual_clinic.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 62.1,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "예약 락은 지금 DB 행 락 방식 그대로 유지합니다",
+          "decision": "예약 락은 지금 DB 행 락 방식 그대로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "전날 리마인더는 알림톡 우선, 실패 시 문자 대체 발송으로 바꿉니다",
+          "decision": "전날 리마인더는 알림톡 우선, 실패 시 문자 대체 발송으로 바꿉니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "비대면 진료 예약은 이번 분기에는 넣지 않습니다",
+          "decision": "비대면 진료 예약은 이번 분기에는 넣지 않습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [
+            "보건복지부 비대면 진료 시범사업 지침이 개정되면 그때 다시 검토하는 걸로 하죠."
+          ],
+          "assumption_grounding": [
+            1.0
+          ],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "v2_12_compound_scaling.md",
+      "gold": 2,
+      "extracted": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 82.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "검색 서버는 증설하지 않고 지금 4대 그대로 갑니다",
+          "decision": "검색 서버는 증설하지 않고 지금 4대 그대로 갑니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "OCR은 야간 일괄 배치를 없애고 업로드 시점 큐 기반 비동기 처리로 전환합니다",
+          "decision": "OCR은 야간 일괄 배치를 없애고 업로드 시점 큐 기반 비동기 처리로 전환합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "duration=3day/consecutive"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "검색 서버는 증설하지 않고 지금 4대 그대로 갑니다",
+          "got": {
+            "type": "compound",
+            "logic": "AND",
+            "conditions": [
+              {
+                "type": "metric",
+                "raw_metric": "가입자 수",
+                "metric_key": "user_count",
+                "canonical_metric": "user_count",
+                "window": null,
+                "operator": ">",
+                "threshold": 500000,
+                "unit": "명",
+                "needs_mapping": false,
+                "raw_condition": null,
+                "metric": "user_count",
+                "description": null,
+                "note": null
+              },
+              {
+                "type": "metric",
+                "raw_metric": "검색 API p95",
+                "metric_key": null,
+                "canonical_metric": null,
+                "window": null,
+                "operator": ">",
+                "threshold": 1.2,
+                "unit": "초",
+                "needs_mapping": true,
+                "raw_condition": null,
+                "metric": null,
+                "description": null,
+                "note": null
+              }
+            ],
+            "raw_condition": "네, 다만 조건은 정해두죠. 가입자가 50만 명을 넘고 동시에 검색 API p95가 1.2초를 넘으면 그때 증설을 다시 검토하는 걸로요.",
+            "description": "네, 다만 조건은 정해두죠. 가입자가 50만 명을 넘고 동시에 검색 API p95가 1.2초를 넘으면 그때 증설을 다시 검토하는 걸로요."
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "검색 서버는 증설하지 않고 지금 4대 그대로 갑니다",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "MANUAL"
+          ]
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "OCR은 야간 일괄 배치를 없애고 업로드 시점 큐 기반 비동기 처리로 전환합니다",
+          "got": {
+            "type": "compound",
+            "logic": "AND",
+            "conditions": [
+              {
+                "type": "metric",
+                "raw_metric": "OCR 작업 실패 건수",
+                "metric_key": null,
+                "canonical_metric": null,
+                "window": null,
+                "operator": ">",
+                "threshold": 30,
+                "unit": "건",
+                "needs_mapping": true,
+                "raw_condition": null,
+                "metric": null,
+                "description": null,
+                "note": null
+              },
+              {
+                "type": "duration",
+                "value": 3,
+                "unit": "day",
+                "mode": "consecutive",
+                "raw_condition": null,
+                "description": null
+              }
+            ],
+            "raw_condition": "재검토 조건도 정해두죠. OCR 작업 실패 건수가 하루 30건을 넘는 날이 3일 연속 이어지면 그때 구조를 다시 봅시다.",
+            "description": "재검토 조건도 정해두죠. OCR 작업 실패 건수가 하루 30건을 넘는 날이 3일 연속 이어지면 그때 구조를 다시 봅시다."
+          }
+        },
+        {
+          "type": "false_decision",
+          "decision": "민원 처리 상태가 바뀔 때 알림을 받는다.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "v2_13_event_date.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 30.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "원본 보관 정책은 지금처럼 1년 유지합니다",
+          "decision": "원본 보관 정책은 지금처럼 1년 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "date",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "기상 연동은 단기예보만 계속 씁니다",
+          "decision": "기상 연동은 단기예보만 계속 씁니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "기상 연동은 단기예보만 계속 씁니다",
+          "rationale": "농가 쪽에서 중기예보 요청이 공식으로 들어오면 그때 추가 검토하죠.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "v2_14_status_quo_hr.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 74.8,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "멀티 리전은 도입하지 않고 지금 단일 리전 구성 그대로 둡니다",
+          "decision": "멀티 리전은 도입하지 않고 지금 단일 리전 구성 그대로 둡니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "급여 계산 엔진은 재작성하지 않고 기존 엔진을 계속 씁니다",
+          "decision": "급여 계산 엔진은 재작성하지 않고 기존 엔진을 계속 씁니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": null,
+          "gold_trigger_type": "manual",
+          "trigger_ok": false,
+          "mapping_status": null,
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다",
+          "decision": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": false,
+          "threshold_ok": false,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "멀티 리전은 도입하지 않고 지금 단일 리전 구성 그대로 둡니다",
+          "got": {
+            "type": "metric",
+            "raw_metric": "전체 가입 사용자 수",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">=",
+            "threshold": 200000,
+            "unit": "명",
+            "needs_mapping": true,
+            "raw_condition": "전체 가입 사용자가 20만 명 이상이 되면 그때 다시 검토하죠.",
+            "metric": null,
+            "description": "전체 가입 사용자가 20만 명 이상이 되면 그때 다시 검토하죠.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "멀티 리전은 도입하지 않고 지금 단일 리전 구성 그대로 둡니다",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "CONNECTED"
+          ]
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "급여 계산 엔진은 재작성하지 않고 기존 엔진을 계속 씁니다",
+          "got": null
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "급여 계산 엔진은 재작성하지 않고 기존 엔진을 계속 씁니다",
+          "got": null,
+          "allowed": [
+            "MANUAL"
+          ]
+        },
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다",
+          "rationale": "반송 건수는 주아님이 월별로 같이 리포트해 주세요.",
+          "grounding": 1.0
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다",
+          "got": {
+            "type": "manual",
+            "description": "명세서 메일 반송이 한 달에 3천 건을 넘으면 다시 보죠.",
+            "raw_condition": "명세서 메일 반송이 한 달에 3천 건을 넘으면 다시 보죠."
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다",
+          "got": "MANUAL",
+          "allowed": [
+            "NEEDS_MAPPING"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v2_15_status_quo_travel.md",
+      "gold": 3,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 51.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "결제 대행사는 교체하지 않고 지금 PG사를 계속 씁니다",
+          "decision": "결제 대행사는 교체하지 않고 지금 PG사를 계속 씁니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다",
+          "decision": "객실 재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": false,
+          "threshold_ok": false,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": false,
+          "gold_decision": "검색 캐시 계층은 도입하지 않고 지금 구조 그대로 갑니다"
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "결제 대행사는 교체하지 않고 지금 PG사를 계속 씁니다",
+          "gold_rationale": "교체 작업 3개월이면 성수기 전에 끝내기도 빠듯하네요"
+        },
+        {
+          "type": "missing_rationale",
+          "gold": "재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다",
+          "gold_rationale": "오버부킹 규모가 이 정도면 지금 투자할 만큼은 아니라고 봐요"
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다",
+          "got": {
+            "type": "manual",
+            "description": "주간 오버부킹 건수는 연우님 대시보드에 추가해 주세요.",
+            "raw_condition": "네, 주간 오버부킹 건수는 연우님 대시보드에 추가해 주세요."
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다",
+          "got": "MANUAL",
+          "allowed": [
+            "NEEDS_MAPPING"
+          ]
+        },
+        {
+          "type": "missed_decision",
+          "gold": "검색 캐시 계층은 도입하지 않고 지금 구조 그대로 갑니다"
+        }
+      ]
+    },
+    {
+      "file": "v2_16_rationale_before.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 66.8,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "영상 트랜스코딩은 매니지드로 옮기지 않고 자체 서버에서 계속 돌립니다",
+          "decision": "영상 트랜스코딩은 매니지드로 옮기지 않고 자체 서버에서 계속 돌립니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다",
+          "decision": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": false,
+          "threshold_ok": false,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "라이브 채팅은 지금처럼 강사 수동 신고 방식을 유지하고, 자동 필터는 도입하지 않습니다",
+          "decision": "라이브 채팅은 지금처럼 강사 수동 신고 방식을 유지하고, 자동 필터는 도입하지 않습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다",
+          "gold_rationale": "학생들이 실습 영상을 올리다가 200MB 제한에 걸린다는 문의가 이번 학기에만 140건이었어요"
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다",
+          "got": {
+            "type": "manual",
+            "description": "과제 업로드 용량이 한 달에 2TB를 넘으면 스토리지 정책을 다시 보죠. 지금은 월 600GB 정도 쌓이고 있어요.",
+            "raw_condition": "과제 업로드 용량이 한 달에 2TB를 넘으면 스토리지 정책을 다시 보죠. 지금은 월 600GB 정도 쌓이고 있어요."
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다",
+          "got": "MANUAL",
+          "allowed": [
+            "NEEDS_MAPPING"
+          ]
+        },
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "라이브 채팅은 지금처럼 강사 수동 신고 방식을 유지하고, 자동 필터는 도입하지 않습니다",
+          "rationale": "강사분들이 채팅 관리가 힘들다고 느끼시는 분위기면 그때 자동 필터를 다시 보죠.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "v2_17_long_multi_game.md",
+      "gold": 4,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 112.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "리전은 나누지 않고 서울 단일 리전 그대로 운영합니다"
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "게임 이벤트 로그 원본 보관 기간은 30일에서 14일로 줄입니다",
+          "decision": "게임 이벤트 로그 원본 보관 기간은 30일에서 14일로 줄입니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=1d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "안티치트는 외부 솔루션을 도입하지 않고 지금 자체 탐지 방식을 유지합니다",
+          "decision": "안티치트는 외부 솔루션을 도입하지 않고 지금 자체 탐지 방식을 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "이벤트 기간인 12월 17일부터 1월 7일까지는 서버 배포를 하루 1회로 제한합니다",
+          "decision": "12월 17일부터 1월 7일까지는 서버 배포를 하루 1회로 제한합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "리전은 나누지 않고 서울 단일 리전 그대로 운영합니다"
+        }
+      ]
+    },
+    {
+      "file": "v2_18_very_long_multi_fintech.md",
+      "gold": 5,
+      "extracted": 6,
+      "tp": 2,
+      "fp": 4,
+      "fn": 3,
+      "parse_ok": true,
+      "elapsed_seconds": 174.1,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "해외송금 정산 배치는 하루 2회에서 4회로 늘립니다"
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "송금 내역 검색은 별도 검색 엔진을 도입하지 않고 지금 RDB 인덱스 구조를 그대로 유지합니다",
+          "decision": "송금 내역 검색은 별도 검색 엔진을 도입하지 않고 지금 RDB 인덱스 구조를 그대로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": false,
+          "gold_decision": "실명확인은 검증된 외부 API를 계속 쓰는 게 안전하니까 자체 구축하지 않고 현재 외부 API를 유지합니다"
+        },
+        {
+          "gold_index": 3,
+          "matched": false,
+          "gold_decision": "다중 통화 지갑은 이번에 도입하지 않고 보류합니다"
+        },
+        {
+          "gold_index": 4,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "고액 송금 추가 인증 기준은 지금처럼 300만원으로 유지합니다",
+          "decision": "고액 송금 추가 인증 기준은 지금처럼 300만원으로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "compound",
+          "trigger_ok": false,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "해외송금 정산 배치는 하루 2회에서 4회로 늘립니다"
+        },
+        {
+          "type": "missed_decision",
+          "gold": "실명확인은 검증된 외부 API를 계속 쓰는 게 안전하니까 자체 구축하지 않고 현재 외부 API를 유지합니다"
+        },
+        {
+          "type": "missed_decision",
+          "gold": "다중 통화 지갑은 이번에 도입하지 않고 보류합니다"
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "고액 송금 추가 인증 기준은 지금처럼 300만원으로 유지합니다",
+          "got": {
+            "type": "manual",
+            "description": "재검토 조건은 이렇게 하죠. 이상거래 의심 알림이 하루 100건을 넘는 상태가 일주일 동안 이어지면 그때 기준을 다시 봅시다.",
+            "raw_condition": "재검토 조건은 이렇게 하죠. 이상거래 의심 알림이 하루 100건을 넘는 상태가 일주일 동안 이어지면 그때 기준을 다시 봅시다."
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "고액 송금 추가 인증 기준은 지금처럼 300만원으로 유지합니다",
+          "got": "MANUAL",
+          "allowed": [
+            "NEEDS_MAPPING"
+          ]
+        },
+        {
+          "type": "false_decision",
+          "decision": "이탈률 개선은 인증 화면 쪽에서 해볼게요. 생체 인증을 기본값으로 먼저 띄우면 ARS보다 훨씬 빨라요.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "정산 배치를 4회로 늘리면 배치 실패 알림이 새벽에도 올 텐데, 당직 범위를 다시 정해야 할 것 같아요.",
+          "mapping_status": "MANUAL"
+        },
+        {
+          "type": "false_decision",
+          "decision": "정산팀 신규 입사자 두 명이 다음 주 월요일에 들어와요. 정산 시스템 교육은 지율님이 한 시간 정도만 해 주실 수 있을까요?",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "오늘 정한 것들 고객센터 공지가 필요한 건 정산 회차 변경뿐이죠?",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "v2_19_very_long_stt_iot.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 146.4,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "OTA는 지금처럼 5% 카나리 먼저, 48시간 확인 후 단계 배포하는 방식 그대로 갑니다",
+          "decision": "OTA는 지금처럼 5% 카나리 먼저, 48시간 확인 후 단계 배포하는 방식 그대로 갑니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=1d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "MQTT 브로커는 분리하지 않고 지금 단일 클러스터로 계속 갑니다",
+          "decision": "MQTT 브로커는 분리하지 않고 지금 단일 클러스터로 계속 갑니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "배터리 수명을 늘려야 하니까 센서 업로드 주기는 10분에서 15분으로 변경합니다",
+          "decision": "업로드 주기는 10분에서 15분으로 변경합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": null,
+          "gold_trigger_type": "manual",
+          "trigger_ok": false,
+          "mapping_status": null,
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "1세대 기기 펌웨어 보안 패치 백포트는 지금처럼 계속 유지합니다",
+          "decision": "1세대 기기 펌웨어 보안 패치 백포트는 지금처럼 계속 유지합니다. 6개월 뒤에 다시 보게 됩니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "duration",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": false,
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "MQTT 브로커는 분리하지 않고 지금 단일 클러스터로 계속 갑니다",
+          "got": {
+            "type": "metric",
+            "raw_metric": "앱 가입자 수",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">=",
+            "threshold": 150000,
+            "unit": "명",
+            "needs_mapping": true,
+            "raw_condition": "앱 가입자가 십오만 명 이상 되면 그때 분리를 다시 검토하죠.",
+            "metric": null,
+            "description": "앱 가입자가 십오만 명 이상 되면 그때 분리를 다시 검토하죠.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "MQTT 브로커는 분리하지 않고 지금 단일 클러스터로 계속 갑니다",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "CONNECTED"
+          ]
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "배터리 수명을 늘려야 하니까 센서 업로드 주기는 10분에서 15분으로 변경합니다",
+          "got": null
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "배터리 수명을 늘려야 하니까 센서 업로드 주기는 10분에서 15분으로 변경합니다",
+          "got": null,
+          "allowed": [
+            "MANUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "v2_20_short_chat_market.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 25.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "리사이즈 서버 증설 없이 지금 3대 구성 유지하죠",
+          "decision": "MVP에서는 이미지 리사이즈 서버 증설하지 않습니다. 현재 3대 구성 유지합니다.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "안전결제 전 거래 의무 적용은 보류합니다",
+          "decision": "안전결제 의무 적용은 보류합니다. 전자상거래법 개정안이 시행되면 다시 봅니다.",
+          "decision_ok": false,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "리사이즈 서버 증설 없이 지금 3대 구성 유지하죠",
+          "gold_rationale": "피크 때도 CPU 40% 안 넘었어요"
+        }
+      ]
+    }
+  ],
+  "extra_inputs": []
+}

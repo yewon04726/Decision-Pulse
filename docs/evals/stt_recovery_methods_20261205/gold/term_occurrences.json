@@ -1,0 +1,195 @@
+{
+ "note": "intended = 사용자가 준 대본의 표기. category: exact / near_exact(대소문자·기호) / transliteration(정상 음차) / misrecognition(STT 오인식) / spoken_form_variant(화자 발음 자체가 다름). SSO·SAML·OIDC·CPU·MVP·API·DB는 모두 exact라 생략 일부. 리퀘스트 트레이싱·시크릿·메타데이터·구글은 일반 음차 단어로 범위 밖.",
+ "occurrences": [
+  {
+   "file": "신수동",
+   "time": "00:06",
+   "intended": "SQLite",
+   "stt": "SQLite",
+   "category": "exact",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "SQLite"
+  },
+  {
+   "file": "신수동",
+   "time": "00:06",
+   "intended": "PostgreSQL",
+   "stt": "PostgreSQL",
+   "category": "exact",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "PostgreSQL"
+  },
+  {
+   "file": "신수동",
+   "time": "00:23",
+   "intended": "PostgreSQL",
+   "stt": "PostgreSQL",
+   "category": "exact",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "PostgreSQL"
+  },
+  {
+   "file": "신수동",
+   "time": "00:57",
+   "intended": "SQLite",
+   "stt": "SQLite",
+   "category": "exact",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "SQLite"
+  },
+  {
+   "file": "신수동",
+   "time": "01:00",
+   "intended": "PostgreSQL",
+   "stt": "프로그레스 SQL",
+   "category": "spoken_form_variant",
+   "e1_low_conf_bottom10pct": true,
+   "e2_en_micro": "✗ (progress-key)",
+   "codex_t3_hybrid": "PostgreSQL (anchor)"
+  },
+  {
+   "file": "신수동",
+   "time": "01:22",
+   "intended": "PostgreSQL",
+   "stt": "프로그레스 SQL",
+   "category": "spoken_form_variant",
+   "e1_low_conf_bottom10pct": true,
+   "e2_en_micro": "✗",
+   "codex_t3_hybrid": "PostgreSQL (anchor)"
+  },
+  {
+   "file": "신수동",
+   "time": "01:36",
+   "intended": "Redis",
+   "stt": "레디스",
+   "category": "transliteration",
+   "e1_low_conf_bottom10pct": false,
+   "e2_en_micro": "✗ (99.1s만 실행)",
+   "codex_t3_hybrid": "Redis"
+  },
+  {
+   "file": "신수동",
+   "time": "01:49",
+   "intended": "Redis",
+   "stt": "레디스",
+   "category": "transliteration",
+   "e1_low_conf_bottom10pct": false,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "Redis"
+  },
+  {
+   "file": "신수동",
+   "time": "02:02",
+   "intended": "Redis",
+   "stt": "레디스",
+   "category": "transliteration",
+   "e1_low_conf_bottom10pct": false,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "Redis"
+  },
+  {
+   "file": "신수동",
+   "time": "02:38",
+   "intended": "Redis",
+   "stt": "레디스",
+   "category": "transliteration",
+   "e1_low_conf_bottom10pct": false,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "Redis"
+  },
+  {
+   "file": "신수동",
+   "time": "02:45",
+   "intended": "Elasticsearch",
+   "stt": "일라스틱 서치",
+   "category": "transliteration",
+   "e1_low_conf_bottom10pct": true,
+   "e2_en_micro": "✗ (MS.)",
+   "codex_t3_hybrid": "Elasticsearch"
+  },
+  {
+   "file": "신수동",
+   "time": "03:03",
+   "intended": "Elasticsearch",
+   "stt": "일라스틱 서치",
+   "category": "spoken_form_variant",
+   "e1_low_conf_bottom10pct": false,
+   "e2_en_micro": "✓ Elasticsearch",
+   "codex_t3_hybrid": "Elasticsearch"
+  },
+  {
+   "file": "신수동 2",
+   "time": "00:12",
+   "intended": "GitHub Actions",
+   "stt": "기터브 액션",
+   "category": "misrecognition",
+   "e1_low_conf_bottom10pct": true,
+   "e2_en_micro": "✓ GitHub Action",
+   "codex_t3_hybrid": "보류 (anchor 없음)"
+  },
+  {
+   "file": "신수동 2",
+   "time": "00:30",
+   "intended": "CI/CD",
+   "stt": "CICD",
+   "category": "near_exact",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "CI/CD"
+  },
+  {
+   "file": "신수동 2",
+   "time": "00:36",
+   "intended": "workflow",
+   "stt": "워크프로우",
+   "category": "misrecognition",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "없음 (미등록)"
+  },
+  {
+   "file": "신수동 2",
+   "time": "01:07",
+   "intended": "GitHub Actions",
+   "stt": "기터브 액션",
+   "category": "misrecognition",
+   "e1_low_conf_bottom10pct": false,
+   "e2_en_micro": "✗",
+   "codex_t3_hybrid": "GitHub Actions (ko 재인식 근거)"
+  },
+  {
+   "file": "신수동 2",
+   "time": "02:24",
+   "intended": "DB slow query",
+   "stt": "DB 슬로우 커리",
+   "category": "misrecognition",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "없음 (미등록)"
+  },
+  {
+   "file": "신수동 2",
+   "time": "02:48",
+   "intended": "GitHub",
+   "stt": "기터브",
+   "category": "misrecognition",
+   "e1_low_conf_bottom10pct": true,
+   "e2_en_micro": "✓ GitHub",
+   "codex_t3_hybrid": "보류 (anchor 없음)"
+  },
+  {
+   "file": "신수동 2",
+   "time": "03:06",
+   "intended": "IdP",
+   "stt": "IDP",
+   "category": "near_exact",
+   "e1_low_conf_bottom10pct": null,
+   "e2_en_micro": null,
+   "codex_t3_hybrid": "IdP"
+  }
+ ]
+}

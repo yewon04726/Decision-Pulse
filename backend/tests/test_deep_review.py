@@ -630,8 +630,9 @@ class WorkerTest(DeepReviewBase):
         return httpx.Client(transport=httpx.MockTransport(handler))
 
     def test_analyst_has_no_tools_and_output_is_validated(self):
-        orig = worker.OPENROUTER_API_KEY
+        orig = worker.OPENROUTER_API_KEY, worker.DEEP_REVIEW_MODEL
         worker.OPENROUTER_API_KEY = "sk-test-not-real"
+        worker.DEEP_REVIEW_MODEL = worker.DEEP_REVIEW_MODEL or "test/model"  # .env 없는 환경(CI)에서도 돌게
         try:
             inp = self._inp()
             seen: list = []
@@ -654,7 +655,7 @@ class WorkerTest(DeepReviewBase):
             out_c, _ = worker.run_critic(inp_c, self._client(json.dumps(critique(inp_c)), []))
             self.assertEqual(out_c["verdict"], "PASS")
         finally:
-            worker.OPENROUTER_API_KEY = orig
+            worker.OPENROUTER_API_KEY, worker.DEEP_REVIEW_MODEL = orig
 
     def test_cost_event_and_instruction_files(self):
         ev = worker._cost_event("co", "ag", "is", "run", "analyst", {"cost_usd": 0.0012, "model": "m", "provider": "openrouter"})

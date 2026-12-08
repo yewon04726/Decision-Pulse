@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2680
+			},
+			"text": " I will put the Kubernetes button on the top.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,070"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 70
+					},
+					"id": 286,
+					"p": 0.999533,
+					"t_dtw": -1
+				},
+				{
+					"text": " will",
+					"timestamps": {
+						"from": "00:00:00,070",
+						"to": "00:00:00,350"
+					},
+					"offsets": {
+						"from": 70,
+						"to": 350
+					},
+					"id": 486,
+					"p": 0.789085,
+					"t_dtw": -1
+				},
+				{
+					"text": " put",
+					"timestamps": {
+						"from": "00:00:00,350",
+						"to": "00:00:00,560"
+					},
+					"offsets": {
+						"from": 350,
+						"to": 560
+					},
+					"id": 829,
+					"p": 0.99448,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,770"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 770
+					},
+					"id": 264,
+					"p": 0.972222,
+					"t_dtw": -1
+				},
+				{
+					"text": " Kubernetes",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:01,470"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 1470
+					},
+					"id": 23145,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " button",
+					"timestamps": {
+						"from": "00:00:01,470",
+						"to": "00:00:01,690"
+					},
+					"offsets": {
+						"from": 1470,
+						"to": 1690
+					},
+					"id": 2960,
+					"p": 0.536382,
+					"t_dtw": -1
+				},
+				{
+					"text": " on",
+					"timestamps": {
+						"from": "00:00:01,950",
+						"to": "00:00:02,030"
+					},
+					"offsets": {
+						"from": 1950,
+						"to": 2030
+					},
+					"id": 322,
+					"p": 0.995292,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:02,030",
+						"to": "00:00:02,240"
+					},
+					"offsets": {
+						"from": 2030,
+						"to": 2240
+					},
+					"id": 264,
+					"p": 0.993468,
+					"t_dtw": -1
+				},
+				{
+					"text": " top",
+					"timestamps": {
+						"from": "00:00:02,240",
+						"to": "00:00:02,450"
+					},
+					"offsets": {
+						"from": 2240,
+						"to": 2450
+					},
+					"id": 1192,
+					"p": 0.514489,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,450",
+						"to": "00:00:02,660"
+					},
+					"offsets": {
+						"from": 2450,
+						"to": 2660
+					},
+					"id": 13,
+					"p": 0.996862,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_134]",
+					"timestamps": {
+						"from": "00:00:02,680",
+						"to": "00:00:02,680"
+					},
+					"offsets": {
+						"from": 2680,
+						"to": 2680
+					},
+					"id": 50499,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

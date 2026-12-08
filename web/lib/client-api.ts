@@ -3,6 +3,7 @@
 
 import type {
   AgentResponse,
+  ApprovalOptions, DecisionFolder, FolderMoveResult,
   Candidate,
   Decision,
   DeepReviewRun,
@@ -10,7 +11,11 @@ import type {
   DemoPreview,
   DemoState,
   KnowledgeSyncStatus,
+  NotionImportResult,
+  NotionPageInfo,
   Project,
+  ProjectTerm,
+  ScheduledMeeting,
   ReviewEvent,
   ReviewMemo,
   ReviewTrigger,
@@ -34,6 +39,11 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     throw new Error(typeof detail === "string" ? detail : detail ? JSON.stringify(detail) : `HTTP ${res.status}`);
   }
   return res.json();
+}
+
+/** 프로젝트 이름·설명 수정 (slug는 그대로) */
+export function updateProject(id: number, patch: { name?: string; description?: string }) {
+  return request<Project>("PATCH", `/api/projects/${id}`, patch);
 }
 
 export function createProject(name: string, description: string) {
@@ -63,10 +73,39 @@ export function updateCandidate(id: string, patch: CandidatePatch) {
   return request<Candidate>("PATCH", `/api/candidates/${id}`, patch);
 }
 
-export function approveCandidate(id: string) {
+export function addProjectTerm(
+  projectId: number,
+  input: { canonical: string; surface?: string; generate_variants?: boolean },
+) {
+  return request<{ added: ProjectTerm[]; warning: string | null }>("POST", `/api/projects/${projectId}/terms`, input);
+}
+
+/** 이 프로젝트에서 기본 사전 용어를 끄거나 켠다 */
+export async function setDefaultTermEnabled(projectId: number, canonical: string, enabled: boolean) {
+  let res: Response;
+  try {
+    res = await fetch(`/api/projects/${projectId}/term-defaults/${encodeURIComponent(canonical)}?enabled=${enabled}`, { method: "PUT" });
+  } catch {
+    throw new Error("backend(:8001)에 연결할 수 없습니다.");
+  }
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+}
+
+export async function deleteProjectTerm(projectId: number, termId: string) {
+  let res: Response;
+  try {
+    res = await fetch(`/api/projects/${projectId}/terms/${encodeURIComponent(termId)}`, { method: "DELETE" });
+  } catch {
+    throw new Error("backend(:8001)에 연결할 수 없습니다.");
+  }
+  if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
+}
+
+export function approveCandidate(id: string, options?: ApprovalOptions) {
   return request<{ candidate: Candidate; decision: Decision; knowledge_sync: KnowledgeSyncStatus }>(
     "POST",
     `/api/candidates/${id}/approve`,
+    options,
   );
 }
 
@@ -246,4 +285,54 @@ export function getDeepReviews(decisionId: string) {
 
 export function getDeepReview(runId: number) {
   return request<DeepReviewRun>("GET", `/api/deep-reviews/${runId}`);
+}
+
+export function createDecisionFolder(projectId: number, name: string) {
+  return request<DecisionFolder>("POST", "/api/folders", { project_id: projectId, name });
+}
+export function renameDecisionFolder(projectId: number, id: string, name: string) {
+  return request<DecisionFolder>("PATCH", `/api/folders/${encodeURIComponent(id)}?project_id=${projectId}`, { name });
+}
+export function deleteDecisionFolder(projectId: number, id: string) {
+  return request<{ deleted: string }>("DELETE", `/api/folders/${encodeURIComponent(id)}?project_id=${projectId}`);
+}
+export function moveDecisions(projectId: number, ids: string[], folderId: string | null) {
+  return request<FolderMoveResult>("POST", "/api/decision-folders/move", { project_id: projectId, ids, folder_id: folderId });
+}
+export function undoDecisionMove(projectId: number, move: FolderMoveResult) {
+  return request<{ restored: string[] }>("POST", "/api/decision-folders/undo", { project_id: projectId, previous: move.previous, expected_folder_id: move.folder_id });
+}
+export function approveSelectedCandidates(projectId: number, ids: string[], folderId: string | null) {
+  return request<Awaited<ReturnType<typeof approveCandidate>>[]>("POST", "/api/candidates/approve-selected", { project_id: projectId, ids, folder_id: folderId });
+}
+
+// ---------------------------------------------------------------- 노션 가져오기 (backend .env의 NOTION_TOKEN)
+
+export function getNotionStatus() {
+  return request<{ configured: boolean }>("GET", "/api/notion/status");
+}
+
+export function listNotionPages(q = "") {
+  return request<NotionPageInfo[]>("GET", `/api/notion/pages${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+}
+
+/** 노션 페이지 → Source + Candidate. 같은 페이지·같은 수정 시각이면 unchanged (force면 다시 추출) */
+export function importNotionPage(projectId: number, page: string, force = false) {
+  return request<NotionImportResult>("POST", "/api/notion/import", { project_id: projectId, page, force });
+}
+
+// ---------------------------------------------------------------- 예정 회의 (Sources 캘린더)
+
+export function addScheduledMeeting(projectId: number, date: string, title: string) {
+  return request<ScheduledMeeting>("POST", "/api/scheduled-meetings", { project_id: projectId, date, title });
+}
+
+export async function deleteScheduledMeeting(projectId: number, id: string) {
+  let res: Response;
+  try {
+    res = await fetch(`/api/scheduled-meetings/${encodeURIComponent(id)}?project_id=${projectId}`, { method: "DELETE" });
+  } catch {
+    throw new Error("backend(:8001)에 연결할 수 없습니다.");
+  }
+  if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
 }

@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-12-02T00:53:57",
+  "runs": [
+    {
+      "decision_id": "DEC-2026-0321-CACHE",
+      "kind": "review_memo",
+      "http": 202,
+      "id": 7,
+      "status": "completed",
+      "error": null,
+      "wall_seconds": 20.2
+    },
+    {
+      "decision_id": "DEC-ADR-001-STORAGE",
+      "kind": "review_memo",
+      "http": 202,
+      "id": 8,
+      "status": "completed",
+      "error": null,
+      "wall_seconds": 20.1
+    },
+    {
+      "decision_id": "DEC-2026-0321-CACHE",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 13,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "TRIGGERED",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 30.3
+    },
+    {
+      "decision_id": "DEC-ADR-001-STORAGE",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 14,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "TRIGGERED",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2
+    },
+    {
+      "decision_id": "DEC-2026-0314-DB",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 15,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "MANUAL",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 30.2
+    },
+    {
+      "decision_id": "DEC-2026-1029-EMAIL",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 16,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "MANUAL",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2
+    },
+    {
+      "decision_id": "DEC-2026-1113-DEPLOYMENT",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 17,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "MANUAL",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 30.3
+    },
+    {
+      "decision_id": "DEC-2026-1113-MONITORING",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 18,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "MANUAL",
+      "revision_count": 1,
+      "error": null,
+      "wall_seconds": 40.2
+    },
+    {
+      "decision_id": "DEC-2026-0328-AUTH",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 19,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "MANUAL",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2
+    },
+    {
+      "decision_id": "DEC-2026-1106-SEARCH",
+      "kind": "deep_review",
+      "http": 202,
+      "id": 20,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "review_reason": "MANUAL",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2
+    }
+  ],
+  "finished_at": "2026-12-02T00:58:29"
+}

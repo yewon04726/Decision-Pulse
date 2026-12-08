@@ -54,7 +54,7 @@ export function ProjectCard({ summary, active }: { summary: ProjectSummary; acti
         <span className="flex items-center justify-between">
           <span
             className={cn(
-              "rounded-md px-2 py-1 text-[11px] font-semibold tracking-[0.08em]",
+              "rounded-md px-2 py-1 text-[14.5px] font-semibold tracking-[0.08em]",
               active ? "bg-white/12 text-white" : "bg-soft text-ink",
             )}
           >
@@ -69,7 +69,7 @@ export function ProjectCard({ summary, active }: { summary: ProjectSummary; acti
         <span className="mt-4 flex flex-col gap-2">
           <strong className="line-clamp-3 text-[26px] font-semibold leading-[1.08] tracking-[-0.03em]">{project.name}</strong>
           {(project.description || project.slug) && (
-            <span className={cn("line-clamp-2 text-[13px]", active ? "text-white/65" : "text-muted")}>
+            <span className={cn("line-clamp-2 text-[16.5px]", active ? "text-white/65" : "text-muted")}>
               {project.description || project.slug}
             </span>
           )}
@@ -91,13 +91,13 @@ export function ProjectCard({ summary, active }: { summary: ProjectSummary; acti
 
         <span className={cn("grid grid-cols-2 gap-3 border-t pt-4", active ? "border-white/15" : "border-line")}>
           <span className="flex flex-col gap-1">
-            <span className={cn("text-[11px]", active ? "text-white/65" : "text-muted")}>Review due</span>
+            <span className={cn("text-[14.5px]", active ? "text-white/65" : "text-muted")}>Review due</span>
             <strong className={cn("text-lg font-semibold tabular-nums", counts?.REVIEW_DUE && !active && "text-accent-ink")}>
               {value(counts?.REVIEW_DUE)}
             </strong>
           </span>
           <span className="flex flex-col gap-1">
-            <span className={cn("text-[11px]", active ? "text-white/65" : "text-muted")}>Candidates</span>
+            <span className={cn("text-[14.5px]", active ? "text-white/65" : "text-muted")}>Candidates</span>
             <strong className="text-lg font-semibold tabular-nums">{value(summary.candidates)}</strong>
           </span>
         </span>

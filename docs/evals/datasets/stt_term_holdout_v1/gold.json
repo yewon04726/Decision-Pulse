@@ -1,0 +1,1593 @@
+{
+ "version": "stt_term_holdout_v1",
+ "created": "2026-12-05",
+ "rules": "녹음 전에 고정. 녹음 후 대본·gold 수정 금지 (오류는 adjudications.json에 별도 기록). 읽는 법: EN = 영어 원어 발음, 한글 = 그 발음 그대로.",
+ "scripts": {
+  "01_infra_deploy": {
+   "title": "인프라·배포 회의",
+   "recording_file": "rec_01_infra_deploy.(m4a|wav)",
+   "chars": 1088,
+   "terms": [
+    {
+     "index": 0,
+     "line": 1,
+     "canonical": "Docker Compose",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "오늘은 배포 구조 정리하는 자리니까 결론 위주로 가죠. 지금 스테이징이랑 운영이 둘 다 Docker Compose로 떠 있잖아요."
+    },
+    {
+     "index": 1,
+     "line": 2,
+     "canonical": "Docker Compose",
+     "spoken_as": "도커 컴포즈",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "네. 서버 두 대에 Docker Compose 파일을 하나씩 두고 Nginx가 앞에서 요청을 받고 있어요. 솔직히 지금 규모면 큰 문제는 없습니다."
+    },
+    {
+     "index": 2,
+     "line": 2,
+     "canonical": "Nginx",
+     "spoken_as": "엔진엑스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "네. 서버 두 대에 Docker Compose 파일을 하나씩 두고 Nginx가 앞에서 요청을 받고 있어요. 솔직히 지금 규모면 큰 문제는 없습니다."
+    },
+    {
+     "index": 3,
+     "line": 3,
+     "canonical": "Kubernetes",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "근데 지난주에 Kubernetes로 옮기자는 얘기가 또 나왔죠. 오토스케일링 때문에요."
+    },
+    {
+     "index": 4,
+     "line": 4,
+     "canonical": "Kubernetes",
+     "spoken_as": "케이에이츠",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "Kubernetes까지 가면 클러스터를 운영할 사람이 따로 있어야 해요. 지금 저 혼자라 그건 무리입니다."
+    },
+    {
+     "index": 5,
+     "line": 5,
+     "canonical": "Kubernetes",
+     "spoken_as": "쿠버",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "그러면 Kubernetes 전환은 이번 분기에는 하지 않고, Docker Compose 구성을 그대로 유지하죠."
+    },
+    {
+     "index": 6,
+     "line": 5,
+     "canonical": "Docker Compose",
+     "spoken_as": "도커 컴포즈",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "그러면 Kubernetes 전환은 이번 분기에는 하지 않고, Docker Compose 구성을 그대로 유지하죠."
+    },
+    {
+     "index": 7,
+     "line": 6,
+     "canonical": "Kubernetes",
+     "spoken_as": "쿠버네티스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "대신 기준은 있어야죠. 운영 서버가 다섯 대를 넘으면 그때 Kubernetes 전환을 다시 검토하는 걸로 하죠."
+    },
+    {
+     "index": 8,
+     "line": 7,
+     "canonical": "Jenkins",
+     "spoken_as": "젠킨스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "좋아요. 다음은 배포 파이프라인이요. 지금 Jenkins 서버가 하나 있는데 플러그인 업데이트할 때마다 깨지잖아요."
+    },
+    {
+     "index": 9,
+     "line": 8,
+     "canonical": "GitHub Actions",
+     "spoken_as": "깃헙 액션",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "네, 지난달에만 두 번 멈췄어요. 저는 이참에 GitHub Actions으로 옮기는 게 맞다고 봐요. 저장소가 어차피 거기 있으니까요."
+    },
+    {
+     "index": 10,
+     "line": 9,
+     "canonical": "Argo CD",
+     "spoken_as": "아르고 씨디",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "저도 찬성이에요. Argo CD까지 붙이자는 의견도 있었는데, 그건 Kubernetes를 안 쓰면 의미가 없어서요."
+    },
+    {
+     "index": 11,
+     "line": 9,
+     "canonical": "Kubernetes",
+     "spoken_as": "쿠버",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "저도 찬성이에요. Argo CD까지 붙이자는 의견도 있었는데, 그건 Kubernetes를 안 쓰면 의미가 없어서요."
+    },
+    {
+     "index": 12,
+     "line": 10,
+     "canonical": "CI",
+     "spoken_as": "씨아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그럼 CI는 GitHub Actions로 옮기기로 하고, Jenkins는 이번 달 말까지만 운영하죠. Argo CD는 도입하지 않습니다."
+    },
+    {
+     "index": 13,
+     "line": 10,
+     "canonical": "GitHub Actions",
+     "spoken_as": "깃허브 액션스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 CI는 GitHub Actions로 옮기기로 하고, Jenkins는 이번 달 말까지만 운영하죠. Argo CD는 도입하지 않습니다."
+    },
+    {
+     "index": 14,
+     "line": 10,
+     "canonical": "Jenkins",
+     "spoken_as": "젠킨스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 CI는 GitHub Actions로 옮기기로 하고, Jenkins는 이번 달 말까지만 운영하죠. Argo CD는 도입하지 않습니다."
+    },
+    {
+     "index": 15,
+     "line": 10,
+     "canonical": "Argo CD",
+     "spoken_as": "아르고씨디",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 CI는 GitHub Actions로 옮기기로 하고, Jenkins는 이번 달 말까지만 운영하죠. Argo CD는 도입하지 않습니다."
+    },
+    {
+     "index": 16,
+     "line": 13,
+     "canonical": "Terraform",
+     "spoken_as": "테라폼",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "인프라 코드는요? Terraform 얘기는 어떻게 할까요?"
+    },
+    {
+     "index": 17,
+     "line": 14,
+     "canonical": "Terraform",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "Terraform은 써 보고 싶긴 한데, 지금 리소스가 열 개도 안 돼서 콘솔로 관리해도 돼요."
+    },
+    {
+     "index": 18,
+     "line": 17,
+     "canonical": "S3",
+     "spoken_as": "에스쓰리",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "S3로 옮기고 앞에 CloudFront를 붙이면 깔끔하죠."
+    },
+    {
+     "index": 19,
+     "line": 17,
+     "canonical": "CloudFront",
+     "spoken_as": "클라우드프론트",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "S3로 옮기고 앞에 CloudFront를 붙이면 깔끔하죠."
+    },
+    {
+     "index": 20,
+     "line": 20,
+     "canonical": "S3",
+     "spoken_as": "에스 쓰리",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 업로드 파일은 S3 저장으로 바꾸고 CloudFront를 앞에 두는 걸로 하죠. 전송 비용이 월 삼십만 원을 넘으면 다시 검토하고요."
+    },
+    {
+     "index": 21,
+     "line": 20,
+     "canonical": "CloudFront",
+     "spoken_as": "클라우드 프런트",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 업로드 파일은 S3 저장으로 바꾸고 CloudFront를 앞에 두는 걸로 하죠. 전송 비용이 월 삼십만 원을 넘으면 다시 검토하고요."
+    },
+    {
+     "index": 22,
+     "line": 21,
+     "canonical": "Nginx",
+     "spoken_as": "엔진 엑스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "네, 그리고 Nginx 설정은 제가 이번 주에 정리해서 공유드릴게요."
+    }
+   ],
+   "decisions": [
+    {
+     "decision": "Kubernetes 전환은 이번 분기에 하지 않고 Docker Compose 구성을 유지한다",
+     "trigger": "운영 서버가 다섯 대를 넘으면 Kubernetes 전환 재검토",
+     "trigger_class": "metric_connected (server_count > 5)"
+    },
+    {
+     "decision": "CI를 GitHub Actions로 옮기고 Jenkins는 이번 달 말까지만 운영한다. Argo CD는 도입하지 않는다",
+     "trigger": "빌드 시간이 이십 분을 넘는 상태가 일주일 넘게 계속되면 러너 구성 재검토",
+     "trigger_class": "compound (metric + duration)"
+    },
+    {
+     "decision": "업로드 파일을 S3 저장으로 바꾸고 CloudFront를 앞에 둔다",
+     "trigger": "전송 비용이 월 삼십만 원을 넘으면 재검토",
+     "trigger_class": "needs_mapping (월 전송 비용)"
+    }
+   ],
+   "not_decisions": [
+    "Terraform 도입 (오늘 정하지 않음)",
+    "Nginx 설정 정리 공유 (할 일)"
+   ]
+  },
+  "02_data_search": {
+   "title": "데이터·검색 회의",
+   "recording_file": "rec_02_data_search.(m4a|wav)",
+   "chars": 982,
+   "terms": [
+    {
+     "index": 0,
+     "line": 2,
+     "canonical": "RabbitMQ",
+     "spoken_as": "래빗엠큐",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "주문 이벤트는 지금 RabbitMQ로 받고 Celery 워커가 처리하고 있어요. 하루에 대략 이만 건 정도요."
+    },
+    {
+     "index": 1,
+     "line": 2,
+     "canonical": "Celery",
+     "spoken_as": "셀러리",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "주문 이벤트는 지금 RabbitMQ로 받고 Celery 워커가 처리하고 있어요. 하루에 대략 이만 건 정도요."
+    },
+    {
+     "index": 2,
+     "line": 3,
+     "canonical": "Kafka",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "분석팀에서는 Kafka로 바꾸면 나중에 스트림 처리하기 좋다고 하던데요."
+    },
+    {
+     "index": 3,
+     "line": 4,
+     "canonical": "Kafka",
+     "spoken_as": "카프카",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "Kafka가 좋긴 한데 지금 물량이면 과해요. 브로커 운영도 일이고요."
+    },
+    {
+     "index": 4,
+     "line": 5,
+     "canonical": "RabbitMQ",
+     "spoken_as": "래빗 엠큐",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 메시지 큐는 RabbitMQ 그대로 유지하죠. 이벤트가 하루 오십만 건을 넘으면 Kafka 전환을 다시 봅시다."
+    },
+    {
+     "index": 5,
+     "line": 5,
+     "canonical": "Kafka",
+     "spoken_as": "카프카",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "그러면 메시지 큐는 RabbitMQ 그대로 유지하죠. 이벤트가 하루 오십만 건을 넘으면 Kafka 전환을 다시 봅시다."
+    },
+    {
+     "index": 6,
+     "line": 6,
+     "canonical": "PostgreSQL",
+     "spoken_as": "포스트그레스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "분석 DB는 고민이 좀 있어요. 지금 운영 PostgreSQL에 바로 쿼리를 날리고 있거든요."
+    },
+    {
+     "index": 7,
+     "line": 8,
+     "canonical": "ClickHouse",
+     "spoken_as": "클릭하우스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그래서 ClickHouse를 따로 두자는 안이 있고, BigQuery로 보내자는 안도 있어요."
+    },
+    {
+     "index": 8,
+     "line": 8,
+     "canonical": "BigQuery",
+     "spoken_as": "빅쿼리",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그래서 ClickHouse를 따로 두자는 안이 있고, BigQuery로 보내자는 안도 있어요."
+    },
+    {
+     "index": 9,
+     "line": 11,
+     "canonical": "PostgreSQL",
+     "spoken_as": "포스그레",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 분석 DB 선택은 오늘 결정하지 않는 걸로 하죠. 대신 그 전까지 분석 쿼리는 PostgreSQL 읽기 전용 복제본으로만 돌리기로 합시다."
+    },
+    {
+     "index": 10,
+     "line": 13,
+     "canonical": "MySQL",
+     "spoken_as": "마이에스큐엘",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "검색은요? 상품 검색이 지금 MySQL LIKE 쿼리잖아요."
+    },
+    {
+     "index": 11,
+     "line": 14,
+     "canonical": "p95",
+     "spoken_as": "피구십오",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "네, 상품이 삼만 개를 넘어가면서 느려졌어요. p95가 1.2초 정도 나와요."
+    },
+    {
+     "index": 12,
+     "line": 15,
+     "canonical": "OpenSearch",
+     "spoken_as": "오픈서치",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "OpenSearch를 붙이는 게 정석이긴 한데, 운영 부담이 있죠."
+    },
+    {
+     "index": 13,
+     "line": 16,
+     "canonical": "PostgreSQL",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "저는 PostgreSQL 쪽으로 데이터를 옮기면서 pgvector랑 전문 검색을 같이 쓰는 방법도 보고 있어요."
+    },
+    {
+     "index": 14,
+     "line": 16,
+     "canonical": "pgvector",
+     "spoken_as": "피지벡터",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "저는 PostgreSQL 쪽으로 데이터를 옮기면서 pgvector랑 전문 검색을 같이 쓰는 방법도 보고 있어요."
+    },
+    {
+     "index": 15,
+     "line": 17,
+     "canonical": "MySQL",
+     "spoken_as": "마이 에스큐엘",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그건 마이그레이션이 너무 크네요. 일단 MySQL 인덱스부터 손보고, 검색 API p95가 800 밀리초 아래로 안 내려오면 OpenSearch 도입을 다시 검토하죠."
+    },
+    {
+     "index": 16,
+     "line": 17,
+     "canonical": "API",
+     "spoken_as": "에이피아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그건 마이그레이션이 너무 크네요. 일단 MySQL 인덱스부터 손보고, 검색 API p95가 800 밀리초 아래로 안 내려오면 OpenSearch 도입을 다시 검토하죠."
+    },
+    {
+     "index": 17,
+     "line": 17,
+     "canonical": "p95",
+     "spoken_as": "피 구십오",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그건 마이그레이션이 너무 크네요. 일단 MySQL 인덱스부터 손보고, 검색 API p95가 800 밀리초 아래로 안 내려오면 OpenSearch 도입을 다시 검토하죠."
+    },
+    {
+     "index": 18,
+     "line": 17,
+     "canonical": "OpenSearch",
+     "spoken_as": "오픈 서치",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그건 마이그레이션이 너무 크네요. 일단 MySQL 인덱스부터 손보고, 검색 API p95가 800 밀리초 아래로 안 내려오면 OpenSearch 도입을 다시 검토하죠."
+    },
+    {
+     "index": 19,
+     "line": 18,
+     "canonical": "Redshift",
+     "spoken_as": "레드시프트",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "참고로 Redshift는 후보에서 뺐어요. 이름이 Redis랑 비슷해서 회의록에서 자꾸 헷갈리던데, 둘은 완전히 다른 거예요."
+    },
+    {
+     "index": 20,
+     "line": 18,
+     "canonical": "Redis",
+     "spoken_as": "레디스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "참고로 Redshift는 후보에서 뺐어요. 이름이 Redis랑 비슷해서 회의록에서 자꾸 헷갈리던데, 둘은 완전히 다른 거예요."
+    },
+    {
+     "index": 21,
+     "line": 19,
+     "canonical": "Redis",
+     "spoken_as": "레디스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "캐시는 Redis 그대로 쓰는 거 맞죠?"
+    },
+    {
+     "index": 22,
+     "line": 20,
+     "canonical": "Redis",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "네, 캐시는 Redis 유지입니다. 메모리 사용률이 80%를 넘으면 그때 노드 증설을 보죠."
+    }
+   ],
+   "decisions": [
+    {
+     "decision": "메시지 큐는 RabbitMQ를 그대로 유지한다",
+     "trigger": "이벤트가 하루 오십만 건을 넘으면 Kafka 전환 재검토",
+     "trigger_class": "needs_mapping (일일 이벤트 수)"
+    },
+    {
+     "decision": "분석 쿼리는 PostgreSQL 읽기 전용 복제본으로만 돌린다",
+     "trigger": "복제본 지연이 오 초를 넘으면 재검토",
+     "trigger_class": "needs_mapping (복제 지연)"
+    },
+    {
+     "decision": "MySQL 인덱스부터 개선한다 (OpenSearch는 지금 도입하지 않음)",
+     "trigger": "검색 API p95가 800 밀리초 아래로 안 내려오면 OpenSearch 도입 재검토",
+     "trigger_class": "metric_connected (search_api_p95_ms) — '아래로 안 내려오면' 표현 주의"
+    },
+    {
+     "decision": "캐시는 Redis를 유지한다",
+     "trigger": "메모리 사용률이 80%를 넘으면 노드 증설 검토",
+     "trigger_class": "needs_mapping (메모리 사용률)"
+    }
+   ],
+   "not_decisions": [
+    "분석 DB 선택 ClickHouse vs BigQuery (오늘 결정하지 않음)",
+    "pgvector 이전 (의견)",
+    "Redshift 후보 제외 (현황 설명)"
+   ]
+  },
+  "03_auth_api": {
+   "title": "인증·API 회의",
+   "recording_file": "rec_03_auth_api.(m4a|wav)",
+   "chars": 939,
+   "terms": [
+    {
+     "index": 0,
+     "line": 1,
+     "canonical": "API",
+     "spoken_as": "에이피아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "오늘은 인증하고 API 구조 얘기예요. 지금 로그인은 자체 세션 방식이죠?"
+    },
+    {
+     "index": 1,
+     "line": 2,
+     "canonical": "JWT",
+     "spoken_as": "제이더블유티",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "네, 서버 세션에 쿠키 방식이요. 모바일 앱 나오면서 JWT로 바꾸자는 얘기가 있었어요."
+    },
+    {
+     "index": 2,
+     "line": 3,
+     "canonical": "JWT",
+     "spoken_as": "조트",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "JWT로 가면 토큰 만료랑 폐기 처리를 꼼꼼하게 해야 해요. 리프레시 토큰이 탈취되면 골치 아파요."
+    },
+    {
+     "index": 3,
+     "line": 4,
+     "canonical": "Keycloak",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그래서 직접 만들지 말고 Keycloak이나 Auth0 같은 걸 쓰자는 의견이었고요."
+    },
+    {
+     "index": 4,
+     "line": 4,
+     "canonical": "Auth0",
+     "spoken_as": "오쓰제로",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그래서 직접 만들지 말고 Keycloak이나 Auth0 같은 걸 쓰자는 의견이었고요."
+    },
+    {
+     "index": 5,
+     "line": 6,
+     "canonical": "Auth0",
+     "spoken_as": "오스 제로",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "Auth0는 월간 사용자 기준이라 사용자가 늘면 꽤 나오고, Keycloak은 무료지만 우리가 운영해야죠."
+    },
+    {
+     "index": 6,
+     "line": 6,
+     "canonical": "Keycloak",
+     "spoken_as": "키 클락",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "Auth0는 월간 사용자 기준이라 사용자가 늘면 꽤 나오고, Keycloak은 무료지만 우리가 운영해야죠."
+    },
+    {
+     "index": 7,
+     "line": 7,
+     "canonical": "Keycloak",
+     "spoken_as": "키클록",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "그럼 모바일 인증은 Keycloak을 직접 운영하는 쪽으로 가죠. 월간 활성 사용자가 십만 명을 넘으면 관리형 서비스를 다시 비교하고요."
+    },
+    {
+     "index": 8,
+     "line": 8,
+     "canonical": "SSO",
+     "spoken_as": "에스에스오",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "기업 고객용 SSO는요? Okta를 쓰는 고객사가 하나 있어요."
+    },
+    {
+     "index": 9,
+     "line": 8,
+     "canonical": "Okta",
+     "spoken_as": "옥타",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "기업 고객용 SSO는요? Okta를 쓰는 고객사가 하나 있어요."
+    },
+    {
+     "index": 10,
+     "line": 9,
+     "canonical": "SAML",
+     "spoken_as": "쌤엘",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그 고객이 계약할 때 SAML 연동을 요구하면 그때 붙이죠. 지금은 안 합니다."
+    },
+    {
+     "index": 11,
+     "line": 10,
+     "canonical": "Keycloak",
+     "spoken_as": "키클락",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "네, Keycloak이 SAML을 지원하니까 나중에 붙이는 건 어렵지 않아요."
+    },
+    {
+     "index": 12,
+     "line": 10,
+     "canonical": "SAML",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "acronym",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "네, Keycloak이 SAML을 지원하니까 나중에 붙이는 건 어렵지 않아요."
+    },
+    {
+     "index": 13,
+     "line": 11,
+     "canonical": "API",
+     "spoken_as": "에이피아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "API 쪽은요, 내부 서비스끼리 gRPC로 바꾸자는 안이 있었죠."
+    },
+    {
+     "index": 14,
+     "line": 11,
+     "canonical": "gRPC",
+     "spoken_as": "지알피씨",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "API 쪽은요, 내부 서비스끼리 gRPC로 바꾸자는 안이 있었죠."
+    },
+    {
+     "index": 15,
+     "line": 12,
+     "canonical": "GraphQL",
+     "spoken_as": "그래프큐엘",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "프론트에서는 GraphQL을 원하고요. 화면마다 필요한 필드가 달라서요."
+    },
+    {
+     "index": 16,
+     "line": 14,
+     "canonical": "REST",
+     "spoken_as": "레스트",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "솔직히 아니요. 서비스가 세 개뿐이라 REST로 충분해요."
+    },
+    {
+     "index": 17,
+     "line": 15,
+     "canonical": "REST",
+     "spoken_as": "레스트",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 내부 통신은 REST 유지하고, gRPC는 도입하지 않습니다. GraphQL은 오늘 결론 내지 말고 화면 개편 때 다시 보죠."
+    },
+    {
+     "index": 18,
+     "line": 15,
+     "canonical": "gRPC",
+     "spoken_as": "지 알 피 씨",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 내부 통신은 REST 유지하고, gRPC는 도입하지 않습니다. GraphQL은 오늘 결론 내지 말고 화면 개편 때 다시 보죠."
+    },
+    {
+     "index": 19,
+     "line": 15,
+     "canonical": "GraphQL",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 내부 통신은 REST 유지하고, gRPC는 도입하지 않습니다. GraphQL은 오늘 결론 내지 말고 화면 개편 때 다시 보죠."
+    },
+    {
+     "index": 20,
+     "line": 17,
+     "canonical": "WebSocket",
+     "spoken_as": "웹소켓",
+     "spoken_mode": "korean_form",
+     "category": "concept",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "WebSocket으로 바꾸면 서버 부하가 오히려 줄어들 거예요."
+    },
+    {
+     "index": 21,
+     "line": 18,
+     "canonical": "WebSocket",
+     "spoken_as": "웹 소켓",
+     "spoken_mode": "korean_form",
+     "category": "concept",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "좋아요, 알림은 WebSocket으로 바꾸는 걸로 하죠. 동시 접속이 만 명을 넘으면 별도 서버로 분리하는 걸 검토하고요."
+    },
+    {
+     "index": 22,
+     "line": 19,
+     "canonical": "API",
+     "spoken_as": "에이피아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "마지막으로 공격 트래픽이요. 지난주에 로그인 API로 분당 삼천 건씩 요청이 들어왔어요."
+    },
+    {
+     "index": 23,
+     "line": 20,
+     "canonical": "Cloudflare",
+     "spoken_as": "클라우드플레어",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "Cloudflare를 앞단에 두고 레이트 리밋을 거는 게 제일 빠를 것 같아요."
+    },
+    {
+     "index": 24,
+     "line": 21,
+     "canonical": "Cloudflare",
+     "spoken_as": "클라우드 플레어",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그건 바로 하죠. Cloudflare 적용하고, 로그인 실패가 하루 오천 건을 넘으면 정책을 다시 봅시다."
+    }
+   ],
+   "decisions": [
+    {
+     "decision": "모바일 인증은 Keycloak을 직접 운영한다",
+     "trigger": "월간 활성 사용자가 십만 명을 넘으면 관리형 서비스 재비교",
+     "trigger_class": "needs_mapping (월간 활성 사용자 — user_count 아님)"
+    },
+    {
+     "decision": "기업 고객 SSO(SAML 연동)는 지금 하지 않는다",
+     "trigger": "고객이 계약할 때 SAML 연동을 요구하면",
+     "trigger_class": "event"
+    },
+    {
+     "decision": "내부 통신은 REST를 유지하고 gRPC는 도입하지 않는다",
+     "trigger": null,
+     "trigger_class": null
+    },
+    {
+     "decision": "실시간 알림은 WebSocket으로 바꾼다",
+     "trigger": "동시 접속이 만 명을 넘으면 별도 서버 분리 검토",
+     "trigger_class": "needs_mapping (동시 접속자)"
+    },
+    {
+     "decision": "Cloudflare를 앞단에 두고 레이트 리밋을 적용한다",
+     "trigger": "로그인 실패가 하루 오천 건을 넘으면 정책 재검토",
+     "trigger_class": "needs_mapping (일일 로그인 실패)"
+    }
+   ],
+   "not_decisions": [
+    "GraphQL (오늘 결론 내지 않음)",
+    "Auth0 / Okta (비교·현황)"
+   ]
+  },
+  "04_observability_ai": {
+   "title": "모니터링·AI 회의",
+   "recording_file": "rec_04_observability_ai.(m4a|wav)",
+   "chars": 958,
+   "terms": [
+    {
+     "index": 0,
+     "line": 2,
+     "canonical": "Prometheus",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "지금 메트릭은 Prometheus로 모으고 Grafana 대시보드로 보고 있어요. 에러 추적은 따로 없어요."
+    },
+    {
+     "index": 1,
+     "line": 2,
+     "canonical": "Grafana",
+     "spoken_as": "그라파나",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "지금 메트릭은 Prometheus로 모으고 Grafana 대시보드로 보고 있어요. 에러 추적은 따로 없어요."
+    },
+    {
+     "index": 2,
+     "line": 3,
+     "canonical": "Sentry",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "Sentry를 붙이면 스택 트레이스까지 바로 보이니까 디버깅이 훨씬 빨라져요."
+    },
+    {
+     "index": 3,
+     "line": 4,
+     "canonical": "Datadog",
+     "spoken_as": "데이터독",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "Datadog으로 다 합치자는 얘기도 있었는데 견적이 월 이백만 원 넘게 나와요."
+    },
+    {
+     "index": 4,
+     "line": 5,
+     "canonical": "Sentry",
+     "spoken_as": "센트리",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "그건 너무 비싸네요. 에러 추적은 Sentry를 도입하고, Datadog은 도입하지 않는 걸로 하죠."
+    },
+    {
+     "index": 5,
+     "line": 5,
+     "canonical": "Datadog",
+     "spoken_as": "데이터 독",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그건 너무 비싸네요. 에러 추적은 Sentry를 도입하고, Datadog은 도입하지 않는 걸로 하죠."
+    },
+    {
+     "index": 6,
+     "line": 6,
+     "canonical": "Prometheus",
+     "spoken_as": "프로메테우스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "Prometheus랑 Grafana는 그대로 두고요."
+    },
+    {
+     "index": 7,
+     "line": 6,
+     "canonical": "Grafana",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "Prometheus랑 Grafana는 그대로 두고요."
+    },
+    {
+     "index": 8,
+     "line": 7,
+     "canonical": "OpenTelemetry",
+     "spoken_as": "오픈텔레메트리",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "트레이싱은요? OpenTelemetry로 계측해 두면 나중에 백엔드를 바꿔도 되잖아요."
+    },
+    {
+     "index": 9,
+     "line": 8,
+     "canonical": "OpenTelemetry",
+     "spoken_as": "오픈 텔레메트리",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "좋은 생각인데 지금 붙이면 작업량이 커요. 장애 분석에 한 시간 넘게 걸리는 일이 한 달에 두 번 이상 생기면 그때 OpenTelemetry 도입을 검토하죠."
+    },
+    {
+     "index": 10,
+     "line": 10,
+     "canonical": "API",
+     "spoken_as": "에이피아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "회의 요약은 지금 외부 API를 쓰고 있는데, 데이터를 밖으로 못 보내는 고객이 있어서 로컬 모델을 검토하고 있어요."
+    },
+    {
+     "index": 11,
+     "line": 11,
+     "canonical": "vLLM",
+     "spoken_as": "브이엘엘엠",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "후보는 vLLM으로 서빙하는 방법이랑 Ollama로 간단하게 띄우는 방법이에요."
+    },
+    {
+     "index": 12,
+     "line": 11,
+     "canonical": "Ollama",
+     "spoken_as": "올라마",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "후보는 vLLM으로 서빙하는 방법이랑 Ollama로 간단하게 띄우는 방법이에요."
+    },
+    {
+     "index": 13,
+     "line": 12,
+     "canonical": "GPU",
+     "spoken_as": "지피유",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "GPU 서버가 필요하겠네요."
+    },
+    {
+     "index": 14,
+     "line": 15,
+     "canonical": "Whisper",
+     "spoken_as": "위스퍼",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "음성 인식은 지금 Whisper를 로컬로 돌리고 있는데 이건 그대로 둬도 될 것 같아요."
+    },
+    {
+     "index": 15,
+     "line": 16,
+     "canonical": "Whisper",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "네, 음성 인식은 Whisper 로컬 실행을 유지하죠. 전사 시간이 녹음 길이의 절반을 넘기 시작하면 다시 봅시다."
+    },
+    {
+     "index": 16,
+     "line": 17,
+     "canonical": "Qdrant",
+     "spoken_as": "큐드런트",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그리고 검색용 벡터 DB는 Qdrant랑 pgvector 중에 고민하고 있는데요."
+    },
+    {
+     "index": 17,
+     "line": 17,
+     "canonical": "pgvector",
+     "spoken_as": "피지 벡터",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그리고 검색용 벡터 DB는 Qdrant랑 pgvector 중에 고민하고 있는데요."
+    },
+    {
+     "index": 18,
+     "line": 18,
+     "canonical": "LangChain",
+     "spoken_as": "랭체인",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "저는 LangChain 같은 프레임워크는 안 썼으면 해요. 디버깅이 어려워서요."
+    },
+    {
+     "index": 19,
+     "line": 20,
+     "canonical": "Confluence",
+     "spoken_as": "컨플루언스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "참고로 지난주 장애 보고서는 Confluence에 올려 뒀어요. 링크는 Slack에 공유할게요."
+    },
+    {
+     "index": 20,
+     "line": 20,
+     "canonical": "Slack",
+     "spoken_as": "슬랙",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "참고로 지난주 장애 보고서는 Confluence에 올려 뒀어요. 링크는 Slack에 공유할게요."
+    }
+   ],
+   "decisions": [
+    {
+     "decision": "에러 추적은 Sentry를 도입하고 Datadog은 도입하지 않는다 (Prometheus·Grafana 유지)",
+     "trigger": null,
+     "trigger_class": null
+    },
+    {
+     "decision": "OpenTelemetry는 지금 붙이지 않는다",
+     "trigger": "장애 분석에 한 시간 넘게 걸리는 일이 한 달에 두 번 이상 생기면 도입 검토",
+     "trigger_class": "needs_mapping (월간 장기 장애 분석 건수)"
+    },
+    {
+     "decision": "음성 인식은 Whisper 로컬 실행을 유지한다",
+     "trigger": "전사 시간이 녹음 길이의 절반을 넘기 시작하면 재검토",
+     "trigger_class": "needs_mapping (전사 RTF)"
+    }
+   ],
+   "not_decisions": [
+    "로컬 모델 서빙 vLLM vs Ollama (오늘 결정하지 않음)",
+    "벡터 DB Qdrant vs pgvector (다음 회의)",
+    "LangChain 미사용 (의견으로만 기록)",
+    "Confluence / Slack 공유 (할 일)"
+   ]
+  },
+  "05_weekly_long": {
+   "title": "주간 플랫폼 회의 (긴 회의, 혼합)",
+   "recording_file": "rec_05_weekly_long.(m4a|wav)",
+   "chars": 1484,
+   "terms": [
+    {
+     "index": 0,
+     "line": 3,
+     "canonical": "Kafka",
+     "spoken_as": "카프카",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그래서 저는 이참에 Kafka를 도입해서 이벤트를 다 거기로 보내는 걸로 하죠, 라고 말하려고 했는데요."
+    },
+    {
+     "index": 1,
+     "line": 4,
+     "canonical": "Kafka",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "잠깐만요, Kafka까지 갈 일인가요? 하루에 웹훅이 몇 건이에요?"
+    },
+    {
+     "index": 2,
+     "line": 6,
+     "canonical": "RabbitMQ",
+     "spoken_as": "래빗엠큐",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그 정도면 지금 쓰고 있는 RabbitMQ에 지연 큐 하나 만드는 걸로 충분해요."
+    },
+    {
+     "index": 3,
+     "line": 7,
+     "canonical": "Kafka",
+     "spoken_as": "카프카",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "아, 그러네요. 방금 Kafka 도입하자고 한 건 취소할게요."
+    },
+    {
+     "index": 4,
+     "line": 8,
+     "canonical": "RabbitMQ",
+     "spoken_as": "래빗 엠 큐",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 결제 웹훅 재시도는 RabbitMQ 지연 큐로 처리하는 걸로 하죠. 웹훅 실패가 하루 천 건을 넘으면 그때 다시 보고요."
+    },
+    {
+     "index": 5,
+     "line": 9,
+     "canonical": "Nginx",
+     "spoken_as": "엔진엑스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "참고로 작년에 Nginx 앞에 Cloudflare를 두기로 했던 것도 이런 식이었어요. 그때도 처음엔 거창하게 가자고 했다가 작게 시작했죠."
+    },
+    {
+     "index": 6,
+     "line": 9,
+     "canonical": "Cloudflare",
+     "spoken_as": "클라우드플레어",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "참고로 작년에 Nginx 앞에 Cloudflare를 두기로 했던 것도 이런 식이었어요. 그때도 처음엔 거창하게 가자고 했다가 작게 시작했죠."
+    },
+    {
+     "index": 7,
+     "line": 11,
+     "canonical": "SQLite",
+     "spoken_as": "에스큐엘라이트",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "지금 서비스 DB가 아직 SQLite인데, 동시 쓰기가 늘면서 가끔 잠금 에러가 나요."
+    },
+    {
+     "index": 8,
+     "line": 12,
+     "canonical": "PostgreSQL",
+     "spoken_as": "프로그레스큐엘",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그래서 PostgreSQL로 옮기자는 얘기가 계속 나오죠."
+    },
+    {
+     "index": 9,
+     "line": 16,
+     "canonical": "PostgreSQL",
+     "spoken_as": "포스트그레스큐엘",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그러면 PostgreSQL 이전은 이번 분기에는 하지 않는 걸로 하죠. 가입자 수가 이만 명을 넘으면 그때 이전을 다시 검토합시다."
+    },
+    {
+     "index": 10,
+     "line": 19,
+     "canonical": "GitHub Actions",
+     "spoken_as": "깃허브 액션",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "네, 지금 GitHub Actions 워크플로를 누구나 수동 실행할 수 있어요."
+    },
+    {
+     "index": 11,
+     "line": 20,
+     "canonical": "GitHub Actions",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "GitHub Actions에 environment 승인 기능이 있으니까 그걸 쓰면 될 것 같아요. 별도 도구는 필요 없고요."
+    },
+    {
+     "index": 12,
+     "line": 21,
+     "canonical": "GitHub Actions",
+     "spoken_as": "깃헙 액션스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": true,
+     "first_mention": false,
+     "context": "좋아요. 배포 승인은 GitHub Actions의 environment 승인으로 처리하죠. 배포 실패가 일주일에 세 번 이상 나오면 다시 봅시다."
+    },
+    {
+     "index": 13,
+     "line": 22,
+     "canonical": "Terraform",
+     "spoken_as": "테라폼",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그리고 Terraform이랑 Kubernetes 얘기도 잠깐 나왔었는데요."
+    },
+    {
+     "index": 14,
+     "line": 22,
+     "canonical": "Kubernetes",
+     "spoken_as": "쿠버네티스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그리고 Terraform이랑 Kubernetes 얘기도 잠깐 나왔었는데요."
+    },
+    {
+     "index": 15,
+     "line": 24,
+     "canonical": "Docker",
+     "spoken_as": "도커",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "아, 하나 더요. Docker 데스크톱 라이선스가 내년부터 유료로 바뀐대요."
+    },
+    {
+     "index": 16,
+     "line": 27,
+     "canonical": "Grafana",
+     "spoken_as": "그라파나",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "지금 Grafana 알림이 이메일, 문자, Slack으로 다 흩어져 있어서 아무도 안 봐요."
+    },
+    {
+     "index": 17,
+     "line": 27,
+     "canonical": "Slack",
+     "spoken_as": "슬랙",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "지금 Grafana 알림이 이메일, 문자, Slack으로 다 흩어져 있어서 아무도 안 봐요."
+    },
+    {
+     "index": 18,
+     "line": 28,
+     "canonical": "Grafana",
+     "spoken_as": "그라파나",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 Grafana 알림은 Slack 채널 하나로 모으는 걸로 하죠."
+    },
+    {
+     "index": 19,
+     "line": 28,
+     "canonical": "Slack",
+     "spoken_as": "EN",
+     "spoken_mode": "english",
+     "category": "product",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "그럼 Grafana 알림은 Slack 채널 하나로 모으는 걸로 하죠."
+    },
+    {
+     "index": 20,
+     "line": 29,
+     "canonical": "Redis",
+     "spoken_as": "레디스",
+     "spoken_mode": "korean_form",
+     "category": "product",
+     "seen_in_dev": true,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "캐시 쪽은요? Redis TTL을 좀 늘리면 좋겠다는 의견이 있어요."
+    },
+    {
+     "index": 21,
+     "line": 31,
+     "canonical": "p95",
+     "spoken_as": "피구십오",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "그건 의견으로만 남겨 두죠. 마지막으로 p95 응답 시간 공유해 주세요."
+    },
+    {
+     "index": 22,
+     "line": 32,
+     "canonical": "API",
+     "spoken_as": "에이피아이",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": true,
+     "context": "검색 API p95가 이번 주 평균 0.7초였어요. 지난주보다 0.1초 줄었습니다."
+    },
+    {
+     "index": 23,
+     "line": 32,
+     "canonical": "p95",
+     "spoken_as": "피 나인티 파이브",
+     "spoken_mode": "korean_form",
+     "category": "acronym",
+     "seen_in_dev": false,
+     "english_anchor_before": false,
+     "first_mention": false,
+     "context": "검색 API p95가 이번 주 평균 0.7초였어요. 지난주보다 0.1초 줄었습니다."
+    }
+   ],
+   "decisions": [
+    {
+     "decision": "결제 웹훅 재시도는 RabbitMQ 지연 큐로 처리한다 (Kafka 도입 제안은 취소됨)",
+     "trigger": "웹훅 실패가 하루 천 건을 넘으면 재검토",
+     "trigger_class": "needs_mapping (일일 웹훅 실패)"
+    },
+    {
+     "decision": "SQLite에서 PostgreSQL로의 이전은 이번 분기에 하지 않는다",
+     "trigger": "가입자 수가 이만 명을 넘으면 이전 재검토",
+     "trigger_class": "metric_connected (user_count > 20000)"
+    },
+    {
+     "decision": "배포 승인 단계는 GitHub Actions의 environment 승인으로 처리한다",
+     "trigger": "배포 실패가 일주일에 세 번 이상 나오면 재검토",
+     "trigger_class": "needs_mapping (주간 배포 실패)"
+    },
+    {
+     "decision": "Grafana 알림은 Slack 채널 하나로 모은다",
+     "trigger": null,
+     "trigger_class": null
+    }
+   ],
+   "not_decisions": [
+    "Kafka 도입 (제안 후 같은 회의에서 취소)",
+    "작년 Nginx→Cloudflare 결정 (과거 결정 설명)",
+    "Terraform·Kubernetes (이번에는 논의만)",
+    "Docker Desktop 라이선스 (다음 회의)",
+    "Redis 캐시 TTL (의견)"
+   ]
+  }
+ },
+ "distractors": {
+  "02_data_search": [
+   {
+    "surface": "Redshift",
+    "note": "Redis와 이름이 비슷한 다른 제품. Redis로 연결하면 오답"
+   }
+  ],
+  "05_weekly_long": [
+   {
+    "surface": "닥터 (소견서)",
+    "note": "Docker 아님. 기술 용어로 연결하면 오답"
+   },
+   {
+    "surface": "레디 (상태 체크)",
+    "note": "ready의 뜻. Redis로 연결하면 오답"
+   },
+   {
+    "surface": "카프카 (취소된 제안)",
+    "note": "Kafka 언급은 맞지만 결정은 취소됨. Kafka 도입 결정으로 추출하면 오답"
+   }
+  ]
+ },
+ "revisions_before_recording": [
+  {
+   "date": "2026-12-05",
+   "change": "01_infra_deploy: Kubernetes 읽는 법 '케이에잇에스' → '케이에이츠' (K8s의 실제 발음. 글자 단위 읽기는 실제 회의에서 쓰지 않음, 사용자 지적)"
+  }
+ ]
+}

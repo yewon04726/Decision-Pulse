@@ -1,0 +1,255 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1400
+			},
+			"text": " It's a very difficult time to get out of the way.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,070"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 70
+					},
+					"id": 467,
+					"p": 0.679202,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:00,070",
+						"to": "00:00:00,140"
+					},
+					"offsets": {
+						"from": 70,
+						"to": 140
+					},
+					"id": 311,
+					"p": 0.985534,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,170"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 170
+					},
+					"id": 257,
+					"p": 0.996348,
+					"t_dtw": -1
+				},
+				{
+					"text": " very",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,310"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 310
+					},
+					"id": 588,
+					"p": 0.971228,
+					"t_dtw": -1
+				},
+				{
+					"text": " difficult",
+					"timestamps": {
+						"from": "00:00:00,310",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 310,
+						"to": 460
+					},
+					"id": 2252,
+					"p": 0.295288,
+					"t_dtw": -1
+				},
+				{
+					"text": " time",
+					"timestamps": {
+						"from": "00:00:00,580",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 580,
+						"to": 780
+					},
+					"id": 565,
+					"p": 0.999886,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:00,850"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 850
+					},
+					"id": 281,
+					"p": 0.897551,
+					"t_dtw": -1
+				},
+				{
+					"text": " get",
+					"timestamps": {
+						"from": "00:00:00,960",
+						"to": "00:00:00,960"
+					},
+					"offsets": {
+						"from": 960,
+						"to": 960
+					},
+					"id": 483,
+					"p": 0.955365,
+					"t_dtw": -1
+				},
+				{
+					"text": " out",
+					"timestamps": {
+						"from": "00:00:01,030",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 1030,
+						"to": 1070
+					},
+					"id": 484,
+					"p": 0.459608,
+					"t_dtw": -1
+				},
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:01,070",
+						"to": "00:00:01,130"
+					},
+					"offsets": {
+						"from": 1070,
+						"to": 1130
+					},
+					"id": 295,
+					"p": 0.999706,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:01,190",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1190,
+						"to": 1250
+					},
+					"id": 264,
+					"p": 0.99963,
+					"t_dtw": -1
+				},
+				{
+					"text": " way",
+					"timestamps": {
+						"from": "00:00:01,250",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1250,
+						"to": 1390
+					},
+					"id": 636,
+					"p": 0.977211,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1390
+					},
+					"id": 13,
+					"p": 0.904563,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_70]",
+					"timestamps": {
+						"from": "00:00:01,400",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1400,
+						"to": 1400
+					},
+					"id": 50435,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

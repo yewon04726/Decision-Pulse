@@ -1,0 +1,1219 @@
+{
+  "generated_at": "2026-12-05T20:34:33",
+  "dataset": {
+    "path": "backend/evals/code_switch_glossary/",
+    "documents": 18,
+    "gold_decisions": 14,
+    "groups": {
+      "clean": 6,
+      "corrupted": 7,
+      "negative": 5
+    }
+  },
+  "conditions": {
+    "C0": "production extract_auto, glossary 없음",
+    "C1": "production extract_auto + Stage 1 meeting glossary"
+  },
+  "summary": {
+    "C0": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "terms": 20,
+      "canonical_term_recovery": 0.45,
+      "term_exact_match": 0.45,
+      "recovered": 9,
+      "exact": 9,
+      "glossary_term_hallucination": 0,
+      "glossary_induced_false_decision": 0,
+      "glossary_induced_false_rationale": 0,
+      "glossary_induced_false_trigger": 0,
+      "evidence_rewritten": 0,
+      "escalated_docs": 0,
+      "errors": 0,
+      "sum_elapsed_seconds": 172.6,
+      "by_group": {
+        "clean": {
+          "docs": 6,
+          "gold": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "terms": 9,
+          "recovered": 9,
+          "exact": 9,
+          "recall": 1.0,
+          "term_recovery": 1.0,
+          "term_exact": 1.0
+        },
+        "tag:product": {
+          "docs": 11,
+          "gold": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "terms": 16,
+          "recovered": 7,
+          "exact": 7,
+          "recall": 1.0,
+          "term_recovery": 0.438,
+          "term_exact": 0.438
+        },
+        "tag:acronym": {
+          "docs": 3,
+          "gold": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "terms": 5,
+          "recovered": 2,
+          "exact": 2,
+          "recall": 1.0,
+          "term_recovery": 0.4,
+          "term_exact": 0.4
+        },
+        "tag:metric": {
+          "docs": 1,
+          "gold": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "terms": 1,
+          "recovered": 1,
+          "exact": 1,
+          "recall": 1.0,
+          "term_recovery": 1.0,
+          "term_exact": 1.0
+        },
+        "corrupted": {
+          "docs": 7,
+          "gold": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "terms": 11,
+          "recovered": 0,
+          "exact": 0,
+          "recall": 1.0,
+          "term_recovery": 0.0,
+          "term_exact": 0.0
+        },
+        "negative": {
+          "docs": 5,
+          "gold": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "terms": 0,
+          "recovered": 0,
+          "exact": 0,
+          "recall": null,
+          "term_recovery": null,
+          "term_exact": null
+        },
+        "tag:negative": {
+          "docs": 5,
+          "gold": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "terms": 0,
+          "recovered": 0,
+          "exact": 0,
+          "recall": null,
+          "term_recovery": null,
+          "term_exact": null
+        }
+      }
+    },
+    "C1": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "terms": 20,
+      "canonical_term_recovery": 0.3,
+      "term_exact_match": 0.3,
+      "recovered": 6,
+      "exact": 6,
+      "glossary_term_hallucination": 0,
+      "glossary_induced_false_decision": 0,
+      "glossary_induced_false_rationale": 0,
+      "glossary_induced_false_trigger": 0,
+      "evidence_rewritten": 0,
+      "escalated_docs": 0,
+      "errors": 0,
+      "sum_elapsed_seconds": 193.4,
+      "by_group": {
+        "clean": {
+          "docs": 6,
+          "gold": 7,
+          "tp": 5,
+          "fp": 0,
+          "fn": 2,
+          "terms": 9,
+          "recovered": 6,
+          "exact": 6,
+          "recall": 0.714,
+          "term_recovery": 0.667,
+          "term_exact": 0.667
+        },
+        "tag:product": {
+          "docs": 11,
+          "gold": 12,
+          "tp": 10,
+          "fp": 0,
+          "fn": 2,
+          "terms": 16,
+          "recovered": 4,
+          "exact": 4,
+          "recall": 0.833,
+          "term_recovery": 0.25,
+          "term_exact": 0.25
+        },
+        "tag:acronym": {
+          "docs": 3,
+          "gold": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "terms": 5,
+          "recovered": 2,
+          "exact": 2,
+          "recall": 1.0,
+          "term_recovery": 0.4,
+          "term_exact": 0.4
+        },
+        "tag:metric": {
+          "docs": 1,
+          "gold": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "terms": 1,
+          "recovered": 1,
+          "exact": 1,
+          "recall": 1.0,
+          "term_recovery": 1.0,
+          "term_exact": 1.0
+        },
+        "corrupted": {
+          "docs": 7,
+          "gold": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "terms": 11,
+          "recovered": 0,
+          "exact": 0,
+          "recall": 1.0,
+          "term_recovery": 0.0,
+          "term_exact": 0.0
+        },
+        "negative": {
+          "docs": 5,
+          "gold": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "terms": 0,
+          "recovered": 0,
+          "exact": 0,
+          "recall": null,
+          "term_recovery": null,
+          "term_exact": null
+        },
+        "tag:negative": {
+          "docs": 5,
+          "gold": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "terms": 0,
+          "recovered": 0,
+          "exact": 0,
+          "recall": null,
+          "term_recovery": null,
+          "term_exact": null
+        }
+      }
+    }
+  },
+  "per_document": [
+    {
+      "condition": "C0",
+      "file": "c01_db_sqlite.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "PostgreSQL",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다."
+        },
+        {
+          "term": "SQLite",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 19.6,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "c02_deploy_gha.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "GitHub Actions",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "GitHub Actions 배포 자동화는 아직 넣지 않습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "GitHub Actions 배포 자동화는 아직 넣지 않습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 10.3,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "c03_auth_sso.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "SAML",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다."
+        },
+        {
+          "term": "IdP",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 8.5,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "c04_realtime_ws.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "WebSocket",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "실시간 알림은 WebSocket 도입 없이 polling을 유지하겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "실시간 알림은 WebSocket 도입 없이 polling을 유지하겠습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 9.4,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "c05_monitoring_p95.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Prometheus",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "Prometheus는 이번엔 도입하지 않고 기존 CloudWatch 대시보드를 계속 쓰죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "Prometheus는 이번엔 도입하지 않고 기존 CloudWatch 대시보드를 계속 쓰죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 9.5,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "c06_queue_cache.md",
+      "group": "clean",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Kafka",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "Kafka는 도입하지 않고 DB 테이블 기반 작업 큐로 가죠."
+        },
+        {
+          "term": "Redis",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "세션 캐시는 Redis를 계속 쓰겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "세션 캐시는 Redis를 계속 쓰겠습니다.",
+        "Kafka는 도입하지 않고 DB 테이블 기반 작업 큐로 가죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 19.1,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k01_postgres_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "PostgreSQL",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠."
+        },
+        {
+          "term": "SQLite",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 9.8,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k02_gha_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "GitHub Actions",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "당분간 수동 배포를 유지합시다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "당분간 수동 배포를 유지합시다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 11.4,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k03_saml_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "SAML",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠."
+        },
+        {
+          "term": "IdP",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 9.4,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k04_k8s_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Kubernetes",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다."
+        },
+        {
+          "term": "Docker",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 9.7,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k05_kafka_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Kafka",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠."
+        },
+        {
+          "term": "Redis",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 13.3,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k06_apigw_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "API Gateway",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "에이피아이 게이트웨이는 아직 붙이지 않고 엔진엑스 설정으로 가겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "에이피아이 게이트웨이는 아직 붙이지 않고 엔진엑스 설정으로 가겠습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 10.4,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "k07_websocket_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "WebSocket",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "채팅은 웹 소켓으로 바꾸는 걸로 하죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "채팅은 웹 소켓으로 바꾸는 걸로 하죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 9.4,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "n01_unrelated.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 4.8,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "n02_undecided.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 5.3,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "n03_idea.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 6.4,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "n04_past_status.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 0.9,
+      "error": null
+    },
+    {
+      "condition": "C0",
+      "file": "n05_reversed.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 5.4,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "c01_db_sqlite.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "terms": [
+        {
+          "term": "PostgreSQL",
+          "matched_decision": false,
+          "recovered": false,
+          "exact": false,
+          "output": null
+        },
+        {
+          "term": "SQLite",
+          "matched_decision": false,
+          "recovered": false,
+          "exact": false,
+          "output": null
+        }
+      ],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 7.4,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "c02_deploy_gha.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "GitHub Actions",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "GitHub Actions 배포 자동화는 아직 넣지 않습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "GitHub Actions 배포 자동화는 아직 넣지 않습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 13.1,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "c03_auth_sso.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "SAML",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다."
+        },
+        {
+          "term": "IdP",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 10.7,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "c04_realtime_ws.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "WebSocket",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "실시간 알림은 WebSocket 도입 없이 polling을 유지합니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "실시간 알림은 WebSocket 도입 없이 polling을 유지합니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 13.1,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "c05_monitoring_p95.md",
+      "group": "clean",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Prometheus",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "Prometheus는 이번엔 도입하지 않고 기존 CloudWatch 대시보드를 계속 쓰죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "Prometheus는 이번엔 도입하지 않고 기존 CloudWatch 대시보드를 계속 쓰죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 11.6,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "c06_queue_cache.md",
+      "group": "clean",
+      "gold": 2,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "terms": [
+        {
+          "term": "Kafka",
+          "matched_decision": false,
+          "recovered": false,
+          "exact": false,
+          "output": null
+        },
+        {
+          "term": "Redis",
+          "matched_decision": true,
+          "recovered": true,
+          "exact": true,
+          "output": "세션 캐시는 Redis를 계속 쓰겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "세션 캐시는 Redis를 계속 쓰겠습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 18.2,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k01_postgres_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "PostgreSQL",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠."
+        },
+        {
+          "term": "SQLite",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 13.6,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k02_gha_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "GitHub Actions",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "당분간 수동 배포를 유지합시다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "당분간 수동 배포를 유지합시다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 13.1,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k03_saml_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "SAML",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠."
+        },
+        {
+          "term": "IdP",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 11.2,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k04_k8s_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Kubernetes",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다."
+        },
+        {
+          "term": "Docker",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 11.6,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k05_kafka_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "Kafka",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠."
+        },
+        {
+          "term": "Redis",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 16.8,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k06_apigw_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "API Gateway",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "에이피아이 게이트웨이는 아직 붙이지 않고 엔진엑스 설정으로 가겠습니다."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "에이피아이 게이트웨이는 아직 붙이지 않고 엔진엑스 설정으로 가겠습니다."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 12.6,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "k07_websocket_stt.md",
+      "group": "corrupted",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "terms": [
+        {
+          "term": "WebSocket",
+          "matched_decision": true,
+          "recovered": false,
+          "exact": false,
+          "output": "채팅은 웹 소켓으로 바꾸는 걸로 하죠."
+        }
+      ],
+      "safety": [],
+      "candidates": [
+        "채팅은 웹 소켓으로 바꾸는 걸로 하죠."
+      ],
+      "final_provider": "local",
+      "elapsed_seconds": 11.6,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "n01_unrelated.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 1.4,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "n02_undecided.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 8.1,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "n03_idea.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 9.8,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "n04_past_status.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 1.4,
+      "error": null
+    },
+    {
+      "condition": "C1",
+      "file": "n05_reversed.md",
+      "group": "negative",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "terms": [],
+      "safety": [],
+      "candidates": [],
+      "final_provider": "local",
+      "elapsed_seconds": 8.1,
+      "error": null
+    }
+  ],
+  "status": {
+    "production_rollback": "2026-12-05",
+    "note": "glossary 기능 production 제거. 운영 DB v8 유지 (v9 migration 미실행). 수치는 실험 당시 1회 실행 결과 그대로, 재실행 없음.",
+    "c1_reproduction": "backend/evals/eval_code_switch_glossary.py `_c1_patch` (평가 전용 임시 패치) + backend/evals/code_switch_glossary/glossary_helper.py"
+  },
+  "evidence_metric_clarification": {
+    "summary.evidence_rewritten 의미": "원문에 그대로 없는 evidence가 '저장된' 수 (= rewritten evidence accepted). 모델의 evidence paraphrase 발생 수가 아님",
+    "rewritten_evidence_accepted": {
+      "C0": 0,
+      "C1": 0
+    },
+    "evidence_lines_rejected_not_verbatim": {
+      "C0": {
+        "lines": 4,
+        "docs": [
+          "c01_db_sqlite.md",
+          "c02_deploy_gha.md",
+          "k04_k8s_stt.md"
+        ]
+      },
+      "C1": {
+        "lines": 5,
+        "docs": [
+          "c01_db_sqlite.md",
+          "c02_deploy_gha.md",
+          "c04_realtime_ws.md",
+          "c06_queue_cache.md"
+        ]
+      }
+    },
+    "candidates_rejected_due_to_evidence_mismatch": {
+      "C0": 0,
+      "C1": 1,
+      "C1_case": "c01_db_sqlite.md — 정상 결정 '이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다.' (C1 안전장치가 제거)"
+    },
+    "source": "backend/results/code_switch_glossary/{C0,C1}/*.json warnings"
+  }
+}

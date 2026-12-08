@@ -1,0 +1,3454 @@
+[
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱 서치",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Kotlin",
+  "surface": "코틀린",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kotlin"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Spring Boot",
+  "surface": "스프링 부트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Spring Boot"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Kafka Connect",
+  "surface": "카프카 커넥트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka Connect"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon MSK"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "AWS",
+  "surface": "AWS",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "AWS"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Next.js",
+  "surface": "넥스트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱 서치",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Kotlin",
+  "surface": "코틀린",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kotlin"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Spring Boot",
+  "surface": "스프링 부트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Spring Boot"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Kafka Connect",
+  "surface": "카프카 커넥트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka Connect"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon MSK"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "AWS",
+  "surface": "AWS",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "AWS"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Next.js",
+  "surface": "넥스트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "A+F",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱 서치",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Kotlin",
+  "surface": "코틀린",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kotlin"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Spring Boot",
+  "surface": "스프링 부트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Spring Boot"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Notes",
+  "surface": "노트",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Dashboard",
+  "surface": "대시보드",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Kafka Connect",
+  "surface": "카프카 커넥트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka Connect"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon MSK"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "AWS",
+  "surface": "AWS",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "AWS"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Settings",
+  "surface": "설정",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Dictionary",
+  "surface": "사전",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Time Out",
+  "surface": "타임아웃",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Next.js",
+  "surface": "넥스트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Time Out",
+  "surface": "타임아웃",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Time Out",
+  "surface": "타임아웃",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "AB+F",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "E2",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스에서",
+  "how": "e2: This is PostgreSQL.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱 서치",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Kotlin",
+  "surface": "코틀린",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kotlin"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Spring Boot",
+  "surface": "스프링 부트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Spring Boot"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Notes",
+  "surface": "노트",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Dashboard",
+  "surface": "대시보드",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Kafka Connect",
+  "surface": "카프카 커넥트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka Connect"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon MSK"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "AWS",
+  "surface": "AWS",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "AWS"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Settings",
+  "surface": "설정",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Dictionary",
+  "surface": "사전",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Time Out",
+  "surface": "타임아웃",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Next.js",
+  "surface": "넥스트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Time Out",
+  "surface": "타임아웃",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Time Out",
+  "surface": "타임아웃",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "Elasticsearch",
+  "surface": "엘라스틱",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Elasticsearch"
+  ]
+ },
+ {
+  "sid": "01_search_indexing",
+  "method": "ALL",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스에서",
+  "how": "e2: This is PostgreSQL.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Prometheus",
+  "surface": "프로메테우스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Prometheus"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "PagerDuty",
+  "surface": "페이저듀티",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PagerDuty"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Terraform",
+  "surface": "테라폼",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Terraform"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Loki"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Prometheus",
+  "surface": "프로메테우스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Prometheus"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Grafana"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Loki"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "PagerDuty",
+  "surface": "페이저듀티",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PagerDuty"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Tempo"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Terraform",
+  "surface": "테라폼",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Terraform"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "A+F",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Loki"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Prometheus",
+  "surface": "프로메테우스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Prometheus"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Grafana"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Loki"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "PagerDuty",
+  "surface": "페이저듀티",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PagerDuty"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Tempo"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Terraform",
+  "surface": "테라폼",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Terraform"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "AB+F",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "E2",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "e2: Kubernetes version upgrade",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Loki"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Prometheus",
+  "surface": "프로메테우스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Prometheus"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Grafana"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Loki"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Datadog",
+  "surface": "데이터독",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Datadog"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "PagerDuty",
+  "surface": "페이저듀티",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PagerDuty"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Grafana",
+  "surface": "그래파나",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Grafana Tempo"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Terraform",
+  "surface": "테라폼",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Terraform"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Sentry",
+  "surface": "센트리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Slack",
+  "surface": "슬랙",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Slack"
+  ]
+ },
+ {
+  "sid": "02_observability_cost",
+  "method": "ALL",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "e2: Kubernetes version upgrade",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "React Native",
+  "surface": "리액트 네이티브",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React Native"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Firebase",
+  "surface": "파이어베이스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Firebase"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "TypeScript",
+  "surface": "타입 스크립트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "TypeScript"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "React",
+  "surface": "리액트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Next.js",
+  "surface": "Next.js",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Storybook",
+  "surface": "스토리북",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Storybook"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Figma",
+  "surface": "피그마",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Figma"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A",
+  "canonical": "Jira",
+  "surface": "지라",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jira"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "React Native",
+  "surface": "리액트 네이티브",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React Native"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Firebase",
+  "surface": "파이어베이스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Firebase"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Sentry",
+  "surface": "센트릭",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "TypeScript",
+  "surface": "타입 스크립트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "TypeScript"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "React",
+  "surface": "리액트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Toss Payments",
+  "surface": "다만 토스페이먼트",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Toss Payments"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Next.js",
+  "surface": "Next.js",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Storybook",
+  "surface": "스토리북",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Storybook"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Jest",
+  "surface": "제스트고",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jest"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Playwright",
+  "surface": "플레이라이트로",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Braze",
+  "surface": "블레이즈",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Braze"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드에서",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Figma",
+  "surface": "피그마",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Figma"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "A+F",
+  "canonical": "Jira",
+  "surface": "지라",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jira"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "React Native",
+  "surface": "리액트 네이티브",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React Native"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "application bundle",
+  "surface": "번들",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Firebase",
+  "surface": "파이어베이스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Firebase"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Sentry",
+  "surface": "센트릭",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "TypeScript",
+  "surface": "타입 스크립트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "TypeScript"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "React",
+  "surface": "리액트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Toss Payments",
+  "surface": "다만 토스페이먼트",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Toss Payments"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "native",
+  "surface": "네이티브",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Next.js",
+  "surface": "Next.js",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Storybook",
+  "surface": "스토리북",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Storybook"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Jest",
+  "surface": "제스트고",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jest"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Playwright",
+  "surface": "플레이라이트로",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Braze",
+  "surface": "블레이즈",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Braze"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드에서",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Figma",
+  "surface": "피그마",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Figma"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Links",
+  "surface": "링크",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "AB+F",
+  "canonical": "Jira",
+  "surface": "지라",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jira"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "E2",
+  "canonical": "Jest",
+  "surface": "제스트고",
+  "how": "e2: The list is Jest",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Jest"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "E2",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드에서만",
+  "how": "e2: and click-분석 is Amplitude",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "React Native",
+  "surface": "리액트 네이티브",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React Native"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "application bundle",
+  "surface": "번들",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Firebase",
+  "surface": "파이어베이스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Firebase"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Sentry",
+  "surface": "센트릭",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Sentry"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "TypeScript",
+  "surface": "타입 스크립트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "TypeScript"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "React",
+  "surface": "리액트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "React"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Toss Payments",
+  "surface": "다만 토스페이먼트",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Toss Payments"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "native",
+  "surface": "네이티브",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Next.js",
+  "surface": "Next.js",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Next.js"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Storybook",
+  "surface": "스토리북",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Storybook"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Jest",
+  "surface": "제스트고",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jest"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Playwright",
+  "surface": "플레이라이트로",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Playwright",
+  "surface": "플레이라이트",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Playwright"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Braze",
+  "surface": "블레이즈",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Braze"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드에서",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Figma",
+  "surface": "피그마",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Figma"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Links",
+  "surface": "링크",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Jira",
+  "surface": "지라",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Jira"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Jest",
+  "surface": "제스트고",
+  "how": "e2: The list is Jest",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Jest"
+  ]
+ },
+ {
+  "sid": "03_mobile_frontend",
+  "method": "ALL",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드에서만",
+  "how": "e2: and click-분석 is Amplitude",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Airflow",
+  "surface": "에어플로우",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Airflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Python",
+  "surface": "파이썬",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Python"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon S3"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "MLflow",
+  "surface": "MLflow",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "MLflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Looker Studio",
+  "surface": "루커 스튜디오",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Looker Studio"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Airflow",
+  "surface": "에어플로우",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Airflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Python",
+  "surface": "파이썬",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Python"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "PyTorch",
+  "surface": "파이터치",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PyTorch"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon S3"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "MLflow",
+  "surface": "MLflow",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "MLflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Looker Studio",
+  "surface": "루커 스튜디오",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Looker Studio"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Confluence",
+  "surface": "컴플루언스",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Confluence"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "BigQuery",
+  "surface": "빅퀄리",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "A+F",
+  "canonical": "BigQuery",
+  "surface": "빅퀄리",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Airflow",
+  "surface": "에어플로우",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Airflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Python",
+  "surface": "파이썬",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Python"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "PyTorch",
+  "surface": "파이터치",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PyTorch"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Files",
+  "surface": "파일",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon S3"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "MLflow",
+  "surface": "MLflow",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "MLflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Dashboard",
+  "surface": "대시보드",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Looker Studio",
+  "surface": "루커 스튜디오",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Looker Studio"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Confluence",
+  "surface": "컴플루언스",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Confluence"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "BigQuery",
+  "surface": "빅퀄리",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "AB+F",
+  "canonical": "BigQuery",
+  "surface": "빅퀄리",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스에",
+  "how": "e2: I will put the Kubernetes button on the top.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "Python",
+  "surface": "빅쿼리의",
+  "how": "e2: Python work with BigQuery.",
+  "tier": null,
+  "correct": false,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리의",
+  "how": "e2: Python work with BigQuery.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드",
+  "how": "e2: This is Amplitude.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "dbt",
+  "surface": "테이블을",
+  "how": "e2: dbt",
+  "tier": null,
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "Python",
+  "surface": "파이터치로",
+  "how": "e2: Model is Python.",
+  "tier": null,
+  "correct": false,
+  "overlaps_gold": [
+   "PyTorch"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "E2",
+  "canonical": "Airflow",
+  "surface": "에어플로우에서",
+  "how": "e2: I'm going to show you the air flow",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Airflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Airflow",
+  "surface": "에어플로우",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Airflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Python",
+  "surface": "파이썬",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Python"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "dbt",
+  "surface": "dbt",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "dbt"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "PyTorch",
+  "surface": "파이터치",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PyTorch"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Files",
+  "surface": "파일",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "AWS",
+  "surface": "아마존",
+  "how": "exact",
+  "tier": "A",
+  "correct": false,
+  "overlaps_gold": [
+   "Amazon S3"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Kafka",
+  "surface": "카프카",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kafka"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "MLflow",
+  "surface": "MLflow",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "MLflow"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Dashboard",
+  "surface": "대시보드",
+  "how": "exact",
+  "tier": "B",
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Looker Studio",
+  "surface": "루커 스튜디오",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Looker Studio"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Confluence",
+  "surface": "컴플루언스",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Confluence"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드",
+  "how": "exact",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "BigQuery",
+  "surface": "빅퀄리",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "BigQuery",
+  "surface": "빅퀄리",
+  "how": "fuzzy",
+  "tier": "A",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Kubernetes",
+  "surface": "쿠버네티스에",
+  "how": "e2: I will put the Kubernetes button on the top.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Kubernetes"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Python",
+  "surface": "빅쿼리의",
+  "how": "e2: Python work with BigQuery.",
+  "tier": null,
+  "correct": false,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "BigQuery",
+  "surface": "빅쿼리의",
+  "how": "e2: Python work with BigQuery.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Amplitude",
+  "surface": "앰플리튜드",
+  "how": "e2: This is Amplitude.",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Amplitude"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "dbt",
+  "surface": "테이블을",
+  "how": "e2: dbt",
+  "tier": null,
+  "correct": false,
+  "overlaps_gold": []
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Python",
+  "surface": "파이터치로",
+  "how": "e2: Model is Python.",
+  "tier": null,
+  "correct": false,
+  "overlaps_gold": [
+   "PyTorch"
+  ]
+ },
+ {
+  "sid": "04_reco_pipeline",
+  "method": "ALL",
+  "canonical": "Airflow",
+  "surface": "에어플로우에서",
+  "how": "e2: I'm going to show you the air flow",
+  "tier": null,
+  "correct": true,
+  "overlaps_gold": [
+   "Airflow"
+  ]
+ }
+]

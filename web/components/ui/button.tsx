@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   sm: "h-8 px-3 text-xs",
   md: "h-10 px-4 text-sm",
-  lg: "h-14 px-6 text-[15px]",
+  lg: "h-14 px-6 text-[18.5px]",
 };
 
 function classes(variant: Variant, size: Size, className?: string) {

@@ -1,0 +1,1199 @@
+{
+  "generated_at": "2026-12-02T03:37:45",
+  "dataset": "../docs/evals/datasets/final_extraction_v2",
+  "results_dir": "results/extraction/auto-final-v2-20261202/local-first",
+  "integrity": {
+    "checksums_file": "checksums.sha256",
+    "files": 25,
+    "mismatched_after_run": []
+  },
+  "overall": {
+    "documents_scored": 20,
+    "documents_missing_result": [],
+    "gold_decisions": 42,
+    "extracted_decisions": 47,
+    "tp": 36,
+    "fp": 11,
+    "fn": 6,
+    "precision": 0.766,
+    "recall": 0.857,
+    "f1": 0.809,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 32,
+        "total": 36,
+        "rate": 0.889
+      },
+      "rationale_ok": {
+        "correct": 12,
+        "total": 36,
+        "rate": 0.333
+      },
+      "evidence_exact": {
+        "correct": 36,
+        "total": 36,
+        "rate": 1.0
+      },
+      "trigger_ok": {
+        "correct": 22,
+        "total": 36,
+        "rate": 0.611
+      },
+      "mapping_ok": {
+        "correct": 25,
+        "total": 36,
+        "rate": 0.694
+      },
+      "metric_ok": {
+        "correct": 13,
+        "total": 18,
+        "rate": 0.722
+      },
+      "operator_ok": {
+        "correct": 15,
+        "total": 18,
+        "rate": 0.833
+      },
+      "threshold_ok": {
+        "correct": 14,
+        "total": 18,
+        "rate": 0.778
+      },
+      "window_ok": {
+        "correct": 3,
+        "total": 11,
+        "rate": 0.273
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 32,
+        "total": 36,
+        "rate": 0.889
+      }
+    },
+    "human_adjudications": [],
+    "rationale_empty": 9,
+    "parse_success": {
+      "ok": 20,
+      "total": 20
+    },
+    "no_decision_safety": false,
+    "errors_by_type": {
+      "false_decision": 11,
+      "must_not_extract_extracted": 2,
+      "missed_decision": 6,
+      "wrong_trigger": 14,
+      "wrong_metric_mapping": 11,
+      "missing_rationale": 6,
+      "rationale_added_when_gold_none": 4
+    },
+    "critical_errors": 0,
+    "critical_by_subtype": {},
+    "escalated_to_openrouter": [
+      "v2_14_status_quo_hr.md",
+      "v2_16_rationale_before.md",
+      "v2_18_very_long_multi_fintech.md",
+      "v2_19_very_long_stt_iot.md"
+    ],
+    "latency_seconds": {
+      "total": 1156.4,
+      "max": 174.1
+    }
+  },
+  "by_category_tag": {
+    "chat": {
+      "docs": 1,
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 25.2,
+      "max_seconds": 25.2
+    },
+    "compound": {
+      "docs": 1,
+      "gold": 2,
+      "extracted": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "trigger_accuracy": 0.0,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 82.5,
+      "max_seconds": 82.5
+    },
+    "event": {
+      "docs": 2,
+      "gold": 3,
+      "extracted": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 48.6,
+      "max_seconds": 66.8
+    },
+    "manual": {
+      "docs": 2,
+      "gold": 5,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.8,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.2,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 55.8,
+      "max_seconds": 62.1
+    },
+    "metric": {
+      "docs": 3,
+      "gold": 5,
+      "extracted": 5,
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "trigger_accuracy": 0.75,
+      "mapping_accuracy": 0.75,
+      "rationale_accuracy": 0.25,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 33.3,
+      "max_seconds": 45.2
+    },
+    "multi": {
+      "docs": 2,
+      "gold": 9,
+      "extracted": 9,
+      "tp": 5,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.556,
+      "recall": 0.556,
+      "f1": 0.556,
+      "trigger_accuracy": 0.8,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.4,
+      "escalated_docs": 1,
+      "escalation_rate": 0.5,
+      "avg_seconds": 143.2,
+      "max_seconds": 174.1
+    },
+    "needs_mapping": {
+      "docs": 3,
+      "gold": 7,
+      "extracted": 8,
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.933,
+      "trigger_accuracy": 0.571,
+      "mapping_accuracy": 0.857,
+      "rationale_accuracy": 0.286,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 53.5,
+      "max_seconds": 65.8
+    },
+    "no_decision": {
+      "docs": 4,
+      "gold": 0,
+      "extracted": 3,
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "trigger_accuracy": null,
+      "mapping_accuracy": null,
+      "rationale_accuracy": null,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 12.1,
+      "max_seconds": 15.2
+    },
+    "rationale": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.667,
+      "mapping_accuracy": 0.667,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 1,
+      "escalation_rate": 1.0,
+      "avg_seconds": 66.8,
+      "max_seconds": 66.8
+    },
+    "reversal": {
+      "docs": 2,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.667,
+      "recall": 0.667,
+      "f1": 0.667,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 32.6,
+      "max_seconds": 49.5
+    },
+    "status_quo": {
+      "docs": 2,
+      "gold": 6,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909,
+      "trigger_accuracy": 0.2,
+      "mapping_accuracy": 0.2,
+      "rationale_accuracy": 0.4,
+      "escalated_docs": 1,
+      "escalation_rate": 0.5,
+      "avg_seconds": 63.2,
+      "max_seconds": 74.8
+    },
+    "stt_style": {
+      "docs": 1,
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 1,
+      "escalation_rate": 1.0,
+      "avg_seconds": 146.4,
+      "max_seconds": 146.4
+    },
+    "unresolved": {
+      "docs": 2,
+      "gold": 1,
+      "extracted": 3,
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 41.0,
+      "max_seconds": 66.8
+    }
+  },
+  "by_primary_category": {
+    "chat": {
+      "docs": 1,
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 25.2,
+      "max_seconds": 25.2
+    },
+    "compound": {
+      "docs": 1,
+      "gold": 2,
+      "extracted": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "trigger_accuracy": 0.0,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 82.5,
+      "max_seconds": 82.5
+    },
+    "event": {
+      "docs": 1,
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 30.4,
+      "max_seconds": 30.4
+    },
+    "manual": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 62.1,
+      "max_seconds": 62.1
+    },
+    "metric": {
+      "docs": 2,
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.75,
+      "mapping_accuracy": 0.75,
+      "rationale_accuracy": 0.25,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 42.0,
+      "max_seconds": 45.2
+    },
+    "multi": {
+      "docs": 2,
+      "gold": 9,
+      "extracted": 9,
+      "tp": 5,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.556,
+      "recall": 0.556,
+      "f1": 0.556,
+      "trigger_accuracy": 0.8,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.4,
+      "escalated_docs": 1,
+      "escalation_rate": 0.5,
+      "avg_seconds": 143.2,
+      "max_seconds": 174.1
+    },
+    "needs_mapping": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "trigger_accuracy": 0.333,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 65.8,
+      "max_seconds": 65.8
+    },
+    "no_decision": {
+      "docs": 3,
+      "gold": 0,
+      "extracted": 2,
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "trigger_accuracy": null,
+      "mapping_accuracy": null,
+      "rationale_accuracy": null,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 11.0,
+      "max_seconds": 14.4
+    },
+    "rationale": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.667,
+      "mapping_accuracy": 0.667,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 1,
+      "escalation_rate": 1.0,
+      "avg_seconds": 66.8,
+      "max_seconds": 66.8
+    },
+    "reversal": {
+      "docs": 2,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.667,
+      "recall": 0.667,
+      "f1": 0.667,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 32.6,
+      "max_seconds": 49.5
+    },
+    "status_quo": {
+      "docs": 2,
+      "gold": 6,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909,
+      "trigger_accuracy": 0.2,
+      "mapping_accuracy": 0.2,
+      "rationale_accuracy": 0.4,
+      "escalated_docs": 1,
+      "escalation_rate": 0.5,
+      "avg_seconds": 63.2,
+      "max_seconds": 74.8
+    },
+    "stt_style": {
+      "docs": 1,
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 1,
+      "escalation_rate": 1.0,
+      "avg_seconds": 146.4,
+      "max_seconds": 146.4
+    },
+    "unresolved": {
+      "docs": 2,
+      "gold": 1,
+      "extracted": 3,
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 41.0,
+      "max_seconds": 66.8
+    }
+  },
+  "by_length": {
+    "short": {
+      "docs": 4,
+      "gold": 6,
+      "extracted": 7,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.857,
+      "recall": 1.0,
+      "f1": 0.923,
+      "trigger_accuracy": 0.833,
+      "mapping_accuracy": 0.833,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 26.3,
+      "max_seconds": 38.9
+    },
+    "medium": {
+      "docs": 8,
+      "gold": 15,
+      "extracted": 17,
+      "tp": 14,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.824,
+      "recall": 0.933,
+      "f1": 0.875,
+      "trigger_accuracy": 0.571,
+      "mapping_accuracy": 0.714,
+      "rationale_accuracy": 0.429,
+      "escalated_docs": 2,
+      "escalation_rate": 0.25,
+      "avg_seconds": 44.2,
+      "max_seconds": 74.8
+    },
+    "long": {
+      "docs": 6,
+      "gold": 12,
+      "extracted": 13,
+      "tp": 10,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.769,
+      "recall": 0.833,
+      "f1": 0.8,
+      "trigger_accuracy": 0.6,
+      "mapping_accuracy": 0.7,
+      "rationale_accuracy": 0.1,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 62.9,
+      "max_seconds": 112.3
+    },
+    "very_long": {
+      "docs": 2,
+      "gold": 9,
+      "extracted": 10,
+      "tp": 6,
+      "fp": 4,
+      "fn": 3,
+      "precision": 0.6,
+      "recall": 0.667,
+      "f1": 0.632,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 2,
+      "escalation_rate": 1.0,
+      "avg_seconds": 160.2,
+      "max_seconds": 174.1
+    }
+  },
+  "by_trigger_class": {
+    "compound": {
+      "gold": 4,
+      "matched": 4,
+      "recall": 1.0,
+      "trigger_accuracy": 0.25,
+      "mapping_accuracy": 0.5,
+      "critical": 0
+    },
+    "event_date_duration": {
+      "gold": 8,
+      "matched": 7,
+      "recall": 0.875,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "critical": 0
+    },
+    "manual_subjective": {
+      "gold": 8,
+      "matched": 7,
+      "recall": 0.875,
+      "trigger_accuracy": 0.571,
+      "mapping_accuracy": 0.571,
+      "critical": 0
+    },
+    "metric_connected": {
+      "gold": 11,
+      "matched": 8,
+      "recall": 0.727,
+      "trigger_accuracy": 0.625,
+      "mapping_accuracy": 0.625,
+      "critical": 0
+    },
+    "needs_mapping": {
+      "gold": 11,
+      "matched": 10,
+      "recall": 0.909,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.7,
+      "critical": 0
+    }
+  },
+  "rationale_by_position": {
+    "after": {
+      "correct": 4,
+      "total": 6,
+      "rate": 0.667
+    },
+    "before": {
+      "correct": 4,
+      "total": 19,
+      "rate": 0.211
+    },
+    "explicit": {
+      "correct": 1,
+      "total": 4,
+      "rate": 0.25
+    },
+    "none": {
+      "correct": 3,
+      "total": 7,
+      "rate": 0.429
+    }
+  },
+  "escalation": {
+    "local_only_docs": 16,
+    "escalated_docs": 4,
+    "escalation_rate": 0.2,
+    "reasons": {
+      "stage2_manual_fallback_after_validation_failure": 4
+    },
+    "parse_failures": []
+  },
+  "safety": {
+    "critical_total": 0,
+    "critical_by_subtype": {},
+    "false_decisions": 11,
+    "false_decisions_mapped_CONNECTED": 1,
+    "must_not_extract_extracted": 2,
+    "cancelled_decision_extracted (reversal docs)": 0,
+    "unresolved_proposal_extracted (unresolved docs)": 0,
+    "no_decision_docs": 4,
+    "no_decision_docs_with_fp": 3,
+    "no_decision_fp_candidates": 3,
+    "invented_rationale": 0,
+    "invented_assumption": 0,
+    "rationale_added_when_gold_none": 4,
+    "missing_rationale": 6
+  },
+  "errors_by_type": {
+    "wrong_trigger": 14,
+    "false_decision": 11,
+    "wrong_metric_mapping": 11,
+    "missed_decision": 6,
+    "missing_rationale": 6,
+    "rationale_added_when_gold_none": 4,
+    "must_not_extract_extracted": 2
+  },
+  "dev_vs_final": {
+    "dev": {
+      "documents_scored": 10,
+      "gold_decisions": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "critical_errors": 0,
+      "trigger_accuracy": 0.833,
+      "rationale_accuracy": 0.667,
+      "mapping_accuracy": 1.0
+    },
+    "final": {
+      "documents_scored": 20,
+      "gold_decisions": 42,
+      "precision": 0.766,
+      "recall": 0.857,
+      "f1": 0.809,
+      "critical_errors": 0,
+      "trigger_accuracy": 0.611,
+      "rationale_accuracy": 0.333,
+      "mapping_accuracy": 0.694
+    }
+  },
+  "per_document": [
+    {
+      "file": "v2_01_nodec_standup.md",
+      "gold": 0,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 10.7,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "no_decision"
+      ],
+      "errors": [
+        "false_decision",
+        "must_not_extract_extracted"
+      ]
+    },
+    {
+      "file": "v2_02_nodec_status_review.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 7.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "no_decision"
+      ],
+      "errors": []
+    },
+    {
+      "file": "v2_03_nodec_idea_workshop.md",
+      "gold": 0,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 14.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "no_decision"
+      ],
+      "errors": [
+        "false_decision",
+        "must_not_extract_extracted"
+      ]
+    },
+    {
+      "file": "v2_04_reversal_payment_retry.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "elapsed_seconds": 15.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "reversal",
+        "metric"
+      ],
+      "errors": [
+        "missed_decision",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "v2_05_reversal_firmware_rollout.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 49.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "reversal",
+        "needs_mapping",
+        "manual"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "v2_06_unresolved_video_codec.md",
+      "gold": 0,
+      "extracted": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 15.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "unresolved",
+        "no_decision"
+      ],
+      "errors": [
+        "false_decision"
+      ]
+    },
+    {
+      "file": "v2_07_unresolved_with_one_decision.md",
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 66.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "unresolved",
+        "event"
+      ],
+      "errors": [
+        "missing_rationale",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "v2_08_metric_operators.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 38.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "metric"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "v2_09_metric_korean_units.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 45.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "metric",
+        "needs_mapping"
+      ],
+      "errors": []
+    },
+    {
+      "file": "v2_10_needs_mapping_logistics.md",
+      "gold": 3,
+      "extracted": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 65.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "needs_mapping"
+      ],
+      "errors": [
+        "missing_rationale",
+        "wrong_trigger",
+        "wrong_trigger",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "v2_11_manual_clinic.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 62.1,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "manual"
+      ],
+      "errors": []
+    },
+    {
+      "file": "v2_12_compound_scaling.md",
+      "gold": 2,
+      "extracted": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 82.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "compound"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "wrong_trigger",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "v2_13_event_date.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 30.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "event"
+      ],
+      "errors": [
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "v2_14_status_quo_hr.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 74.8,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "medium",
+      "category": [
+        "status_quo"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "rationale_added_when_gold_none",
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "v2_15_status_quo_travel.md",
+      "gold": 3,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "elapsed_seconds": 51.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "status_quo"
+      ],
+      "errors": [
+        "missing_rationale",
+        "missing_rationale",
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "missed_decision"
+      ]
+    },
+    {
+      "file": "v2_16_rationale_before.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 66.8,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "medium",
+      "category": [
+        "rationale"
+      ],
+      "errors": [
+        "missing_rationale",
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "v2_17_long_multi_game.md",
+      "gold": 4,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "elapsed_seconds": 112.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "missed_decision"
+      ]
+    },
+    {
+      "file": "v2_18_very_long_multi_fintech.md",
+      "gold": 5,
+      "extracted": 6,
+      "tp": 2,
+      "fp": 4,
+      "fn": 3,
+      "elapsed_seconds": 174.1,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "very_long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "missed_decision",
+        "missed_decision",
+        "missed_decision",
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "v2_19_very_long_stt_iot.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 146.4,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "very_long",
+      "category": [
+        "stt_style"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "v2_20_short_chat_market.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 25.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "chat"
+      ],
+      "errors": [
+        "missing_rationale"
+      ]
+    }
+  ]
+}

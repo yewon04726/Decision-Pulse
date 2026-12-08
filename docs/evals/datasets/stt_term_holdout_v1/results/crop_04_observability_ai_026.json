@@ -1,0 +1,199 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,500"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1500
+			},
+			"text": " The recording is a half of the recording.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.999999,
+					"t_dtw": -1
+				},
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:00,010",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 10,
+						"to": 120
+					},
+					"id": 440,
+					"p": 0.655135,
+					"t_dtw": -1
+				},
+				{
+					"text": " recording",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,490"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 490
+					},
+					"id": 6613,
+					"p": 0.994954,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:00,490",
+						"to": "00:00:00,570"
+					},
+					"offsets": {
+						"from": 490,
+						"to": 570
+					},
+					"id": 307,
+					"p": 0.991961,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,570",
+						"to": "00:00:00,610"
+					},
+					"offsets": {
+						"from": 570,
+						"to": 610
+					},
+					"id": 257,
+					"p": 0.746749,
+					"t_dtw": -1
+				},
+				{
+					"text": " half",
+					"timestamps": {
+						"from": "00:00:00,610",
+						"to": "00:00:00,770"
+					},
+					"offsets": {
+						"from": 610,
+						"to": 770
+					},
+					"id": 1922,
+					"p": 0.992532,
+					"t_dtw": -1
+				},
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:00,850"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 850
+					},
+					"id": 295,
+					"p": 0.50442,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,850",
+						"to": "00:00:00,960"
+					},
+					"offsets": {
+						"from": 850,
+						"to": 960
+					},
+					"id": 264,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " recording",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,340"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1340
+					},
+					"id": 6613,
+					"p": 0.999901,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,340",
+						"to": "00:00:01,490"
+					},
+					"offsets": {
+						"from": 1340,
+						"to": 1490
+					},
+					"id": 13,
+					"p": 0.999798,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_75]",
+					"timestamps": {
+						"from": "00:00:01,500",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1500,
+						"to": 1500
+					},
+					"id": 50440,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

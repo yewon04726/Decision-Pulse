@@ -17,24 +17,24 @@ export function AttentionRow({ decision }: { decision: DecisionView }) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <StatusBadge status={decision.display_status} />
           <TopicTag topic={decision.topic} />
-          <span className="font-mono text-[11px] text-faint">{decision.id}</span>
+          <span className="font-mono text-[14.5px] text-faint">{decision.id}</span>
         </div>
         <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-[28px]">
           <Link href={`/decisions/${decision.id}`} className="underline-offset-[6px] hover:underline">
             {decision.title}
           </Link>
         </h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{decision.decision}</p>
+        <p className="mt-2 text-[18.5px] leading-relaxed text-ink-2">{decision.decision}</p>
       </div>
 
       <dl className="grid grid-cols-2 content-start gap-x-6 gap-y-5">
         <div className="col-span-2 sm:col-span-1">
-          <dt className="eyebrow text-[10px]">Trigger</dt>
-          <dd className="mt-1.5 font-mono text-[13px] text-ink">{formatReviewTrigger(t)}</dd>
+          <dt className="eyebrow text-[14px]">Trigger</dt>
+          <dd className="mt-1.5 font-mono text-[16.5px] text-ink">{formatReviewTrigger(t)}</dd>
         </div>
         <div className="col-span-2 sm:col-span-1">
-          <dt className="eyebrow text-[10px]">Observed</dt>
-          <dd className="mt-1.5 text-[15px] font-semibold tabular-nums text-accent-ink">
+          <dt className="eyebrow text-[14px]">Observed</dt>
+          <dd className="mt-1.5 text-[18.5px] font-semibold tabular-nums text-accent-ink">
             {metric ? formatMetricValue(metric.value, metric.unit) : <span className="font-normal text-muted">사람이 확인</span>}
           </dd>
         </div>

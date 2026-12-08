@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ko",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,920"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2920
+			},
+			"text": " 검색이 진짜 필요한지도 모르겠어서요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,520",
+				"to": "00:00:06,900"
+			},
+			"offsets": {
+				"from": 3520,
+				"to": 6900
+			},
+			"text": " 그러면 엘라스틱 설치는 오늘은 결정하지 말죠."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,540",
+				"to": "00:00:11,140"
+			},
+			"offsets": {
+				"from": 7540,
+				"to": 11140
+			},
+			"text": " 나중에 검색 요구사랑 더 생기면 다시 이야기하는 걸로 하고요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,680",
+				"to": "00:00:13,240"
+			},
+			"offsets": {
+				"from": 11680,
+				"to": 13240
+			},
+			"text": " DB 쪽은 이쪽이면 될 것 같습니다."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,620",
+				"to": "00:00:15,800"
+			},
+			"offsets": {
+				"from": 13620,
+				"to": 15800
+			},
+			"text": " 다음에는 API 인증 쪽 보면 될 것 같아요."
+		}
+	]
+}

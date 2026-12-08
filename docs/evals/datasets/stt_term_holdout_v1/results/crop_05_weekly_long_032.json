@@ -1,0 +1,115 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,280"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1280
+			},
+			"text": " GitHub Actions",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.485901,
+					"t_dtw": -1
+				},
+				{
+					"text": " GitHub",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,590"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 590
+					},
+					"id": 23331,
+					"p": 0.553183,
+					"t_dtw": -1
+				},
+				{
+					"text": " Act",
+					"timestamps": {
+						"from": "00:00:00,590",
+						"to": "00:00:00,880"
+					},
+					"offsets": {
+						"from": 590,
+						"to": 880
+					},
+					"id": 3251,
+					"p": 0.60881,
+					"t_dtw": -1
+				},
+				{
+					"text": "ions",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:01,270"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 1270
+					},
+					"id": 626,
+					"p": 0.999657,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_64]",
+					"timestamps": {
+						"from": "00:00:01,280",
+						"to": "00:00:01,280"
+					},
+					"offsets": {
+						"from": 1280,
+						"to": 1280
+					},
+					"id": 50429,
+					"p": 0.392207,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

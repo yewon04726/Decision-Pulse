@@ -53,7 +53,7 @@ export function StatusDonut({
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <strong className="text-[30px] font-semibold leading-none tracking-[-0.04em] tabular-nums">{total}</strong>
-          <span className="mt-1 text-[11px] text-muted">Decisions</span>
+          <span className="mt-1 text-[14.5px] text-muted">Decisions</span>
         </div>
       </div>
       <dl className="flex flex-1 flex-col gap-2.5 text-sm">

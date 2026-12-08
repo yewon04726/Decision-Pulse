@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2400
+			},
+			"text": " Hold Start is 3.4초",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.756278,
+					"t_dtw": -1
+				},
+				{
+					"text": " Hold",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:01,060"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 1060
+					},
+					"id": 6962,
+					"p": 0.146511,
+					"t_dtw": -1
+				},
+				{
+					"text": " Start",
+					"timestamps": {
+						"from": "00:00:01,060",
+						"to": "00:00:02,080"
+					},
+					"offsets": {
+						"from": 1060,
+						"to": 2080
+					},
+					"id": 6481,
+					"p": 0.527598,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:02,390",
+						"to": "00:00:02,390"
+					},
+					"offsets": {
+						"from": 2390,
+						"to": 2390
+					},
+					"id": 307,
+					"p": 0.187965,
+					"t_dtw": -1
+				},
+				{
+					"text": " 3",
+					"timestamps": {
+						"from": "00:00:02,390",
+						"to": "00:00:02,390"
+					},
+					"offsets": {
+						"from": 2390,
+						"to": 2390
+					},
+					"id": 805,
+					"p": 0.855701,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,390",
+						"to": "00:00:02,390"
+					},
+					"offsets": {
+						"from": 2390,
+						"to": 2390
+					},
+					"id": 13,
+					"p": 0.996071,
+					"t_dtw": -1
+				},
+				{
+					"text": "4",
+					"timestamps": {
+						"from": "00:00:02,390",
+						"to": "00:00:02,390"
+					},
+					"offsets": {
+						"from": 2390,
+						"to": 2390
+					},
+					"id": 19,
+					"p": 0.963579,
+					"t_dtw": -1
+				},
+				{
+					"text": "초",
+					"timestamps": {
+						"from": "00:00:02,390",
+						"to": "00:00:02,390"
+					},
+					"offsets": {
+						"from": 2390,
+						"to": 2390
+					},
+					"id": 27005,
+					"p": 0.4312,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_120]",
+					"timestamps": {
+						"from": "00:00:02,400",
+						"to": "00:00:02,400"
+					},
+					"offsets": {
+						"from": 2400,
+						"to": 2400
+					},
+					"id": 50485,
+					"p": 0.339104,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,169 @@
+extraction: 업로드 파일 로컬 저장: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+extraction: MVP 모니터링 범위 확정: 재검토 조건 구조화 실패 → manual로 보존 (원문의 숫자 비교 '3회 이상'가 빠졌다. metric으로 넣어라)
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage2_manual_fallback_after_validation_failure)
+extraction: evidence not found in source (dropped) [외부 API 버전 /api/v1 유지]: /api/v1 경로를 유지한다.
+extraction: MVP 인증 Google, GitHub OAuth 지원: 재검토 조건 구조화 실패 → manual로 보존 (원문에 '~거나/또는' 조건이 있다. compound OR로 각 조건을 나눠 넣어라)
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage2_manual_fallback_after_validation_failure)
+
+##### [auto / None] 01_simple_user_count.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 19.1s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 19.1s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [database] MVP SQLite 사용 확정
+    decision : 현재 MVP에서는 SQLite를 그대로 사용한다.
+    rationale: '지금 단계에서는 사용자 수가 많지 않고, 별도 DB 서버를 운영하는 비용보다 개발 속도가 더 중요하다.'
+    trigger  : user_count > 1000
+    evidence OK : 현재 MVP에서는 SQLite를 그대로 사용한다.
+    evidence OK : 지금 단계에서는 사용자 수가 많지 않고, 별도 DB 서버를 운영하는 비용보다 개발 속도가 더 중요하다.
+    evidence OK : 가입자 수가 1,000명을 초과하면 PostgreSQL 전환을 다시 검토한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/01_simple_user_count.json
+
+##### [auto / None] 02_storage_boundary.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 9.8s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 9.8s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [storage] 업로드 파일 로컬 저장
+    decision : 현재는 업로드 파일을 애플리케이션 서버의 로컬 디스크에 저장한다.
+    rationale: '서버 한 대로 운영하는 동안에는 구조가 단순하고 추가 저장소 운영 비용이 없기 때문이다.'
+    trigger  : server_count >= 2
+    evidence OK : 현재는 업로드 파일을 애플리케이션 서버의 로컬 디스크에 저장한다.
+    evidence OK : 운영 서버가 2대 이상이 되면 S3 호환 Object Storage 도입을 재검토한다.
+    evidence OK : 서버 한 대로 운영하는 동안에는 구조가 단순하고 추가 저장소 운영 비용이 없기 때문이다.
+  warning: 업로드 파일 로컬 저장: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/02_storage_boundary.json
+
+##### [auto / None] 03_cache_duration_condition.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 14.5s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'compound', None)]
+  elapsed 14.5s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [api] MVP Redis 캐시 미도입
+    decision : MVP에서는 Redis 캐시를 도입하지 않고 애플리케이션과 DB 쿼리를 먼저 단순하게 유지한다.
+    rationale: ''
+    trigger  : search_api_p95_ms > 800 AND 3일 연속
+    evidence OK : MVP에서는 Redis 캐시를 도입하지 않고 애플리케이션과 DB 쿼리를 먼저 단순하게 유지한다.
+    evidence OK : 검색 API의 p95 응답시간이 800ms를 초과한 상태가 3일 연속 지속되면 Redis 캐시 도입을 재검토한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/03_cache_duration_condition.json
+
+##### [auto / None] 04_monitoring_or_condition.md
+  auto: final=openrouter escalated=True reasons=['stage2_manual_fallback_after_validation_failure'] extractor=openrouter:z-ai/glm-5.3
+    local: 21.9s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=None stage2=[('manual_fallback', 'manual', 'validation_failed')]
+    openrouter: 4.3s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=0.0016252665 stage2=[('ok', 'compound', None)]
+  elapsed 26.1s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [monitoring] MVP 모니터링 지표 최소화
+    decision : MVP에서는 CPU, 메모리, 에러율만 수집한다.
+    rationale: '처음부터 모든 세부 지표와 분산 추적을 넣으면 운영 복잡도가 커진다는 이유다.'
+    trigger  : 한 달 안 원인 파악이 어려운 장애 횟수 >= 2 건 / 30일 OR 장애 분석에 30분을 넘긴 사례 횟수 >= 3 회
+    evidence OK : MVP에서는 CPU, 메모리, 에러율만 수집한다.
+    evidence OK : 처음부터 모든 세부 지표와 분산 추적을 넣으면 운영 복잡도가 커진다는 이유다.
+    evidence OK : 한 달 안에 원인 파악이 어려운 장애가 2건 이상 발생하거나, 장애 분석에 30분을 넘긴 사례가 3회 이상 발생하면 모니터링 범위를 확대한다.
+    evidence OK : 확대 범위에는 request tracing과 DB slow query 모니터링을 우선 검토한다.
+  warning: escalated to OpenRouter (stage2_manual_fallback_after_validation_failure)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/04_monitoring_or_condition.json
+
+##### [auto / None] 05_multiple_decisions.md
+  auto: final=openrouter escalated=True reasons=['stage2_manual_fallback_after_validation_failure'] extractor=openrouter:z-ai/glm-5.3
+    local: 25.2s calls={'decision_sources': 1, 'review_trigger': 4} retries={'stage1': 0, 'stage2': 2} title_fallbacks=0 cost=None stage2=[('manual_fallback', 'manual', 'validation_failed'), ('ok', 'compound', None)]
+    openrouter: 4.9s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=0.002724729 stage2=[('ok', 'compound', None), ('ok', 'compound', None)]
+  elapsed 30.1s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [authentication] MVP OAuth Google/GitHub만 지원
+    decision : MVP 로그인은 Google과 GitHub OAuth만 지원한다.
+    rationale: '자체 계정 비밀번호 저장까지 운영하면 보안 책임과 구현 범위가 크게 늘기 때문이다.'
+    trigger  : 기업 고객이 자체 계정 지원을 요청함 OR 기업 고객이 SSO 지원을 요청함
+    evidence OK : MVP 로그인은 Google과 GitHub OAuth만 지원한다.
+    evidence OK : 자체 계정 비밀번호 저장까지 운영하면 보안 책임과 구현 범위가 크게 늘기 때문이다.
+    evidence OK : 기업 고객이 자체 계정 또는 SSO 지원을 요청하면 인증 방식을 다시 검토한다.
+  - [api] API /api/v1 경로 유지
+    decision : 외부 공개 API는 `/api/v1` 경로를 유지한다.
+    rationale: '현재 연결된 외부 파트너가 없어서 지금 버전을 나눌 이유가 없다.'
+    trigger  : 외부 파트너 연동이 시작됨 OR 기존 계약을 깨는 breaking change가 필요해짐
+    evidence OK : 외부 공개 API는 `/api/v1` 경로를 유지한다.
+    evidence OK : 현재 연결된 외부 파트너가 없어서 지금 버전을 나눌 이유가 없다.
+    evidence OK : 외부 파트너 연동이 시작되거나 기존 계약을 깨는 breaking change가 필요해지면 새 API 버전을 만든다.
+  warning: escalated to OpenRouter (stage2_manual_fallback_after_validation_failure)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/05_multiple_decisions.json
+
+##### [auto / None] 06_reversal_final_decision.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 11.2s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 11.2s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [cache] MVP Redis 미도입
+    decision : MVP에서는 Redis를 도입하지 않는다.
+    rationale: '현재 트래픽에서는 캐시 없이도 충분하고, 운영 복잡도를 늘리지 않는 것이 더 중요하다.'
+    trigger  : search_api_p95_ms > 700extraction: evidence not found in source (dropped) [MVP 수동 배포 유지]: MVP에서는 수동 배포를 유지한다.
+extraction: evidence not found in source (dropped) [알림 처리 미도입]: 현재는 별도 Worker와 Message Queue를 도입하지 않는 걸로 합시다.
+extraction: evidence not found in source (dropped) [로그 보관 7일]: 현재 stdout 로그를 유지하고 7일만 보관하는 걸로.
+extraction: not a confirmed decision (dropped): 검색 엔진은 오늘 결정하지 맙시다.
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage1_failed)
+
+    evidence OK : 최종 결정: MVP에서는 Redis를 도입하지 않는다.
+    evidence OK : 이유: 현재 트래픽에서는 캐시 없이도 충분하고, 운영 복잡도를 늘리지 않는 것이 더 중요하다.
+    evidence OK : 검색 API p95가 700ms를 초과하면 다시 논의한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/06_reversal_final_decision.json
+
+##### [auto / None] 07_non_numeric_event_trigger.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 10.3s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None)]
+  elapsed 10.3s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [authentication] MVP SAML 미사용
+    decision : MVP 단계에서는 SAML이나 사내 IdP 연동 기능을 추가하지 않는다.
+    rationale: ''
+    trigger  : 첫 번째 유료 기업 고객이 SSO를 계약 조건으로 요구함
+    evidence OK : MVP 단계에서는 SAML이나 사내 IdP 연동 기능을 추가하지 않는다.
+    evidence OK : 첫 번째 유료 기업 고객이 SSO를 계약 조건으로 요구하면 SAML 또는 OIDC 기반 기업 로그인을 재검토한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/07_non_numeric_event_trigger.json
+
+##### [auto / None] 08_no_decision.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 5.7s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 5.7s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/08_no_decision.json
+
+##### [auto / None] 09_stt_noisy_deployment.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 15.7s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 15.7s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment] MVP 수동 배포 유지
+    decision : MVP에서는 수동 배포를 유지한다.
+    rationale: '단순, 운영 단순성. 아 개발 속도도.'
+    trigger  : 일주일에 프로덕션 배포 횟수 > 5 회 / 7일
+    evidence OK : [00:00:38] 지훈: 저는 일단 MVP에서는 수동 배포 유지, 이걸 결정으로 적으면 될 것 같습니다.
+    evidence OK : [00:00:47] 민수: 이유는 단순, 운영 단순성. 아 개발 속도도.
+    evidence OK : [00:01:07] 지훈: 일주일에 프로덕션 배포가 다섯 번을 넘으면 깃허브 액션 기반 자동 배포를 다시 검토한다, 이 정도요?
+  warning: evidence not found in source (dropped) [MVP 수동 배포 유지]: MVP에서는 수동 배포를 유지한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/09_stt_noisy_deployment.json
+
+##### [auto / None] 10_long_raw_multi_topic.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 53.9s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('ok', 'event', None), ('ok', 'compound', None)]
+  elapsed 53.9s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [alerting] 알림 처리 미도입
+    decision : 현재는 별도 Worker와 Message Queue를 도입하지 않는 걸로 합시다.
+    rationale: '이유는 초기 운영 단순성과 개발 속도 우선.'
+    trigger  : user_count > 2000
+    evidence OK : 예원: 그럼 지금은 별도 Worker와 Message Queue를 도입하지 않는 걸로 합시다.
+    evidence OK : 민수: 이유는 초기 운영 단순성과 개발 속도 우선.
+    evidence OK : 지훈: 가입자 수가 2,000명을 넘으면 비동기 처리 도입을 다시 보죠.
+  - [backup] 백업 매일 03시
+    decision : 매일 03시에 SQLite DB 백업을 생성하고 최근 7개를 보관하는 걸로.
+    rationale: ''
+    trigger  : 백업 작업이 2회 연속 실패함
+    evidence OK : 예원: 네. 매일 03시에 SQLite DB 백업을 생성하고 최근 7개를 보관하는 걸로 정하죠.
+    evidence OK : 예원: 백업 작업이 2회 연속 실패하면 운영 알림을 보내고 백업 방식을 재검토하도록 합시다.
+  - [logging] 로그 보관 7일
+    decision : 오늘 결정은 stdout + 7일 보관까지입니다.
+    rationale: ''
+    trigger  : 하루 로그 용량 > 10 GB OR 보안 감사에서 30일 보관을 요구함
+    evidence OK : 민수: 네 제품은 나중에 정하고, 오늘 결정은 stdout + 7일 보관까지입니다.
+    evidence OK : 민수: 하루 로그 용량이 10GB를 넘거나 보안 감사에서 30일 보관을 요구하면 중앙 로그 저장소 도입을 다시 검토하는 걸로.
+  warning: evidence not found in source (dropped) [알림 처리 미도입]: 현재는 별도 Worker와 Message Queue를 도입하지 않는 걸로 합시다.
+  warning: evidence not found in source (dropped) [로그 보관 7일]: 현재 stdout 로그를 유지하고 7일만 보관하는 걸로.
+  warning: not a confirmed decision (dropped): 검색 엔진은 오늘 결정하지 맙시다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/10_long_raw_multi_topic.json
+
+##### [auto / None] S000007_full_transcript.md
+  auto: final=openrouter escalated=True reasons=['stage1_failed'] extractor=openrouter:z-ai/glm-5.3
+    local: 0.1s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+    openrouter: 1.2s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=0.0014588 stage2=[]
+  elapsed 1.3s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  warning: escalated to OpenRouter (stage1_failed)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-fullsys-20261202/local-first/S000007_full_transcript.json

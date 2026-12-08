@@ -28,6 +28,12 @@
   --color-danger-soft: #fdf2f0;
 
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 가독성: 작은 글자 기본 크기를 키운다 (Tailwind 기본 xs 12px, sm 14px → 각 +3px) */
+  --text-xs: 0.9375rem; /* 15px */
+  --text-xs--line-height: 1.45;
+  --text-sm: 1.0625rem; /* 17px */
+  --text-sm--line-height: 1.5;
 }
 
 /* MVP는 라이트 테마 고정 */
@@ -52,7 +58,7 @@ body {
 
 /* 작은 uppercase 라벨 */
 @utility eyebrow {
-  font-size: 11px;
+  font-size: 14.5px;
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.14em;

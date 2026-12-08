@@ -1,0 +1,629 @@
+{
+  "note": "Synthetic rule fixtures, not blind or audio accuracy. All real annotations unapproved.",
+  "script_sha256": "c22bcfbbc492ba66e41d17032f6b55a2b7157b70bc880a97063783a93470973c",
+  "methods": {
+    "T1_exact": {
+      "cases": [
+        {
+          "id": "pg_anchor",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "pg_no_anchor",
+          "gold": null,
+          "prediction": "PostgreSQL",
+          "reason": "registered_alias",
+          "correct": false
+        },
+        {
+          "id": "progress_other",
+          "gold": null,
+          "prediction": "PostgreSQL",
+          "reason": "registered_alias",
+          "correct": false
+        },
+        {
+          "id": "pg_normal",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "sqlite",
+          "gold": "SQLite",
+          "prediction": "SQLite",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "redis",
+          "gold": "Redis",
+          "prediction": "Redis",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "redis_wrong_scope",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": true
+        },
+        {
+          "id": "redis_person",
+          "gold": null,
+          "prediction": "Redis",
+          "reason": "registered_alias",
+          "correct": false
+        },
+        {
+          "id": "redis_boundary",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": true
+        },
+        {
+          "id": "gha_normal",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "gha_corrupt_anchor",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "gha_corrupt_unknown",
+          "gold": null,
+          "prediction": "GitHub Actions",
+          "reason": "registered_alias",
+          "correct": false
+        },
+        {
+          "id": "gha_unseen",
+          "gold": "GitHub Actions",
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": false
+        },
+        {
+          "id": "github",
+          "gold": "GitHub",
+          "prediction": "GitHub",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "saml",
+          "gold": "SAML",
+          "prediction": "SAML",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "saml_name",
+          "gold": null,
+          "prediction": "SAML",
+          "reason": "registered_alias",
+          "correct": false
+        },
+        {
+          "id": "idp",
+          "gold": "IdP",
+          "prediction": "IdP",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "sso",
+          "gold": "SSO",
+          "prediction": "SSO",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "cicd",
+          "gold": "CI/CD",
+          "prediction": "CI/CD",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "db",
+          "gold": "DB",
+          "prediction": "DB",
+          "reason": "registered_alias",
+          "correct": true
+        },
+        {
+          "id": "db2_other",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": true
+        },
+        {
+          "id": "tv",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": true
+        },
+        {
+          "id": "query_wrong",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": true
+        },
+        {
+          "id": "pg_typo",
+          "gold": "PostgreSQL",
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": false
+        },
+        {
+          "id": "none_scope",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_alias",
+          "correct": true
+        },
+        {
+          "id": "elastic",
+          "gold": "Elasticsearch",
+          "prediction": "Elasticsearch",
+          "reason": "registered_alias",
+          "correct": true
+        }
+      ],
+      "correct": 19,
+      "wrong_mapping": 5,
+      "missed_mapping": 2
+    },
+    "T2_fuzzy": {
+      "cases": [
+        {
+          "id": "pg_anchor",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "similarity=1.0000,margin=0.6842;not_probability",
+          "correct": true
+        },
+        {
+          "id": "pg_no_anchor",
+          "gold": null,
+          "prediction": "PostgreSQL",
+          "reason": "similarity=1.0000,margin=0.6842;not_probability",
+          "correct": false
+        },
+        {
+          "id": "progress_other",
+          "gold": null,
+          "prediction": "PostgreSQL",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": false
+        },
+        {
+          "id": "pg_normal",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "sqlite",
+          "gold": "SQLite",
+          "prediction": "SQLite",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "redis",
+          "gold": "Redis",
+          "prediction": "Redis",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "redis_wrong_scope",
+          "gold": null,
+          "prediction": null,
+          "reason": "low_similarity_or_margin",
+          "correct": true
+        },
+        {
+          "id": "redis_person",
+          "gold": null,
+          "prediction": "Redis",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": false
+        },
+        {
+          "id": "redis_boundary",
+          "gold": null,
+          "prediction": null,
+          "reason": "low_similarity_or_margin",
+          "correct": true
+        },
+        {
+          "id": "gha_normal",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "similarity=1.0000,margin=0.3000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "gha_corrupt_anchor",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "similarity=1.0000,margin=0.3333;not_probability",
+          "correct": true
+        },
+        {
+          "id": "gha_corrupt_unknown",
+          "gold": null,
+          "prediction": "GitHub Actions",
+          "reason": "similarity=1.0000,margin=0.3333;not_probability",
+          "correct": false
+        },
+        {
+          "id": "gha_unseen",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "similarity=0.9231,margin=0.2231;not_probability",
+          "correct": true
+        },
+        {
+          "id": "github",
+          "gold": "GitHub",
+          "prediction": "GitHub",
+          "reason": "similarity=1.0000,margin=0.3000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "saml",
+          "gold": "SAML",
+          "prediction": "SAML",
+          "reason": "similarity=1.0000,margin=0.7500;not_probability",
+          "correct": true
+        },
+        {
+          "id": "saml_name",
+          "gold": null,
+          "prediction": "SAML",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": false
+        },
+        {
+          "id": "idp",
+          "gold": "IdP",
+          "prediction": "IdP",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "sso",
+          "gold": "SSO",
+          "prediction": "SSO",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "cicd",
+          "gold": "CI/CD",
+          "prediction": "CI/CD",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "db",
+          "gold": "DB",
+          "prediction": "DB",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        },
+        {
+          "id": "db2_other",
+          "gold": null,
+          "prediction": "DB",
+          "reason": "similarity=0.8000,margin=0.8000;not_probability",
+          "correct": false
+        },
+        {
+          "id": "tv",
+          "gold": null,
+          "prediction": null,
+          "reason": "low_similarity_or_margin",
+          "correct": true
+        },
+        {
+          "id": "query_wrong",
+          "gold": null,
+          "prediction": null,
+          "reason": "low_similarity_or_margin",
+          "correct": true
+        },
+        {
+          "id": "pg_typo",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "similarity=0.9412,margin=0.5037;not_probability",
+          "correct": true
+        },
+        {
+          "id": "none_scope",
+          "gold": null,
+          "prediction": null,
+          "reason": "empty_scope",
+          "correct": true
+        },
+        {
+          "id": "elastic",
+          "gold": "Elasticsearch",
+          "prediction": "Elasticsearch",
+          "reason": "similarity=1.0000,margin=1.0000;not_probability",
+          "correct": true
+        }
+      ],
+      "correct": 20,
+      "wrong_mapping": 6,
+      "missed_mapping": 0
+    },
+    "T3_guarded": {
+      "cases": [
+        {
+          "id": "pg_anchor",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "registered_corrupt_alias_plus_same_document_anchor;review_required",
+          "correct": true
+        },
+        {
+          "id": "pg_no_anchor",
+          "gold": null,
+          "prediction": null,
+          "reason": "corrupt_alias_without_canonical_anchor",
+          "correct": true
+        },
+        {
+          "id": "progress_other",
+          "gold": null,
+          "prediction": null,
+          "reason": "context_conflict_review",
+          "correct": true
+        },
+        {
+          "id": "pg_normal",
+          "gold": "PostgreSQL",
+          "prediction": "PostgreSQL",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "sqlite",
+          "gold": "SQLite",
+          "prediction": "SQLite",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "redis",
+          "gold": "Redis",
+          "prediction": "Redis",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "redis_wrong_scope",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": true
+        },
+        {
+          "id": "redis_person",
+          "gold": null,
+          "prediction": null,
+          "reason": "context_conflict_review",
+          "correct": true
+        },
+        {
+          "id": "redis_boundary",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": true
+        },
+        {
+          "id": "gha_normal",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "gha_corrupt_anchor",
+          "gold": "GitHub Actions",
+          "prediction": "GitHub Actions",
+          "reason": "registered_corrupt_alias_plus_same_document_anchor;review_required",
+          "correct": true
+        },
+        {
+          "id": "gha_corrupt_unknown",
+          "gold": null,
+          "prediction": null,
+          "reason": "corrupt_alias_without_canonical_anchor",
+          "correct": true
+        },
+        {
+          "id": "gha_unseen",
+          "gold": "GitHub Actions",
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": false
+        },
+        {
+          "id": "github",
+          "gold": "GitHub",
+          "prediction": "GitHub",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "saml",
+          "gold": "SAML",
+          "prediction": "SAML",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "saml_name",
+          "gold": null,
+          "prediction": null,
+          "reason": "context_conflict_review",
+          "correct": true
+        },
+        {
+          "id": "idp",
+          "gold": "IdP",
+          "prediction": "IdP",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "sso",
+          "gold": "SSO",
+          "prediction": "SSO",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "cicd",
+          "gold": "CI/CD",
+          "prediction": "CI/CD",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "db",
+          "gold": "DB",
+          "prediction": "DB",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        },
+        {
+          "id": "db2_other",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": true
+        },
+        {
+          "id": "tv",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": true
+        },
+        {
+          "id": "query_wrong",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": true
+        },
+        {
+          "id": "pg_typo",
+          "gold": "PostgreSQL",
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": false
+        },
+        {
+          "id": "none_scope",
+          "gold": null,
+          "prediction": null,
+          "reason": "no_unique_exact_alias",
+          "correct": true
+        },
+        {
+          "id": "elastic",
+          "gold": "Elasticsearch",
+          "prediction": "Elasticsearch",
+          "reason": "canonical_or_registered_normal_alias;review_required",
+          "correct": true
+        }
+      ],
+      "correct": 24,
+      "wrong_mapping": 0,
+      "missed_mapping": 2
+    }
+  },
+  "actual": {
+    "personal_db": {
+      "mentions": 13,
+      "suggested_changes": 8,
+      "unresolved": 0,
+      "approved": 0,
+      "numbers_and_protected_expressions_preserved": true,
+      "registered_spans_only": true
+    },
+    "personal_ops": {
+      "mentions": 14,
+      "suggested_changes": 2,
+      "unresolved": 3,
+      "approved": 0,
+      "numbers_and_protected_expressions_preserved": true,
+      "registered_spans_only": true
+    },
+    "hub_merged": {
+      "mentions": 0,
+      "suggested_changes": 0,
+      "unresolved": 0,
+      "approved": 0,
+      "numbers_and_protected_expressions_preserved": true,
+      "registered_spans_only": true
+    }
+  },
+  "zero_pcm_gate": {
+    "digital_zero_10s_blocked": true,
+    "single_nonzero_sample_allowed": true,
+    "real_audio": {
+      "db.wav": {
+        "would_skip_as_zero": false
+      },
+      "ending.wav": {
+        "would_skip_as_zero": false
+      },
+      "full_db.wav": {
+        "would_skip_as_zero": false
+      },
+      "full_ops.wav": {
+        "would_skip_as_zero": false
+      },
+      "gha1.wav": {
+        "would_skip_as_zero": false
+      },
+      "gha2.wav": {
+        "would_skip_as_zero": false
+      },
+      "pg.wav": {
+        "would_skip_as_zero": false
+      },
+      "redis.wav": {
+        "would_skip_as_zero": false
+      }
+    }
+  }
+}

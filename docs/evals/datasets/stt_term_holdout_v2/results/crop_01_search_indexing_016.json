@@ -1,0 +1,199 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,500"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1500
+			},
+			"text": " \"I have no money for the company.\"",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,050"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 50
+					},
+					"id": 503,
+					"p": 0.652403,
+					"t_dtw": -1
+				},
+				{
+					"text": "I",
+					"timestamps": {
+						"from": "00:00:00,050",
+						"to": "00:00:00,090"
+					},
+					"offsets": {
+						"from": 50,
+						"to": 90
+					},
+					"id": 40,
+					"p": 0.762422,
+					"t_dtw": -1
+				},
+				{
+					"text": " have",
+					"timestamps": {
+						"from": "00:00:00,090",
+						"to": "00:00:00,290"
+					},
+					"offsets": {
+						"from": 90,
+						"to": 290
+					},
+					"id": 362,
+					"p": 0.921676,
+					"t_dtw": -1
+				},
+				{
+					"text": " no",
+					"timestamps": {
+						"from": "00:00:00,290",
+						"to": "00:00:00,390"
+					},
+					"offsets": {
+						"from": 290,
+						"to": 390
+					},
+					"id": 572,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": " money",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,630"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 630
+					},
+					"id": 1460,
+					"p": 0.999657,
+					"t_dtw": -1
+				},
+				{
+					"text": " for",
+					"timestamps": {
+						"from": "00:00:00,630",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 630,
+						"to": 780
+					},
+					"id": 337,
+					"p": 0.975267,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:00,820"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 820
+					},
+					"id": 264,
+					"p": 0.866118,
+					"t_dtw": -1
+				},
+				{
+					"text": " company",
+					"timestamps": {
+						"from": "00:00:00,970",
+						"to": "00:00:01,210"
+					},
+					"offsets": {
+						"from": 970,
+						"to": 1210
+					},
+					"id": 2237,
+					"p": 0.477017,
+					"t_dtw": -1
+				},
+				{
+					"text": ".\"",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,480"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1480
+					},
+					"id": 889,
+					"p": 0.99802,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_75]",
+					"timestamps": {
+						"from": "00:00:01,500",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1500,
+						"to": 1500
+					},
+					"id": 50440,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

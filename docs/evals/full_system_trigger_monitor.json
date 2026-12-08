@@ -1,0 +1,341 @@
+{
+  "generated_at": "2026-12-02T00:51:22",
+  "method": "임시 SQLite + 가짜 check_metric. production classify / to_view / review_monitor.check_project 그대로 호출",
+  "classification": [
+    {
+      "decision": "EV-USERS-GT-1000",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED",
+      "pass": true
+    },
+    {
+      "decision": "EV-P95-GT-800",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GTE-2",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GT-2",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED",
+      "pass": true
+    },
+    {
+      "decision": "EV-DEPLOY-NEEDS-MAPPING",
+      "expected": "NEEDS_MAPPING",
+      "actual": "NEEDS_MAPPING",
+      "pass": true
+    },
+    {
+      "decision": "EV-UNREGISTERED-NEEDS-MAPPING",
+      "expected": "NEEDS_MAPPING",
+      "actual": "NEEDS_MAPPING",
+      "pass": true
+    },
+    {
+      "decision": "EV-MANUAL",
+      "expected": "MANUAL",
+      "actual": "MANUAL",
+      "pass": true
+    },
+    {
+      "decision": "EV-EVENT",
+      "expected": "MANUAL",
+      "actual": "MANUAL",
+      "pass": true
+    },
+    {
+      "decision": "EV-SUBJECTIVE",
+      "expected": "MANUAL",
+      "actual": "MANUAL",
+      "pass": true
+    },
+    {
+      "decision": "EV-COMPOUND-DURATION",
+      "expected": "MANUAL",
+      "actual": "MANUAL",
+      "pass": true
+    }
+  ],
+  "boundary": [
+    {
+      "decision": "EV-USERS-GT-1000",
+      "metric": "user_count",
+      "value": 999,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-USERS-GT-1000",
+      "metric": "user_count",
+      "value": 1000,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-USERS-GT-1000",
+      "metric": "user_count",
+      "value": 1001,
+      "expected": "REVIEW_DUE",
+      "actual": "REVIEW_DUE",
+      "pass": true
+    },
+    {
+      "decision": "EV-P95-GT-800",
+      "metric": "search_api_p95_ms",
+      "value": 799,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-P95-GT-800",
+      "metric": "search_api_p95_ms",
+      "value": 800,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-P95-GT-800",
+      "metric": "search_api_p95_ms",
+      "value": 801,
+      "expected": "REVIEW_DUE",
+      "actual": "REVIEW_DUE",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GTE-2",
+      "metric": "server_count",
+      "value": 1,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GTE-2",
+      "metric": "server_count",
+      "value": 2,
+      "expected": "REVIEW_DUE",
+      "actual": "REVIEW_DUE",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GTE-2",
+      "metric": "server_count",
+      "value": 3,
+      "expected": "REVIEW_DUE",
+      "actual": "REVIEW_DUE",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GT-2",
+      "metric": "server_count",
+      "value": 1,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GT-2",
+      "metric": "server_count",
+      "value": 2,
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "pass": true
+    },
+    {
+      "decision": "EV-SERVERS-GT-2",
+      "metric": "server_count",
+      "value": 3,
+      "expected": "REVIEW_DUE",
+      "actual": "REVIEW_DUE",
+      "pass": true
+    }
+  ],
+  "unknown": [
+    {
+      "case": "CONNECTED + read failure",
+      "decision": "EV-USERS-GT-1000",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "mapping_status": "CONNECTED",
+      "pass": true
+    },
+    {
+      "case": "CONNECTED + project has no metric source",
+      "decision": "EV-USERS-GT-1000",
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "mapping_status": "NEEDS_MAPPING",
+      "pass": true
+    },
+    {
+      "case": "NEEDS_MAPPING + metric source down",
+      "decision": "EV-DEPLOY-NEEDS-MAPPING",
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "mapping_status": "NEEDS_MAPPING",
+      "pass": true
+    },
+    {
+      "case": "MANUAL + metric source down",
+      "decision": "EV-MANUAL",
+      "expected": "ACTIVE",
+      "actual": "ACTIVE",
+      "mapping_status": "MANUAL",
+      "pass": true
+    }
+  ],
+  "monitor": {
+    "cycles": [
+      {
+        "cycle": "baseline",
+        "new_events": [],
+        "telegram": [],
+        "states": {
+          "DEC-2026-0314-DB": "ACTIVE",
+          "DEC-2026-0321-CACHE": "ACTIVE",
+          "DEC-ADR-001-STORAGE": "ACTIVE",
+          "EV-P95-GT-800": "ACTIVE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "ACTIVE",
+          "EV-USERS-GT-1000": "ACTIVE"
+        }
+      },
+      {
+        "cycle": "users=1000 (equal)",
+        "new_events": [],
+        "telegram": [],
+        "states": {
+          "DEC-2026-0314-DB": "ACTIVE",
+          "DEC-2026-0321-CACHE": "ACTIVE",
+          "DEC-ADR-001-STORAGE": "ACTIVE",
+          "EV-P95-GT-800": "ACTIVE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "ACTIVE",
+          "EV-USERS-GT-1000": "ACTIVE"
+        }
+      },
+      {
+        "cycle": "users=1001 (above)",
+        "new_events": [
+          "DEC-2026-0314-DB:ACTIVE->REVIEW_DUE",
+          "EV-USERS-GT-1000:ACTIVE->REVIEW_DUE"
+        ],
+        "telegram": [
+          "DEC-2026-0314-DB",
+          "EV-USERS-GT-1000"
+        ],
+        "states": {
+          "DEC-2026-0314-DB": "REVIEW_DUE",
+          "DEC-2026-0321-CACHE": "ACTIVE",
+          "DEC-ADR-001-STORAGE": "ACTIVE",
+          "EV-P95-GT-800": "ACTIVE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "ACTIVE",
+          "EV-USERS-GT-1000": "REVIEW_DUE"
+        }
+      },
+      {
+        "cycle": "users=1001 again (no duplicate)",
+        "new_events": [],
+        "telegram": [],
+        "states": {
+          "DEC-2026-0314-DB": "REVIEW_DUE",
+          "DEC-2026-0321-CACHE": "ACTIVE",
+          "DEC-ADR-001-STORAGE": "ACTIVE",
+          "EV-P95-GT-800": "ACTIVE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "ACTIVE",
+          "EV-USERS-GT-1000": "REVIEW_DUE"
+        }
+      },
+      {
+        "cycle": "check_metric down",
+        "new_events": [],
+        "telegram": [],
+        "states": {
+          "DEC-2026-0314-DB": "REVIEW_DUE",
+          "DEC-2026-0321-CACHE": "ACTIVE",
+          "DEC-ADR-001-STORAGE": "ACTIVE",
+          "EV-P95-GT-800": "ACTIVE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "ACTIVE",
+          "EV-USERS-GT-1000": "REVIEW_DUE"
+        }
+      },
+      {
+        "cycle": "users=900 (recover)",
+        "new_events": [
+          "DEC-2026-0314-DB:REVIEW_DUE->ACTIVE",
+          "EV-USERS-GT-1000:REVIEW_DUE->ACTIVE"
+        ],
+        "telegram": [],
+        "states": {
+          "DEC-2026-0314-DB": "ACTIVE",
+          "DEC-2026-0321-CACHE": "ACTIVE",
+          "DEC-ADR-001-STORAGE": "ACTIVE",
+          "EV-P95-GT-800": "ACTIVE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "ACTIVE",
+          "EV-USERS-GT-1000": "ACTIVE"
+        }
+      },
+      {
+        "cycle": "servers=2, p95=801",
+        "new_events": [
+          "DEC-2026-0321-CACHE:ACTIVE->REVIEW_DUE",
+          "EV-P95-GT-800:ACTIVE->REVIEW_DUE",
+          "EV-SERVERS-GTE-2:ACTIVE->REVIEW_DUE",
+          "DEC-ADR-001-STORAGE:ACTIVE->REVIEW_DUE"
+        ],
+        "telegram": [
+          "DEC-2026-0321-CACHE",
+          "EV-P95-GT-800",
+          "EV-SERVERS-GTE-2",
+          "DEC-ADR-001-STORAGE"
+        ],
+        "states": {
+          "DEC-2026-0314-DB": "ACTIVE",
+          "DEC-2026-0321-CACHE": "REVIEW_DUE",
+          "DEC-ADR-001-STORAGE": "REVIEW_DUE",
+          "EV-P95-GT-800": "REVIEW_DUE",
+          "EV-SERVERS-GT-2": "ACTIVE",
+          "EV-SERVERS-GTE-2": "REVIEW_DUE",
+          "EV-USERS-GT-1000": "ACTIVE"
+        }
+      }
+    ],
+    "checks": {
+      "non_auto_events": [],
+      "non_auto_telegram": [],
+      "non_auto_review_state_rows": [],
+      "unconnected_metrics_requested": [],
+      "decisions_table_unchanged": true,
+      "unknown_events": []
+    },
+    "telegram_total": 6,
+    "review_due_events_total": 6
+  },
+  "classification_summary": {
+    "pass": 10,
+    "total": 10
+  },
+  "boundary_summary": {
+    "pass": 12,
+    "total": 12
+  },
+  "unknown_summary": {
+    "pass": 4,
+    "total": 4
+  }
+}

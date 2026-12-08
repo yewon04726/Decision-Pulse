@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,060"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2060
+			},
+			"text": " GPU server will be needed.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.935408,
+					"t_dtw": -1
+				},
+				{
+					"text": " GPU",
+					"timestamps": {
+						"from": "00:00:00,240",
+						"to": "00:00:00,250"
+					},
+					"offsets": {
+						"from": 240,
+						"to": 250
+					},
+					"id": 18407,
+					"p": 0.58658,
+					"t_dtw": -1
+				},
+				{
+					"text": " server",
+					"timestamps": {
+						"from": "00:00:00,300",
+						"to": "00:00:00,760"
+					},
+					"offsets": {
+						"from": 300,
+						"to": 760
+					},
+					"id": 7154,
+					"p": 0.601216,
+					"t_dtw": -1
+				},
+				{
+					"text": " will",
+					"timestamps": {
+						"from": "00:00:00,760",
+						"to": "00:00:01,100"
+					},
+					"offsets": {
+						"from": 760,
+						"to": 1100
+					},
+					"id": 486,
+					"p": 0.101518,
+					"t_dtw": -1
+				},
+				{
+					"text": " be",
+					"timestamps": {
+						"from": "00:00:01,100",
+						"to": "00:00:01,270"
+					},
+					"offsets": {
+						"from": 1100,
+						"to": 1270
+					},
+					"id": 312,
+					"p": 0.343842,
+					"t_dtw": -1
+				},
+				{
+					"text": " needed",
+					"timestamps": {
+						"from": "00:00:01,270",
+						"to": "00:00:01,720"
+					},
+					"offsets": {
+						"from": 1270,
+						"to": 1720
+					},
+					"id": 2978,
+					"p": 0.395927,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,060",
+						"to": "00:00:02,060"
+					},
+					"offsets": {
+						"from": 2060,
+						"to": 2060
+					},
+					"id": 13,
+					"p": 0.415748,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_103]",
+					"timestamps": {
+						"from": "00:00:02,060",
+						"to": "00:00:02,060"
+					},
+					"offsets": {
+						"from": 2060,
+						"to": 2060
+					},
+					"id": 50468,
+					"p": 0.544597,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

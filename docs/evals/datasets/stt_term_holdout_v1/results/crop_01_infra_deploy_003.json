@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,760"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1760
+			},
+			"text": " This is the Docker Compose.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.829585,
+					"t_dtw": -1
+				},
+				{
+					"text": " This",
+					"timestamps": {
+						"from": "00:00:00,070",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 70,
+						"to": 780
+					},
+					"id": 639,
+					"p": 0.0568397,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:01,170"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 1170
+					},
+					"id": 307,
+					"p": 0.593063,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:01,170",
+						"to": "00:00:01,680"
+					},
+					"offsets": {
+						"from": 1170,
+						"to": 1680
+					},
+					"id": 264,
+					"p": 0.113935,
+					"t_dtw": -1
+				},
+				{
+					"text": " Do",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 1144,
+					"p": 0.244716,
+					"t_dtw": -1
+				},
+				{
+					"text": "cker",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 9178,
+					"p": 0.319795,
+					"t_dtw": -1
+				},
+				{
+					"text": " Comp",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 6620,
+					"p": 0.836558,
+					"t_dtw": -1
+				},
+				{
+					"text": "ose",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 541,
+					"p": 0.929629,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 13,
+					"p": 0.238077,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_88]",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1760
+					},
+					"id": 50453,
+					"p": 0.989735,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,206 @@
+{
+ "recall_by_group": {
+  "all": {
+   "M0": {
+    "hit": 14,
+    "n": 115,
+    "rate": 0.122
+   },
+   "A": {
+    "hit": 58,
+    "n": 115,
+    "rate": 0.504
+   },
+   "A+F": {
+    "hit": 69,
+    "n": 115,
+    "rate": 0.6
+   },
+   "AB+F": {
+    "hit": 69,
+    "n": 115,
+    "rate": 0.6
+   },
+   "E2": {
+    "hit": 22,
+    "n": 115,
+    "rate": 0.191
+   },
+   "ALL": {
+    "hit": 69,
+    "n": 115,
+    "rate": 0.6
+   }
+  },
+  "in_stack": {
+   "M0": {
+    "hit": 5,
+    "n": 71,
+    "rate": 0.07
+   },
+   "A": {
+    "hit": 49,
+    "n": 71,
+    "rate": 0.69
+   },
+   "A+F": {
+    "hit": 60,
+    "n": 71,
+    "rate": 0.845
+   },
+   "AB+F": {
+    "hit": 60,
+    "n": 71,
+    "rate": 0.845
+   },
+   "E2": {
+    "hit": 13,
+    "n": 71,
+    "rate": 0.183
+   },
+   "ALL": {
+    "hit": 60,
+    "n": 71,
+    "rate": 0.845
+   }
+  },
+  "off_stack": {
+   "M0": {
+    "hit": 9,
+    "n": 44,
+    "rate": 0.205
+   },
+   "A": {
+    "hit": 9,
+    "n": 44,
+    "rate": 0.205
+   },
+   "A+F": {
+    "hit": 9,
+    "n": 44,
+    "rate": 0.205
+   },
+   "AB+F": {
+    "hit": 9,
+    "n": 44,
+    "rate": 0.205
+   },
+   "E2": {
+    "hit": 9,
+    "n": 44,
+    "rate": 0.205
+   },
+   "ALL": {
+    "hit": 9,
+    "n": 44,
+    "rate": 0.205
+   }
+  },
+  "spoken_english": {
+   "M0": {
+    "hit": 5,
+    "n": 15,
+    "rate": 0.333
+   },
+   "A": {
+    "hit": 10,
+    "n": 15,
+    "rate": 0.667
+   },
+   "A+F": {
+    "hit": 10,
+    "n": 15,
+    "rate": 0.667
+   },
+   "AB+F": {
+    "hit": 10,
+    "n": 15,
+    "rate": 0.667
+   },
+   "E2": {
+    "hit": 6,
+    "n": 15,
+    "rate": 0.4
+   },
+   "ALL": {
+    "hit": 10,
+    "n": 15,
+    "rate": 0.667
+   }
+  },
+  "spoken_korean_form": {
+   "M0": {
+    "hit": 9,
+    "n": 100,
+    "rate": 0.09
+   },
+   "A": {
+    "hit": 48,
+    "n": 100,
+    "rate": 0.48
+   },
+   "A+F": {
+    "hit": 59,
+    "n": 100,
+    "rate": 0.59
+   },
+   "AB+F": {
+    "hit": 59,
+    "n": 100,
+    "rate": 0.59
+   },
+   "E2": {
+    "hit": 16,
+    "n": 100,
+    "rate": 0.16
+   },
+   "ALL": {
+    "hit": 59,
+    "n": 100,
+    "rate": 0.59
+   }
+  }
+ },
+ "candidates": {
+  "A": {
+   "candidates": 51,
+   "correct": 49,
+   "wrong": 2,
+   "precision": 0.961,
+   "abstained_ambiguous": 0
+  },
+  "A+F": {
+   "candidates": 65,
+   "correct": 60,
+   "wrong": 5,
+   "precision": 0.923,
+   "abstained_ambiguous": 0
+  },
+  "AB+F": {
+   "candidates": 77,
+   "correct": 60,
+   "wrong": 17,
+   "precision": 0.779,
+   "abstained_ambiguous": 0
+  },
+  "E2": {
+   "candidates": 11,
+   "correct": 8,
+   "wrong": 3,
+   "precision": 0.727,
+   "abstained_ambiguous": 0
+  },
+  "ALL": {
+   "candidates": 88,
+   "correct": 68,
+   "wrong": 20,
+   "precision": 0.773,
+   "abstained_ambiguous": 0
+  }
+ },
+ "unaligned_occurrences": 0,
+ "crops": {
+  "targets": 161,
+  "run": 150
+ }
+}

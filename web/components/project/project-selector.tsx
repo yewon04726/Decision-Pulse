@@ -14,7 +14,7 @@ export function ProjectMark({ name, className, inverted = false }: { name: strin
   return (
     <span
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold tracking-[0.06em]",
+        "flex size-7 shrink-0 items-center justify-center rounded-md text-[14px] font-semibold tracking-[0.06em]",
         inverted ? "bg-ink text-white" : "border border-line-strong bg-surface text-ink",
         className,
       )}
@@ -67,13 +67,13 @@ export function ProjectSelector({ projects, currentId }: { projects: Project[]; 
         aria-expanded={open}
         aria-label={`Project: ${current.name}. Switch project`}
       >
-        <span className="truncate text-[15px] font-medium text-ink">{current.name}</span>
+        <span className="truncate text-[16.5px] font-medium text-ink">{current.name}</span>
         <ChevronDown className={cn("size-4 shrink-0 text-muted transition-transform duration-200", open && "rotate-180")} />
       </button>
 
       {open && (
         <div className="animate-rise absolute left-0 z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-1.5 shadow-[0_24px_48px_-24px_rgba(17,17,17,0.25)]">
-          <div className="eyebrow px-2.5 pb-1.5 pt-2 text-[10px]">Switch project</div>
+          <div className="eyebrow px-2.5 pb-1.5 pt-2 text-[14px]">Switch project</div>
           <ul role="listbox" aria-label="Projects" className="max-h-64 overflow-y-auto">
             {projects.map((p) => (
               <li key={p.id}>

@@ -3,12 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, FileUp, Loader2, Mic, Plus, X } from "lucide-react";
+import { CheckCircle2, FileUp, Loader2, Mic, Plus, RefreshCw, X } from "lucide-react";
 import { inputCls } from "@/components/project/create-project-form";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { extractDecisions, extractFromSource, getSource, uploadAudioSource } from "@/lib/client-api";
+import {
+  extractDecisions,
+  extractFromSource,
+  getNotionStatus,
+  getSource,
+  importNotionPage,
+  listNotionPages,
+  uploadAudioSource,
+} from "@/lib/client-api";
 import { cn } from "@/lib/utils";
-import type { Project, Source, SourceType } from "@/lib/types";
+import type { NotionPageInfo, Project, Source, SourceType } from "@/lib/types";
 
 /**
  * 모든 원문 입력의 단일 진입점 (Sources / Candidates / Overview에서 같은 컴포넌트를 연다).
@@ -16,14 +24,16 @@ import type { Project, Source, SourceType } from "@/lib/types";
  *   Paste text / Upload document(.md .txt) → POST /api/extract 1회 (추출 성공 시 Source 저장 + Candidate 생성)
  *   Upload audio(.wav .mp3 .m4a)           → POST /api/sources/audio (즉시 Source 생성, 로컬 STT)
  *                                            → 전사 완료 후 Extract → POST /api/extract {source_id} 1회
+ *   Notion page (링크)                     → POST /api/notion/import 1회 (노션에서 읽기 + 같은 추출 과정)
  */
 
-type Mode = "text" | "document" | "audio";
+type Mode = "text" | "document" | "audio" | "notion";
 
 const MODES: { value: Mode; label: string; hint: string }[] = [
   { value: "text", label: "Paste text", hint: "회의록 · Issue · ADR 원문 붙여넣기" },
   { value: "document", label: "Upload document", hint: ".md · .txt" },
   { value: "audio", label: "Upload audio", hint: ".wav · .mp3 · .m4a → 로컬 STT" },
+  { value: "notion", label: "Notion page", hint: "노션 회의록 링크 붙여넣기 → 내용을 읽어 결정 후보 추출" },
 ];
 
 const TEXT_TYPES: { value: SourceType; label: string }[] = [
@@ -154,6 +164,8 @@ function AddSourcePanel({ project, onClose }: { project: Pick<Project, "id" | "n
         <p className="mb-4 text-xs text-muted">{MODES.find((m) => m.value === mode)?.hint}</p>
         {mode === "audio" ? (
           <AudioForm key="audio" projectId={project.id} onBusy={setBusy} onClose={onClose} />
+        ) : mode === "notion" ? (
+          <NotionForm key="notion" projectId={project.id} onBusy={setBusy} onClose={onClose} />
         ) : (
           <TextForm key={mode} mode={mode} project={project} onBusy={setBusy} onClose={onClose} />
         )}
@@ -273,7 +285,7 @@ function TextForm({
       {result?.kind === "error" && <p className="text-xs text-danger">{result.text}</p>}
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] leading-relaxed text-faint">
+        <p className="text-[14.5px] leading-relaxed text-faint">
           추출이 성공하면 Source가 저장되고 결과는 후보로만 저장됩니다.
           {!project.metrics_connected && " 이 프로젝트는 metric 미연결이라 재검토 조건은 '사람이 확인'으로 추출됩니다."}
         </p>
@@ -407,7 +419,7 @@ function AudioForm({ projectId, onBusy, onClose }: { projectId: number; onBusy: 
       </label>
       {result?.kind === "error" && <p className="text-xs text-danger">{result.text}</p>}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] leading-relaxed text-faint">업로드하면 Source가 바로 생성되고 로컬 STT(whisper.cpp)로 전사합니다. 오디오는 외부로 보내지 않습니다.</p>
+        <p className="text-[14.5px] leading-relaxed text-faint">업로드하면 Source가 바로 생성되고 로컬 STT(whisper.cpp)로 전사합니다. 오디오는 외부로 보내지 않습니다.</p>
         <Button type="submit" disabled={!file || uploading} className="shrink-0">
           {uploading && <Loader2 className="size-4 animate-spin" />}
           Upload &amp; Process
@@ -450,13 +462,13 @@ function ExtractedResult({
     <div className="animate-rise space-y-4" role="status">
       <div className="border-l-2 border-ink pl-4">
         {result.count > 0 ? (
-          <p className="text-[15px] font-semibold">
+          <p className="text-[16.5px] font-semibold">
             {result.count} decision candidates extracted.
             {result.escalated && <span className="ml-1 text-xs font-normal text-muted">(OpenRouter로 재처리됨)</span>}
           </p>
         ) : (
           <>
-            <p className="text-[15px] font-semibold">Source processed.</p>
+            <p className="text-[16.5px] font-semibold">Source processed.</p>
             <p className="mt-0.5 text-sm text-muted">No decision candidates were found. 원문은 All sources에 남아 있습니다.</p>
           </>
         )}
@@ -482,6 +494,154 @@ function ExtractedResult({
           </Link>
         ) : (
           <Button onClick={onClose}>Done</Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Notion page — 링크(또는 공유된 페이지 목록에서 선택) → POST /api/notion/import 1회 */
+function NotionForm({ projectId, onBusy, onClose }: { projectId: number; onBusy: (busy: boolean) => void; onClose: () => void }) {
+  const router = useRouter();
+  const [configured, setConfigured] = useState<boolean | null>(null);
+  const [link, setLink] = useState("");
+  const [pages, setPages] = useState<NotionPageInfo[] | null>(null);
+  const [loadingPages, setLoadingPages] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [result, setResult] = useState<Result | null>(null);
+  const [unchanged, setUnchanged] = useState<{ title: string; page: string } | null>(null);
+
+  useEffect(() => {
+    getNotionStatus()
+      .then((s) => setConfigured(s.configured))
+      .catch(() => setConfigured(false));
+  }, []);
+
+  async function loadPages() {
+    setLoadingPages(true);
+    setResult(null);
+    try {
+      setPages(await listNotionPages());
+    } catch (err) {
+      setResult({ kind: "error", text: err instanceof Error ? err.message : String(err) });
+    } finally {
+      setLoadingPages(false);
+    }
+  }
+
+  async function run(page: string, force = false) {
+    if (!page.trim() || importing) return;
+    setImporting(true);
+    onBusy(true);
+    setResult(null);
+    setUnchanged(null);
+    try {
+      const r = await importNotionPage(projectId, page.trim(), force);
+      if (r.status === "unchanged") {
+        setUnchanged({ title: r.page.title, page: page.trim() });
+      } else {
+        const notes = [
+          ...(r.status === "updated"
+            ? ["노션에서 수정된 페이지라 새 버전으로 가져왔습니다. 이전 버전에서 승인한 결정은 바뀌지 않습니다."]
+            : []),
+          ...extractionNotes(r.warnings.filter((w) => !w.startsWith("노션 블록") && !w.startsWith("블록이"))),
+          ...r.warnings.filter((w) => w.startsWith("노션 블록") || w.startsWith("블록이")),
+        ];
+        setResult({ kind: "extracted", count: r.candidates.length, notes });
+        setLink("");
+        router.refresh();
+      }
+    } catch (err) {
+      setResult({ kind: "error", text: `가져오기 실패: ${err instanceof Error ? err.message : err}` });
+    } finally {
+      setImporting(false);
+      onBusy(false);
+    }
+  }
+
+  if (configured === null) return <Loader2 className="size-4 animate-spin text-faint" />;
+
+  if (!configured)
+    return (
+      <div className="space-y-3 text-sm text-ink-2">
+        <p className="font-medium text-ink">노션이 아직 연결되지 않았습니다.</p>
+        <ol className="list-decimal space-y-1.5 pl-5 text-xs text-muted">
+          <li>
+            노션 <span className="font-mono">설정 → 연결 → 통합 개발</span>(notion.so/profile/integrations)에서 내부 통합을 만들고 토큰을 복사합니다.
+          </li>
+          <li>
+            <span className="font-mono">backend/.env</span>에 <span className="font-mono">NOTION_TOKEN=…</span>을 넣고 backend(:8001)를 재시작합니다.
+          </li>
+          <li>
+            가져올 회의록 페이지에서 <span className="font-mono">⋯ → 연결 추가</span>로 그 통합을 선택합니다 (상위 페이지에 추가하면 하위 페이지도 포함).
+          </li>
+        </ol>
+      </div>
+    );
+
+  if (result?.kind === "extracted") return <ExtractedResult result={result} onClose={onClose} onAgain={() => setResult(null)} />;
+
+  return (
+    <div className="space-y-4">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          run(link);
+        }}
+        className="flex gap-2"
+      >
+        <input
+          value={link}
+          onChange={(e) => setLink(e.target.value)}
+          placeholder="https://www.notion.so/…"
+          className={cn(inputCls, "font-mono text-xs")}
+          disabled={importing}
+        />
+        <Button type="submit" disabled={importing || !link.trim()}>
+          {importing ? <Loader2 className="size-4 animate-spin" /> : null}
+          가져오기
+        </Button>
+      </form>
+
+      {unchanged && (
+        <div className="flex items-center justify-between gap-3 border-l-2 border-line-strong pl-4 text-sm" role="status">
+          <span>
+            <span className="font-medium">{unchanged.title}</span>
+            <span className="block text-xs text-muted">이미 가져온 페이지이고, 그 뒤로 노션에서 바뀐 내용이 없습니다.</span>
+          </span>
+          <Button variant="secondary" size="sm" onClick={() => run(unchanged.page, true)} disabled={importing}>
+            <RefreshCw className="size-3.5" />
+            다시 추출
+          </Button>
+        </div>
+      )}
+
+      {result?.kind === "error" && <p className="text-sm text-danger">{result.text}</p>}
+
+      <div className="border-t border-line pt-4">
+        {pages === null ? (
+          <Button variant="ghost" size="sm" onClick={loadPages} disabled={loadingPages}>
+            {loadingPages && <Loader2 className="size-3.5 animate-spin" />}
+            연결된 페이지에서 고르기
+          </Button>
+        ) : pages.length === 0 ? (
+          <p className="text-xs text-muted">이 통합에 공유된 페이지가 없습니다. 노션 페이지의 ⋯ → 연결 추가에서 통합을 선택하세요.</p>
+        ) : (
+          <ul className="max-h-64 divide-y divide-line overflow-y-auto">
+            {pages.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  onClick={() => run(p.id)}
+                  disabled={importing}
+                  className="flex w-full items-center justify-between gap-3 py-2 text-left text-sm hover:text-ink disabled:opacity-50"
+                >
+                  <span className="min-w-0 truncate">{p.title}</span>
+                  <span className="shrink-0 font-mono text-[14.5px] text-faint">{p.last_edited_time?.slice(0, 10)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </div>

@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,460"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1460
+			},
+			"text": " I'm going to buy a salary.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,070"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 70
+					},
+					"id": 286,
+					"p": 0.882537,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,070",
+						"to": "00:00:00,190"
+					},
+					"offsets": {
+						"from": 70,
+						"to": 190
+					},
+					"id": 478,
+					"p": 0.647153,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,240",
+						"to": "00:00:00,550"
+					},
+					"offsets": {
+						"from": 240,
+						"to": 550
+					},
+					"id": 516,
+					"p": 0.804934,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,710",
+						"to": "00:00:00,710"
+					},
+					"offsets": {
+						"from": 710,
+						"to": 710
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " buy",
+					"timestamps": {
+						"from": "00:00:00,720",
+						"to": "00:00:00,920"
+					},
+					"offsets": {
+						"from": 720,
+						"to": 920
+					},
+					"id": 2256,
+					"p": 0.516459,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,920",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 920,
+						"to": 940
+					},
+					"id": 257,
+					"p": 0.5575,
+					"t_dtw": -1
+				},
+				{
+					"text": " salary",
+					"timestamps": {
+						"from": "00:00:01,040",
+						"to": "00:00:01,450"
+					},
+					"offsets": {
+						"from": 1040,
+						"to": 1450
+					},
+					"id": 15360,
+					"p": 0.998833,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,450",
+						"to": "00:00:01,450"
+					},
+					"offsets": {
+						"from": 1450,
+						"to": 1450
+					},
+					"id": 13,
+					"p": 0.988617,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_73]",
+					"timestamps": {
+						"from": "00:00:01,460",
+						"to": "00:00:01,460"
+					},
+					"offsets": {
+						"from": 1460,
+						"to": 1460
+					},
+					"id": 50438,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

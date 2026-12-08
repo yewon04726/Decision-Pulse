@@ -1,0 +1,900 @@
+{
+  "name": "final_extraction_v1",
+  "created": "2026-12-02",
+  "role": "FINAL TEST SET (blind-style, frozen before evaluation)",
+  "normalizations_before_freeze": [
+    "006_multi_data_platform.md#0: removed window 1d from daily_log_volume_gb",
+    "009_multi_infra_ops.md#3: removed window 30d from monthly_revenue",
+    "017_reversal_logging.md#0: removed window 1d from daily_log_volume_gb",
+    "032_compound_reliability.md#1: removed window 1d from daily_log_volume_gb"
+  ],
+  "stats": {
+    "documents": 40,
+    "gold_decisions": 90,
+    "zero_decision_docs": 7,
+    "by_primary_category": {
+      "simple": 4,
+      "multi": 5,
+      "no_decision": 5,
+      "reversal": 4,
+      "unresolved": 3,
+      "metric": 2,
+      "metric_alias": 1,
+      "needs_mapping": 3,
+      "manual": 3,
+      "compound": 3,
+      "event": 2,
+      "mixed": 3,
+      "stt_style": 1,
+      "rationale": 1
+    },
+    "by_length": {
+      "short": 8,
+      "medium": 14,
+      "long": 12,
+      "very_long": 6
+    },
+    "by_trigger_class": {
+      "metric_connected": 17,
+      "needs_mapping": 24,
+      "event_date_duration": 18,
+      "manual_subjective": 19,
+      "compound": 12
+    },
+    "by_expected_mapping_status": {
+      "CONNECTED": 17,
+      "NEEDS_MAPPING": 31,
+      "MANUAL": 42
+    },
+    "compound_triggers": 12,
+    "rationale_position": {
+      "before": 40,
+      "none": 17,
+      "explicit": 19,
+      "after": 14
+    },
+    "decision_position": {
+      "middle": 35,
+      "front": 27,
+      "end": 28
+    },
+    "reversal_docs": 9,
+    "unresolved_docs": 11,
+    "long_or_very_long_docs": 18,
+    "must_not_extract_total": 151,
+    "topics": {
+      "database": 5,
+      "storage": 5,
+      "cost": 9,
+      "feature_flag": 4,
+      "search": 5,
+      "infrastructure": 7,
+      "deployment": 4,
+      "authentication": 5,
+      "monitoring": 7,
+      "data_pipeline": 2,
+      "logging": 3,
+      "background_job": 4,
+      "backup": 4,
+      "security": 3,
+      "authorization": 2,
+      "llm_ai": 3,
+      "ci_cd": 4,
+      "mixed": 2,
+      "messaging_queue": 2,
+      "cache": 3,
+      "api": 6,
+      "frontend": 1
+    }
+  },
+  "documents": [
+    {
+      "file": "001_simple_signup_db.md",
+      "category": [
+        "simple",
+        "metric"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 1,
+      "topics": [
+        "database"
+      ],
+      "risk_cases": [
+        "unit_conversion",
+        "rationale_before"
+      ],
+      "char_count": 519
+    },
+    {
+      "file": "002_simple_cdn_transfer.md",
+      "category": [
+        "simple",
+        "needs_mapping",
+        "date"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "storage",
+        "cost"
+      ],
+      "risk_cases": [
+        "window",
+        "date",
+        "rationale_none",
+        "rationale_before"
+      ],
+      "char_count": 525
+    },
+    {
+      "file": "003_simple_flag_rollout.md",
+      "category": [
+        "simple",
+        "manual"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 1,
+      "topics": [
+        "feature_flag"
+      ],
+      "risk_cases": [
+        "rationale_none",
+        "subjective_condition",
+        "noise",
+        "false_positive"
+      ],
+      "char_count": 1149
+    },
+    {
+      "file": "004_simple_search_timeout.md",
+      "category": [
+        "simple",
+        "metric"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "search",
+        "infrastructure"
+      ],
+      "risk_cases": [
+        "unit_conversion",
+        "rationale_after",
+        "noise",
+        "false_positive"
+      ],
+      "char_count": 1094
+    },
+    {
+      "file": "005_multi_platform_sync.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 5,
+      "topics": [
+        "database",
+        "deployment",
+        "authentication",
+        "monitoring",
+        "storage"
+      ],
+      "risk_cases": [
+        "compound",
+        "event",
+        "window",
+        "subjective_condition",
+        "rationale_none",
+        "rationale_before",
+        "rationale_after",
+        "noise",
+        "false_positive",
+        "long_context"
+      ],
+      "char_count": 3136
+    },
+    {
+      "file": "006_multi_data_platform.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 6,
+      "topics": [
+        "data_pipeline",
+        "logging",
+        "background_job",
+        "backup"
+      ],
+      "risk_cases": [
+        "reversal",
+        "compound",
+        "date",
+        "window",
+        "unit_conversion",
+        "subjective_condition",
+        "rationale_none",
+        "rationale_before",
+        "rationale_after",
+        "long_context",
+        "noise",
+        "false_positive"
+      ],
+      "char_count": 7182
+    },
+    {
+      "file": "007_multi_security_auth.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 4,
+      "topics": [
+        "security",
+        "authorization",
+        "authentication",
+        "search"
+      ],
+      "risk_cases": [
+        "compound",
+        "event",
+        "window",
+        "subjective_condition",
+        "rationale_before",
+        "rationale_after",
+        "noise",
+        "false_positive"
+      ],
+      "char_count": 3162
+    },
+    {
+      "file": "008_multi_llm_features.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 4,
+      "topics": [
+        "llm_ai",
+        "cost",
+        "storage"
+      ],
+      "risk_cases": [
+        "unit_conversion",
+        "window",
+        "subjective_condition",
+        "date",
+        "rationale_none",
+        "rationale_before",
+        "rationale_after",
+        "noise",
+        "false_positive"
+      ],
+      "char_count": 3179
+    },
+    {
+      "file": "009_multi_infra_ops.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 5,
+      "topics": [
+        "infrastructure",
+        "cost",
+        "ci_cd",
+        "monitoring"
+      ],
+      "risk_cases": [
+        "reversal",
+        "compound",
+        "event",
+        "operator_lt",
+        "window",
+        "subjective_condition",
+        "unit_conversion",
+        "rationale_none",
+        "rationale_before",
+        "rationale_after",
+        "long_context",
+        "noise",
+        "false_positive"
+      ],
+      "char_count": 7040
+    },
+    {
+      "file": "010_nodec_brainstorm_ai.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 0,
+      "topics": [
+        "llm_ai"
+      ],
+      "risk_cases": [
+        "false_positive",
+        "unresolved"
+      ],
+      "char_count": 1222
+    },
+    {
+      "file": "011_nodec_status_update.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 0,
+      "topics": [
+        "mixed"
+      ],
+      "risk_cases": [
+        "false_positive",
+        "noise",
+        "long_context"
+      ],
+      "char_count": 3144
+    },
+    {
+      "file": "012_nodec_tech_explainer.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 0,
+      "topics": [
+        "messaging_queue"
+      ],
+      "risk_cases": [
+        "false_positive"
+      ],
+      "char_count": 533
+    },
+    {
+      "file": "013_nodec_incident_report.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 0,
+      "topics": [
+        "monitoring"
+      ],
+      "risk_cases": [
+        "false_positive",
+        "unresolved"
+      ],
+      "char_count": 1040
+    },
+    {
+      "file": "014_nodec_agenda_qna.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 0,
+      "topics": [
+        "mixed"
+      ],
+      "risk_cases": [
+        "false_positive",
+        "unresolved",
+        "long_context",
+        "noise"
+      ],
+      "char_count": 7137
+    },
+    {
+      "file": "015_reversal_queue.md",
+      "category": [
+        "reversal"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 1,
+      "topics": [
+        "messaging_queue",
+        "background_job"
+      ],
+      "risk_cases": [
+        "reversal",
+        "noise",
+        "window"
+      ],
+      "char_count": 3128
+    },
+    {
+      "file": "016_reversal_auth_provider.md",
+      "category": [
+        "reversal"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "authentication"
+      ],
+      "risk_cases": [
+        "reversal",
+        "event",
+        "rationale_before",
+        "rationale_none"
+      ],
+      "char_count": 1182
+    },
+    {
+      "file": "017_reversal_logging.md",
+      "category": [
+        "reversal"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 2,
+      "topics": [
+        "logging",
+        "cost"
+      ],
+      "risk_cases": [
+        "reversal",
+        "long_context",
+        "noise",
+        "window",
+        "subjective_condition",
+        "rationale_before"
+      ],
+      "char_count": 7152
+    },
+    {
+      "file": "018_reversal_deploy_strategy.md",
+      "category": [
+        "reversal"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 1,
+      "topics": [
+        "deployment",
+        "ci_cd"
+      ],
+      "risk_cases": [
+        "reversal",
+        "compound",
+        "window",
+        "rationale_after",
+        "noise"
+      ],
+      "char_count": 3105
+    },
+    {
+      "file": "019_unresolved_cache.md",
+      "category": [
+        "unresolved"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 0,
+      "topics": [
+        "cache"
+      ],
+      "risk_cases": [
+        "unresolved",
+        "false_positive"
+      ],
+      "char_count": 1091
+    },
+    {
+      "file": "020_unresolved_search_engine.md",
+      "category": [
+        "unresolved"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 1,
+      "topics": [
+        "search",
+        "api"
+      ],
+      "risk_cases": [
+        "unresolved",
+        "metric_alias",
+        "unit_conversion",
+        "rationale_before",
+        "noise"
+      ],
+      "char_count": 3027
+    },
+    {
+      "file": "021_unresolved_backup.md",
+      "category": [
+        "unresolved"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 0,
+      "topics": [
+        "backup"
+      ],
+      "risk_cases": [
+        "unresolved",
+        "false_positive"
+      ],
+      "char_count": 532
+    },
+    {
+      "file": "022_metric_ops_api.md",
+      "category": [
+        "metric"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "api",
+        "infrastructure"
+      ],
+      "risk_cases": [
+        "operator_lt",
+        "rationale_before",
+        "rationale_none",
+        "noise"
+      ],
+      "char_count": 574
+    },
+    {
+      "file": "023_metric_alias_users.md",
+      "category": [
+        "metric_alias"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "database",
+        "cost"
+      ],
+      "risk_cases": [
+        "metric_alias",
+        "unit_conversion",
+        "window",
+        "rationale_after",
+        "rationale_none"
+      ],
+      "char_count": 1285
+    },
+    {
+      "file": "024_metric_units.md",
+      "category": [
+        "metric"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "search",
+        "monitoring"
+      ],
+      "risk_cases": [
+        "unit_conversion",
+        "metric_alias",
+        "rationale_before",
+        "noise"
+      ],
+      "char_count": 1133
+    },
+    {
+      "file": "025_needs_mapping_billing.md",
+      "category": [
+        "needs_mapping"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "cost",
+        "api"
+      ],
+      "risk_cases": [
+        "window",
+        "unit_conversion",
+        "subjective_condition",
+        "rationale_after",
+        "rationale_before"
+      ],
+      "char_count": 1134
+    },
+    {
+      "file": "026_needs_mapping_batch.md",
+      "category": [
+        "needs_mapping"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 3,
+      "topics": [
+        "background_job",
+        "data_pipeline"
+      ],
+      "risk_cases": [
+        "window",
+        "date",
+        "false_positive",
+        "long_context",
+        "noise",
+        "rationale_after"
+      ],
+      "char_count": 3220
+    },
+    {
+      "file": "027_needs_mapping_storage.md",
+      "category": [
+        "needs_mapping"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "storage",
+        "cost"
+      ],
+      "risk_cases": [
+        "window",
+        "false_positive",
+        "rationale_none"
+      ],
+      "char_count": 488
+    },
+    {
+      "file": "028_manual_ux.md",
+      "category": [
+        "manual"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "frontend",
+        "feature_flag"
+      ],
+      "risk_cases": [
+        "subjective_condition",
+        "rationale_none",
+        "rationale_after",
+        "unresolved"
+      ],
+      "char_count": 1115
+    },
+    {
+      "file": "029_manual_strategy.md",
+      "category": [
+        "manual"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 3,
+      "topics": [
+        "security",
+        "infrastructure",
+        "cost"
+      ],
+      "risk_cases": [
+        "subjective_condition",
+        "event",
+        "long_context",
+        "noise",
+        "unresolved",
+        "rationale_before"
+      ],
+      "char_count": 3147
+    },
+    {
+      "file": "030_manual_numeric_subjective.md",
+      "category": [
+        "manual"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "monitoring",
+        "background_job"
+      ],
+      "risk_cases": [
+        "subjective_with_number",
+        "rationale_none",
+        "rationale_before"
+      ],
+      "char_count": 1093
+    },
+    {
+      "file": "031_compound_scaling.md",
+      "category": [
+        "compound"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 3,
+      "topics": [
+        "database",
+        "search",
+        "infrastructure"
+      ],
+      "risk_cases": [
+        "compound",
+        "rationale_before",
+        "unresolved",
+        "noise"
+      ],
+      "char_count": 3240
+    },
+    {
+      "file": "032_compound_reliability.md",
+      "category": [
+        "compound",
+        "needs_mapping"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "monitoring",
+        "logging"
+      ],
+      "risk_cases": [
+        "compound",
+        "window",
+        "event",
+        "false_positive"
+      ],
+      "char_count": 1289
+    },
+    {
+      "file": "033_compound_cost.md",
+      "category": [
+        "compound"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 2,
+      "topics": [
+        "cost",
+        "infrastructure"
+      ],
+      "risk_cases": [
+        "compound",
+        "reversal",
+        "subjective_condition",
+        "date",
+        "unit_conversion",
+        "unresolved"
+      ],
+      "char_count": 3256
+    },
+    {
+      "file": "034_event_date.md",
+      "category": [
+        "event"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 3,
+      "topics": [
+        "authentication",
+        "api",
+        "feature_flag"
+      ],
+      "risk_cases": [
+        "event",
+        "date",
+        "rationale_none"
+      ],
+      "char_count": 454
+    },
+    {
+      "file": "035_event_ops.md",
+      "category": [
+        "event"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "ci_cd",
+        "security"
+      ],
+      "risk_cases": [
+        "event",
+        "unresolved",
+        "noise"
+      ],
+      "char_count": 1300
+    },
+    {
+      "file": "036_long_mixed_noise.md",
+      "category": [
+        "mixed"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 5,
+      "topics": [
+        "backup",
+        "cache",
+        "llm_ai",
+        "api",
+        "deployment"
+      ],
+      "risk_cases": [
+        "long_context",
+        "noise",
+        "compound",
+        "unit_conversion",
+        "subjective_condition",
+        "date",
+        "rationale_none",
+        "reversal"
+      ],
+      "char_count": 7238
+    },
+    {
+      "file": "037_long_mixed_retro.md",
+      "category": [
+        "mixed"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 4,
+      "topics": [
+        "ci_cd",
+        "monitoring",
+        "authorization",
+        "storage"
+      ],
+      "risk_cases": [
+        "false_positive",
+        "window",
+        "rationale_after",
+        "date",
+        "noise"
+      ],
+      "char_count": 3210
+    },
+    {
+      "file": "038_long_stt_style.md",
+      "category": [
+        "stt_style"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 3,
+      "topics": [
+        "deployment",
+        "database"
+      ],
+      "risk_cases": [
+        "stt_style",
+        "long_context",
+        "window",
+        "reversal",
+        "subjective_with_number",
+        "unit_conversion"
+      ],
+      "char_count": 7388
+    },
+    {
+      "file": "039_short_chat_log.md",
+      "category": [
+        "mixed"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "feature_flag",
+        "infrastructure"
+      ],
+      "risk_cases": [
+        "event",
+        "rationale_none",
+        "rationale_after"
+      ],
+      "char_count": 381
+    },
+    {
+      "file": "040_rationale_variety.md",
+      "category": [
+        "rationale"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 4,
+      "topics": [
+        "api",
+        "authentication",
+        "backup",
+        "cache"
+      ],
+      "risk_cases": [
+        "rationale_before",
+        "rationale_after",
+        "rationale_none",
+        "window",
+        "date"
+      ],
+      "char_count": 1326
+    }
+  ]
+}

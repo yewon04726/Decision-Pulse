@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-06",
+  "backend_tests": 223,
+  "frontend_tests": 8,
+  "typecheck": "passed",
+  "lint": "passed",
+  "build": "passed in clean temporary copy; original build cache hit EPERM",
+  "schema_version": 9,
+  "changed_db_tables_during_work": [
+    "decision_review_state"
+  ],
+  "added_db_tables_during_work": [],
+  "data_hashes_before": {
+    "sqlite_sequence": "5974a9887072d80e9e22d7d4c6822c95cb4e45ab817c88c3835e41a78fc85067",
+    "projects": "1dfa372dc118cdb3d73455a7fd881040f892cef5829a5dd9fbe5fa6b797ad92b",
+    "sources": "cb0172718242a3facbc217f2f84f3c7701aba30fd6277994d66077d5977a956e",
+    "decisions": "e3bfae704db0ebe825e5718f817378b788fea1fecaad1d906ad1f9bc4e6e60ad",
+    "decision_sources": "e975d5e675736966e1edf4dfb3761253111a01996c8f8b25ad03674531f45a36",
+    "candidates": "c77a65013df0e2951c70cb0783c2d20e6f03e901a4b9363d3e37a7a0462fefa8",
+    "decision_review_state": "6535e6089311c0dbd149c88b8d25c4b7cf53485c3c0a280d5e4e6b83ddaccd15",
+    "review_events": "5547a659c0772a2f2147b99747e7dc66a9c6138d9f8fa6cc5190fbcd364c588d",
+    "source_audio": "775d98554523e2043e420e275f510654acaf8bd4eb4c793826f47eaf78d6f841",
+    "decision_knowledge_sync": "9d8423e281f83374ab2d67e6dcfc815db499c335e783c454303a387e0f422e28",
+    "decision_review_memos": "95d0edbb03cfd067e780e87b4b1a9993c126cd7a663413ea8c479470b57fc5e5",
+    "deep_review_runs": "68c5b409c55ce55f55186bc1bbfcb9f0cbd2fd9fe4c3081a2aac860f98839a85",
+    "deep_review_artifacts": "194cd7088ef12f9a768cf75f6eb4ca2b32b9420182235beaba8dfb23040d61d5",
+    "decision_folders": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decision_folder_members": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "project_terms": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "data_hashes_after": {
+    "sqlite_sequence": "5974a9887072d80e9e22d7d4c6822c95cb4e45ab817c88c3835e41a78fc85067",
+    "projects": "1dfa372dc118cdb3d73455a7fd881040f892cef5829a5dd9fbe5fa6b797ad92b",
+    "sources": "cb0172718242a3facbc217f2f84f3c7701aba30fd6277994d66077d5977a956e",
+    "decisions": "e3bfae704db0ebe825e5718f817378b788fea1fecaad1d906ad1f9bc4e6e60ad",
+    "decision_sources": "e975d5e675736966e1edf4dfb3761253111a01996c8f8b25ad03674531f45a36",
+    "candidates": "c77a65013df0e2951c70cb0783c2d20e6f03e901a4b9363d3e37a7a0462fefa8",
+    "decision_review_state": "a7fa5aaaab46aef2352fd56f3e3f6e6c19cfb909a05a5a396d558acefbe9dc5b",
+    "review_events": "5547a659c0772a2f2147b99747e7dc66a9c6138d9f8fa6cc5190fbcd364c588d",
+    "source_audio": "775d98554523e2043e420e275f510654acaf8bd4eb4c793826f47eaf78d6f841",
+    "decision_knowledge_sync": "9d8423e281f83374ab2d67e6dcfc815db499c335e783c454303a387e0f422e28",
+    "decision_review_memos": "95d0edbb03cfd067e780e87b4b1a9993c126cd7a663413ea8c479470b57fc5e5",
+    "deep_review_runs": "68c5b409c55ce55f55186bc1bbfcb9f0cbd2fd9fe4c3081a2aac860f98839a85",
+    "deep_review_artifacts": "194cd7088ef12f9a768cf75f6eb4ca2b32b9420182235beaba8dfb23040d61d5",
+    "decision_folders": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decision_folder_members": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "project_terms": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "live_backend_restarted": true,
+  "production_approvals_or_folder_mutations_for_testing": false,
+  "visual_browser_interaction_test": "not performed"
+}

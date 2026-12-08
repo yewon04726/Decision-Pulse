@@ -1,0 +1,227 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,820"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 820
+			},
+			"text": " I'm going to go back to the next step.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,020"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 20
+					},
+					"id": 286,
+					"p": 0.920741,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,020",
+						"to": "00:00:00,040"
+					},
+					"offsets": {
+						"from": 20,
+						"to": 40
+					},
+					"id": 478,
+					"p": 0.927785,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,090",
+						"to": "00:00:00,190"
+					},
+					"offsets": {
+						"from": 90,
+						"to": 190
+					},
+					"id": 516,
+					"p": 0.997181,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,190",
+						"to": "00:00:00,240"
+					},
+					"offsets": {
+						"from": 190,
+						"to": 240
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " go",
+					"timestamps": {
+						"from": "00:00:00,240",
+						"to": "00:00:00,260"
+					},
+					"offsets": {
+						"from": 240,
+						"to": 260
+					},
+					"id": 352,
+					"p": 0.681114,
+					"t_dtw": -1
+				},
+				{
+					"text": " back",
+					"timestamps": {
+						"from": "00:00:00,290",
+						"to": "00:00:00,390"
+					},
+					"offsets": {
+						"from": 290,
+						"to": 390
+					},
+					"id": 646,
+					"p": 0.675631,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 440
+					},
+					"id": 281,
+					"p": 0.996348,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,500"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 500
+					},
+					"id": 264,
+					"p": 0.960063,
+					"t_dtw": -1
+				},
+				{
+					"text": " next",
+					"timestamps": {
+						"from": "00:00:00,510",
+						"to": "00:00:00,580"
+					},
+					"offsets": {
+						"from": 510,
+						"to": 580
+					},
+					"id": 958,
+					"p": 0.975405,
+					"t_dtw": -1
+				},
+				{
+					"text": " step",
+					"timestamps": {
+						"from": "00:00:00,690",
+						"to": "00:00:00,710"
+					},
+					"offsets": {
+						"from": 690,
+						"to": 710
+					},
+					"id": 1823,
+					"p": 0.458473,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,710",
+						"to": "00:00:00,760"
+					},
+					"offsets": {
+						"from": 710,
+						"to": 760
+					},
+					"id": 13,
+					"p": 0.999992,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_41]",
+					"timestamps": {
+						"from": "00:00:00,820",
+						"to": "00:00:00,820"
+					},
+					"offsets": {
+						"from": 820,
+						"to": 820
+					},
+					"id": 50406,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

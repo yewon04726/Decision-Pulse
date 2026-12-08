@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1000
+			},
+			"text": " 5,000건을 넘으면",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.895574,
+					"t_dtw": -1
+				},
+				{
+					"text": " 5",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 120
+					},
+					"id": 1025,
+					"p": 0.181784,
+					"t_dtw": -1
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,330"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 330
+					},
+					"id": 11,
+					"p": 0.942641,
+					"t_dtw": -1
+				},
+				{
+					"text": "000",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,920"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 920
+					},
+					"id": 1360,
+					"p": 0.99815,
+					"t_dtw": -1
+				},
+				{
+					"text": "건",
+					"timestamps": {
+						"from": "00:00:00,920",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 920,
+						"to": 990
+					},
+					"id": 10619,
+					"p": 0.149726,
+					"t_dtw": -1
+				},
+				{
+					"text": "을",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 990
+					},
+					"id": 1638,
+					"p": 0.652978,
+					"t_dtw": -1
+				},
+				{
+					"text": " 넘",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 990
+					},
+					"id": 20237,
+					"p": 0.587346,
+					"t_dtw": -1
+				},
+				{
+					"text": "으면",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 990
+					},
+					"id": 10819,
+					"p": 0.95665,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_50]",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,000"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1000
+					},
+					"id": 50415,
+					"p": 0.978038,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

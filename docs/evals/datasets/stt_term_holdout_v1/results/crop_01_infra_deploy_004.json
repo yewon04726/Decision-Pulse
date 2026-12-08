@@ -1,0 +1,283 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,540"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1540
+			},
+			"text": " It's a \"Campus\" that says \"Campus\"",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 230
+					},
+					"id": 467,
+					"p": 0.95474,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 460
+					},
+					"id": 311,
+					"p": 0.998216,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,460",
+						"to": "00:00:00,570"
+					},
+					"offsets": {
+						"from": 460,
+						"to": 570
+					},
+					"id": 257,
+					"p": 0.904652,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:00,570",
+						"to": "00:00:00,680"
+					},
+					"offsets": {
+						"from": 570,
+						"to": 680
+					},
+					"id": 503,
+					"p": 0.59199,
+					"t_dtw": -1
+				},
+				{
+					"text": "C",
+					"timestamps": {
+						"from": "00:00:00,680",
+						"to": "00:00:00,720"
+					},
+					"offsets": {
+						"from": 680,
+						"to": 720
+					},
+					"id": 34,
+					"p": 0.944725,
+					"t_dtw": -1
+				},
+				{
+					"text": "amp",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:01,140"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 1140
+					},
+					"id": 1215,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "us",
+					"timestamps": {
+						"from": "00:00:01,140",
+						"to": "00:00:01,230"
+					},
+					"offsets": {
+						"from": 1140,
+						"to": 1230
+					},
+					"id": 301,
+					"p": 0.799371,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1520
+					},
+					"id": 1,
+					"p": 0.999985,
+					"t_dtw": -1
+				},
+				{
+					"text": " that",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 300,
+					"p": 0.549846,
+					"t_dtw": -1
+				},
+				{
+					"text": " says",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 1619,
+					"p": 0.743233,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 503,
+					"p": 0.677031,
+					"t_dtw": -1
+				},
+				{
+					"text": "C",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 34,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "amp",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 1215,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "us",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 301,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 1,
+					"p": 0.970373,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_77]",
+					"timestamps": {
+						"from": "00:00:01,540",
+						"to": "00:00:01,540"
+					},
+					"offsets": {
+						"from": 1540,
+						"to": 1540
+					},
+					"id": 50442,
+					"p": 0.92395,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

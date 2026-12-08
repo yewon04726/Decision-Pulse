@@ -1,0 +1,620 @@
+[
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-dev",
+  "canonical": "GitHub Actions",
+  "surface": "액션으로",
+  "why": "en crop: CI는 GitHub Actions",
+  "correct": true,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-dev",
+  "canonical": "GitHub",
+  "surface": "이참에",
+  "why": "en crop: I was able to use the GitHub",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-meeting",
+  "canonical": "CI",
+  "surface": "액션으로",
+  "why": "en crop: CI는 GitHub Actions",
+  "correct": false,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-meeting",
+  "canonical": "GitHub Actions",
+  "surface": "액션으로",
+  "why": "en crop: CI는 GitHub Actions",
+  "correct": true,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-meeting",
+  "canonical": "Nginx",
+  "surface": "엔진엑스가",
+  "why": "en crop: I was told that Nginx is a big deal.",
+  "correct": true,
+  "overlaps_gold": [
+   "Nginx"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-meeting",
+  "canonical": "Docker Compose",
+  "surface": "컴포스로",
+  "why": "en crop: This is the Docker Compose.",
+  "correct": true,
+  "overlaps_gold": [
+   "Docker Compose"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M2-meeting",
+  "canonical": "Terraform",
+  "surface": "테라폼",
+  "why": "en crop: The code is \"Terraform\" how to do it?",
+  "correct": true,
+  "overlaps_gold": [
+   "Terraform"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M3",
+  "canonical": "CI",
+  "surface": "액션으로",
+  "why": "en crop: CI는 GitHub Actions",
+  "correct": false,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M3",
+  "canonical": "GitHub Actions",
+  "surface": "액션으로",
+  "why": "en crop: CI는 GitHub Actions",
+  "correct": true,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M3",
+  "canonical": "Nginx",
+  "surface": "엔진엑스가",
+  "why": "en crop: I was told that Nginx is a big deal.",
+  "correct": true,
+  "overlaps_gold": [
+   "Nginx"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M3",
+  "canonical": "Docker Compose",
+  "surface": "컴포스로",
+  "why": "en crop: This is the Docker Compose.",
+  "correct": true,
+  "overlaps_gold": [
+   "Docker Compose"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "01_infra_deploy",
+  "method": "M3",
+  "canonical": "Terraform",
+  "surface": "테라폼",
+  "why": "en crop: The code is \"Terraform\" how to do it?",
+  "correct": true,
+  "overlaps_gold": [
+   "Terraform"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M1",
+  "canonical": "DB",
+  "surface": "디비",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M1",
+  "canonical": "DB",
+  "surface": "디비",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M1",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M1",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-dev",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스큐에",
+  "why": "en crop: PostgreSQL",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-dev",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스에",
+  "why": "en crop: This is PostgreSQL.",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-dev",
+  "canonical": "PostgreSQL",
+  "surface": "읽기",
+  "why": "en crop: PostgreSQL.",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-meeting",
+  "canonical": "MySQL",
+  "surface": "라이퀄이잖아요.",
+  "why": "en crop: It's MySQL Light Query",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-meeting",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스큐에",
+  "why": "en crop: PostgreSQL",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-meeting",
+  "canonical": "BigQuery",
+  "surface": "빅커리로",
+  "why": "en crop: and I'm going to be a big query",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-meeting",
+  "canonical": "OpenSearch",
+  "surface": "오픈서치를",
+  "why": "en crop: open search",
+  "correct": true,
+  "overlaps_gold": [
+   "OpenSearch"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-meeting",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스에",
+  "why": "en crop: This is PostgreSQL.",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M2-meeting",
+  "canonical": "PostgreSQL",
+  "surface": "읽기",
+  "why": "en crop: PostgreSQL.",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "DB",
+  "surface": "디비",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "DB",
+  "surface": "디비",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "Redis",
+  "surface": "레디스",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "Redis"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "MySQL",
+  "surface": "라이퀄이잖아요.",
+  "why": "en crop: It's MySQL Light Query",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스큐에",
+  "why": "en crop: PostgreSQL",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "BigQuery",
+  "surface": "빅커리로",
+  "why": "en crop: and I'm going to be a big query",
+  "correct": true,
+  "overlaps_gold": [
+   "BigQuery"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "OpenSearch",
+  "surface": "오픈서치를",
+  "why": "en crop: open search",
+  "correct": true,
+  "overlaps_gold": [
+   "OpenSearch"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "PostgreSQL",
+  "surface": "포스트그레스에",
+  "why": "en crop: This is PostgreSQL.",
+  "correct": true,
+  "overlaps_gold": [
+   "PostgreSQL"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "02_data_search",
+  "method": "M3",
+  "canonical": "PostgreSQL",
+  "surface": "읽기",
+  "why": "en crop: PostgreSQL.",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "03_auth_api",
+  "method": "M1",
+  "canonical": "SSO",
+  "surface": "sso",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "SSO"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "03_auth_api",
+  "method": "M1",
+  "canonical": "SAML",
+  "surface": "saml",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "SAML"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "03_auth_api",
+  "method": "M2-meeting",
+  "canonical": "REST",
+  "surface": "레스트",
+  "why": "en crop: It's a rest of the time.",
+  "correct": true,
+  "overlaps_gold": [
+   "REST"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "03_auth_api",
+  "method": "M3",
+  "canonical": "SSO",
+  "surface": "sso",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "SSO"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "03_auth_api",
+  "method": "M3",
+  "canonical": "SAML",
+  "surface": "saml",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": true,
+  "overlaps_gold": [
+   "SAML"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "03_auth_api",
+  "method": "M3",
+  "canonical": "REST",
+  "surface": "레스트",
+  "why": "en crop: It's a rest of the time.",
+  "correct": true,
+  "overlaps_gold": [
+   "REST"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M1",
+  "canonical": "DB",
+  "surface": "디비",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M2-dev",
+  "canonical": "DB",
+  "surface": "디비는",
+  "why": "en crop: The vector db is",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M2-meeting",
+  "canonical": "pgvector",
+  "surface": "벡터",
+  "why": "en crop: and the PG vector.",
+  "correct": true,
+  "overlaps_gold": [
+   "pgvector"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M2-meeting",
+  "canonical": "OpenTelemetry",
+  "surface": "텔레메트로",
+  "why": "en crop: Open Telemetry",
+  "correct": true,
+  "overlaps_gold": [
+   "OpenTelemetry"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M2-meeting",
+  "canonical": "GPU",
+  "surface": "필요하겠네요.",
+  "why": "en crop: GPU server will be needed.",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M3",
+  "canonical": "DB",
+  "surface": "디비",
+  "why": "canonical_or_registered_normal_alias;review_required",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M3",
+  "canonical": "pgvector",
+  "surface": "벡터",
+  "why": "en crop: and the PG vector.",
+  "correct": true,
+  "overlaps_gold": [
+   "pgvector"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M3",
+  "canonical": "OpenTelemetry",
+  "surface": "텔레메트로",
+  "why": "en crop: Open Telemetry",
+  "correct": true,
+  "overlaps_gold": [
+   "OpenTelemetry"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "04_observability_ai",
+  "method": "M3",
+  "canonical": "GPU",
+  "surface": "필요하겠네요.",
+  "why": "en crop: GPU server will be needed.",
+  "correct": false,
+  "overlaps_gold": [],
+  "distractor": false
+ },
+ {
+  "sid": "05_weekly_long",
+  "method": "M2-dev",
+  "canonical": "GitHub",
+  "surface": "기터브",
+  "why": "en crop: I'm going to use the GitHub",
+  "correct": false,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "05_weekly_long",
+  "method": "M2-dev",
+  "canonical": "GitHub Actions",
+  "surface": "액션스에",
+  "why": "en crop: GitHub Actions",
+  "correct": true,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "05_weekly_long",
+  "method": "M2-meeting",
+  "canonical": "GitHub Actions",
+  "surface": "액션스에",
+  "why": "en crop: GitHub Actions",
+  "correct": true,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ },
+ {
+  "sid": "05_weekly_long",
+  "method": "M3",
+  "canonical": "GitHub Actions",
+  "surface": "액션스에",
+  "why": "en crop: GitHub Actions",
+  "correct": true,
+  "overlaps_gold": [
+   "GitHub Actions"
+  ],
+  "distractor": false
+ }
+]

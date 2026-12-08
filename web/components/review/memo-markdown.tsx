@@ -55,7 +55,7 @@ export function MemoMarkdown({ content }: { content: string }) {
           ? "text-lg font-semibold text-ink"
           : level === 2
             ? "mt-2 border-b border-line pb-1 text-sm font-semibold text-ink"
-            : "text-[13px] font-semibold text-ink-2";
+            : "text-[16.5px] font-semibold text-ink-2";
       const Tag = level === 1 ? "h3" : level === 2 ? "h4" : "h5";
       blocks.push(
         <Tag key={blocks.length} className={cls}>
@@ -90,7 +90,7 @@ export function MemoMarkdown({ content }: { content: string }) {
   return <div className="space-y-3">{blocks}</div>;
 }
 
-function inline(text: string): ReactNode[] {
+export function inline(text: string): ReactNode[] {
   const parts: ReactNode[] = [];
   const re = /(\*\*[^*]+\*\*|`[^`]+`)/g;
   let last = 0;
@@ -103,7 +103,7 @@ function inline(text: string): ReactNode[] {
           {token.slice(2, -2)}
         </strong>
       ) : (
-        <code key={m.index} className="rounded bg-soft px-1 font-mono text-[12px]">
+        <code key={m.index} className="rounded bg-soft px-1 font-mono text-[15.5px]">
           {token.slice(1, -1)}
         </code>
       ),

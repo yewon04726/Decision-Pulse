@@ -2,7 +2,7 @@
 
 llama-swap의 OpenAI 호환 API로 Qwen2.5-7B를 호출한다 (llama-swap 설정은 변경하지 않음).
 
-Stage 1 (원문 전체, 1회): 무엇이 실제로 말해졌는지 찾는다. 해석하지 않고 원문을 보존한다.
+Stage 1 (원문 전체 1회, 6,000자 넘는 원문은 회의 구조대로 나눈 chunk마다 1회 + 중복 병합): 무엇이 실제로 말해졌는지 찾는다.
   - 확정된 CURRENT DECISION, 명시된 RATIONALE, REVIEW CONDITION 원문, evidence(원문 exact span 배열)
   - 확정되지 않은 결정(not_confirmed)은 버린다
 Backend (결정적 코드):
@@ -48,6 +48,8 @@ from config import (
     OPENROUTER_STAGE2_MAX_TOKENS,
 )
 from schemas import ManualTrigger
+from services import decision_signals
+from services.korean_numbers import parse_numbers, split_unit_magnitude
 from services.review_trigger import normalize_review_trigger
 from services.text import foreign_han, normalize_cjk_punct
 
@@ -75,6 +77,7 @@ STAGE1_PROMPT = """너는 소프트웨어 프로젝트의 회의록, Issue, ADR�
   제안이 뒤에서 확정되었으면 합의 표현이 있는 문장(또는 "오늘 결정은 ~입니다" 같은 정리 문장)을 decision으로 쓴다.
 - rationale: 그 결정을 한 이유가 적힌 원문 문장을 그대로 복사한다. 결정 바로 다음 문장에 이유("이유는", "~때문이다",
   "~때문에", "~이 더 중요하다", "~우선")가 있으면 그 문장이 rationale이다. 이유가 원문에 없으면 "". 이유를 추측해서 만들지 않는다.
+  결정 발언이 "그럼/그러면"으로 바로 앞 발언의 판단(비용·부하·인력 같은 현재 상황 평가)을 받아 결정했으면 그 앞 발언이 rationale이다.
   예) 원문: "MVP에서는 단일 서버로 배포한다. 아직 트래픽이 작고 인프라 비용을 줄이는 것이 더 중요하다."
     → rationale "아직 트래픽이 작고 인프라 비용을 줄이는 것이 더 중요하다."
 - review_condition: 미래에 어떤 조건이 되면 그 결정을 다시 검토/논의/확대/변경/전환한다는 원문 문장을 그대로 복사한다. 없으면 "".
@@ -95,11 +98,15 @@ STAGE1_PROMPT = """너는 소프트웨어 프로젝트의 회의록, Issue, ADR�
 [확정된 결정만]
 - "오늘은 결정하지 않는다", "다음에 다시 논의한다", "아직 확정하지 않았다", "A를 쓸 수도 있다", "B도 고려해볼 수 있다",
   질문, 아이디어, 후보안, 취소된 제안, 회의 중간 의견은 결정이 아니다. 이런 항목은 decision_status를 "not_confirmed"로 쓴다.
+- 현황 보고, 이미 끝난 작업 보고("~해뒀습니다", "~나갔어요"), 지난 회의에서 정한 내용 설명("~하기로 했었고"),
+  할 일/담당자 배정("제가 ~할게요", "~적어둘게요"), 아이디어/후보 나열("~는 어때요?", "후보만 모으자")도 결정이 아니다.
+- "지금처럼 유지한다", "그대로 둔다", "계속 쓴다", "도입하지 않는다", "보류한다" 같은 현상 유지/미도입 합의도 확정된 결정이다. 빠뜨리지 않는다.
 - 회의 중 앞에서 정했다가 뒤에서 취소/변경했다면 마지막 최종 결정 하나만 쓴다. 취소된 앞의 제안은 항목으로 만들지 않는다.
 - 현재 결정 문장 없이 재검토 조건만 있으면 결정을 추론해서 만들지 않는다 ("현재 방식을 유지한다" 같은 문장을 만들지 않는다).
   이런 항목은 decision_status를 "no_current_decision"으로 쓴다.
 - 원문에 현재 결정 문장이 있으면 재검토 조건이 붙어 있어도 decision_status는 "confirmed"다.
-- 서로 독립적인 확정 결정은 각각 별도 항목으로 만든다. 확정된 결정이 하나도 없으면 items는 빈 배열이다.
+- 서로 독립적인 확정 결정은 각각 별도 항목으로 만든다. 한 발언에 결정이 둘 이상 있어도 나눈다.
+  decision에는 결정 문장만 쓰고 재검토 조건 문장을 이어 붙이지 않는다. 확정된 결정이 하나도 없으면 items는 빈 배열이다.
 
 [기타]
 - topic은 결정 주제를 영어 소문자로 짧게 쓴다. 예: database, cache, authentication, deployment, logging, storage, api
@@ -366,6 +373,7 @@ def _has_decision_sentence(content: str) -> bool:
 # 명시적 미결정 표현 ("오늘 결정하지 맙시다", "아직 확정하지 않았다"). '보류한다' 같은 결정은 포함하지 않는다.
 _NOT_DECIDED = re.compile(
     r"(결정|확정)(을|은|는)?\s*(하지\s*(않|말|맙)|안\s*(하|했)|미루|보류)|결론\s*(이\s*)?(없|내지\s*않|안\s*났)|아직\s*(결정|확정)(되지|하지|\s*안|\s*못)"
+    + "|" + decision_signals.SENTINEL.pattern  # "오늘 결정은 없습니다", "결론 내지 말죠", "올릴지 말지"
 )
 
 # 이유 표현. 결정 바로 다음 문장에 있을 때만 rationale로 쓴다 (단순 상태 설명을 이유로 추론하지 않음)
@@ -678,8 +686,42 @@ def _anchor(item: dict, units: list[str]) -> int | None:
     return None
 
 
-def _fill_rationale(item: dict, units: list[str]) -> None:
-    """rationale이 비었으면: 결정 바로 다음 문장에 이유 표현이 있을 때만 그 원문 문장을 쓴다 (추론하지 않음)."""
+# 앞 발언을 받아 결정하는 접속 표현 ("그럼 ~로 가죠"). 이때만 바로 앞 발언(현재 상황 판단)을 이유로 연결한다
+_CONSEQUENCE = re.compile(r"^(?:(?:네|예|좋아요|좋습니다|알겠습니다)[,.!]?\s*)?(?:그럼|그러면|그래서|그렇다면|그런\s*이유로|그러니까)(?![가-힣])")
+# 앞 발언 안의 이유 표현 (결정 바로 다음 문장 규칙의 _REASON보다 넓다: 앞 발언은 '~라서/~거든요'로 이유를 말하는 경우가 많다)
+_REASON_BEFORE = re.compile(r"이유|때문|왜냐하면|중요하|므로|니까|라서|여서|거든요|잖아요")
+
+
+def _rationale_before(item: dict, units: list[str], i: int, items: list[dict]) -> str | None:
+    """결정 줄 i 앞(같은 섹션, 최대 2발언)에서 이유 발언을 찾는다. 원문 그대로만, 관련이 확실하지 않으면 None.
+      - 결정 발언이 "그럼/그러면"으로 시작하면 바로 앞 발언 (질문/재검토 조건/다른 결정이 아닐 때)
+      - 아니면 앞 2발언 안에서 이유 표현("~라서", "~때문", "~거든요")이 있는 발언"""
+    def usable(j: int) -> bool:
+        u = units[j]
+        text = _strip_prefix(u)
+        return not (
+            _SECTION.match(u) or _is_trigger_sentence(u) or decision_signals.QUESTION_END.search(text)
+            or decision_signals.COMMIT.search(text) or len(_match_key(text)) < _MIN_SPAN
+            or any(other is not item and _owned(other, u) for other in items)
+        )
+
+    prev = [j for j in (i - 1, i - 2) if j >= 0]
+    for j in prev:  # 섹션 경계를 넘지 않는다
+        if _SECTION.match(units[j]):
+            prev = prev[: prev.index(j)]
+            break
+    if prev and _CONSEQUENCE.match(_strip_prefix(units[i])) and usable(prev[0]):
+        return _strip_prefix(units[prev[0]])
+    for j in prev:
+        if usable(j) and _REASON_BEFORE.search(units[j]):
+            return _strip_prefix(units[j])
+    return None
+
+
+def _fill_rationale(item: dict, units: list[str], items: list[dict] | None = None) -> None:
+    """rationale이 비었으면 (결정적 코드, 원문 그대로만):
+    1) 결정 바로 다음 문장에 이유 표현이 있으면 그 문장
+    2) 없으면 결정 앞 발언 (_rationale_before). 관련이 확실하지 않으면 비워 둔다 (추론하지 않음)."""
     if item["rationale"]:
         return
     i = _anchor(item, units)
@@ -697,6 +739,9 @@ def _fill_rationale(item: dict, units: list[str]) -> None:
         if _REASON.search(c) and not _is_trigger_sentence(c):
             item["rationale"] = _strip_prefix(c)
             return
+    before = _rationale_before(item, units, i, items or [])
+    if before:
+        item["rationale"] = before
 
 
 def _owned(item: dict, unit: str) -> bool:
@@ -718,7 +763,7 @@ def _link_conditions(items: list[dict], dropped: list[dict], content: str, warni
             found = [e for e in item["evidence"] if _is_trigger_sentence(e)]
             if len(found) == 1:
                 item["review_condition"] = _strip_prefix(found[0])
-        _fill_rationale(item, units)
+        _fill_rationale(item, units, items)
 
     for i, unit in enumerate(units):
         if not _is_trigger_sentence(unit) or any(_overlaps(unit, it["review_condition"]) for it in items):
@@ -776,11 +821,88 @@ def _leaked_han(items: list[dict], content: str) -> set[str]:
     return foreign_han(" ".join(texts), content)
 
 
-async def _stage1(llm: LLMRoute, content: str) -> tuple[list[dict], list[dict], list[str]]:
-    """(확정 항목, 현재 결정이 없다고 본 항목, warnings)"""
-    messages = [{"role": "system", "content": STAGE1_PROMPT}, {"role": "user", "content": content}]
+# ---- 긴 원문: 회의 구조(제목 → 빈 줄 → 발언)를 보존해 나눠서 Stage 1을 여러 번 부른다 (전체를 외부 모델로 보내지 않음)
+CHUNK_THRESHOLD = 6000  # 이보다 긴 원문만 나눈다 (글자 수)
+CHUNK_TARGET = 3000  # chunk 하나의 목표 크기
+CHUNK_OVERLAP_LINES = 2  # 경계에서 결정/이유가 갈라지지 않도록 앞 chunk의 마지막 발언 2줄을 다음 chunk 앞에 붙인다
+_HEADING = re.compile(r"^\s*#{1,6}\s")
+
+
+def _chunks(content: str) -> list[str]:
+    """긴 원문 → chunk 목록. 짧으면 [원문]. 자르는 위치 우선순위: 제목 줄 > 빈 줄 > 발언(줄) 경계.
+    쉼표로 끝난 줄(다음 줄과 한 문장) 뒤에서는 자르지 않는다."""
+    if len(content) <= CHUNK_THRESHOLD:
+        return [content]
+    lines = content.splitlines()
+    chunks, cur, size = [], [], 0
+    for idx, line in enumerate(lines):
+        joined_prev = bool(cur) and cur[-1].rstrip().endswith(",")
+        if cur and not joined_prev and size >= CHUNK_TARGET:
+            boundary = _HEADING.match(line) or not line.strip()
+            if boundary or size >= int(CHUNK_TARGET * 1.4):
+                chunks.append(cur)
+                tail = [x for x in cur if x.strip() and not _HEADING.match(x)][-CHUNK_OVERLAP_LINES:]
+                cur, size = list(tail), sum(len(x) + 1 for x in tail)
+        cur.append(line)
+        size += len(line) + 1
+    if cur:
+        if chunks and size < CHUNK_TARGET // 3:  # 너무 작은 꼬리는 앞 chunk에 붙인다
+            chunks[-1] += cur[CHUNK_OVERLAP_LINES:] if len(cur) > CHUNK_OVERLAP_LINES else []
+        else:
+            chunks.append(cur)
+    return ["\n".join(c).strip() for c in chunks if "\n".join(c).strip()]
+
+
+def _same_item(a: dict, b: dict) -> bool:
+    """chunk overlap으로 같은 결정이 두 번 나온 경우 (결정적 비교: 원문 포함 관계 / 같은 재검토 조건 / 문장 유사도 0.8 이상)"""
+    if _overlaps(a["decision"], b["decision"]):
+        return True
+    if a["review_condition"] and b["review_condition"] and _overlaps(a["review_condition"], b["review_condition"]):
+        return True
+    import difflib
+    return difflib.SequenceMatcher(None, _match_key(a["decision"]), _match_key(b["decision"])).ratio() >= 0.8
+
+
+def _merge_items(items: list[dict]) -> list[dict]:
+    out: list[dict] = []
+    for it in items:
+        dup = next((o for o in out if _same_item(o, it)), None)
+        if dup is None:
+            out.append(it)
+            continue
+        for key in ("rationale", "review_condition", "title"):
+            if not dup[key] and it[key]:
+                dup[key] = it[key]
+        dup["evidence"] += [e for e in it["evidence"] if e not in dup["evidence"]]
+        dup["assumptions"] += [a for a in it["assumptions"] if a not in dup["assumptions"]]
+        if dup["status"] != "confirmed" and it["status"] == "confirmed":
+            dup["status"] = "confirmed"
+    return out
+
+
+def _grounding_sentences(item: dict, units: list[str]) -> list[tuple[str, list[str]]]:
+    """후보의 결정 근거 문장 [(문장, 다음 발언 2개)]. decision이 원문에 그대로 있으면 그 문장,
+    아니면 재검토 조건/이유가 아닌 evidence 줄."""
+    cond, rat = item["review_condition"], item["rationale"]
+    key = _match_key(_strip_prefix(item["decision"]))
+    hits = [i for i, u in enumerate(units) if len(key) >= _MIN_SPAN and key in _match_key(u)]
+    if hits:
+        i = hits[0]
+        sents = [x for x in _sentences(_strip_prefix(units[i])) if key in _match_key(x)] or [_strip_prefix(units[i])]
+        return [(sents[0], units[i + 1:i + 3])]
+    out = []
+    for e in item["evidence"]:
+        if _is_trigger_sentence(e) or (cond and _overlaps(e, cond)) or (rat and _overlaps(e, rat)):
+            continue
+        idx = [i for i, u in enumerate(units) if _overlaps(e, u)]
+        out.append((_strip_prefix(e), units[idx[0] + 1:idx[0] + 3] if idx else []))
+    return out
+
+
+async def _stage1_call(llm: LLMRoute, text: str, content: str, units: list[str]) -> tuple[list[dict], list[dict], list[str]]:
+    """Stage 1 한 번 (text = 원문 전체 또는 chunk). 근거 확인/필터는 항상 원문 전체(content) 기준."""
+    messages = [{"role": "system", "content": STAGE1_PROMPT}, {"role": "user", "content": text}]
     leaked: set[str] = set()
-    units = _units(content)
     for attempt in range(MAX_ATTEMPTS):
         # 첫 시도는 결정적(temperature 0). 같은 입력이면 같은 결과가 나오므로 재시도 때만 약간 올린다.
         if attempt:
@@ -798,15 +920,19 @@ async def _stage1(llm: LLMRoute, content: str) -> tuple[list[dict], list[dict], 
         for it in [it for it in items if _NOT_DECIDED.search(_normalize(it["decision"]))]:
             warnings.append(f"not a confirmed decision (dropped): {it['decision'][:120]}")
             items.remove(it)
+        # 근거 문장이 모두 질문/과거 설명/미룸/후보 나열이고 현재 합의 표현이 하나도 없으면 결정이 아니다 (결정적 사후 검증)
+        for it in list(items):
+            reason = decision_signals.non_decision_reason(_grounding_sentences(it, units))
+            if reason:
+                warnings.append(f"not a confirmed decision ({reason}, dropped): {it['decision'][:120]}")
+                llm.stats["non_decision_dropped"] = llm.stats.get("non_decision_dropped", 0) + 1
+                items.remove(it)
         # 현재 결정 없이 재검토 조건만 있는 항목은 후보로 만들지 않는다 (결정을 추론하지 않음)
         dropped = [it for it in items if _is_condition_only(it, content)]
         items = [it for it in items if it not in dropped]
-        # 재시도는 핵심 필드 문제(중국어 혼입)일 때만. title 문제는 재시도하지 않고 아래에서 decision 문장으로 대체한다
+        # 재시도는 핵심 필드 문제(중국어 혼입)일 때만
         leaked = _leaked_han(items, content)
         if not leaked:
-            fallbacks = _apply_title_fallback(items, content, warnings)
-            if fallbacks:  # retry와 구분되는 통계 (escalation 판단에 쓰지 않는 보조 신호)
-                llm.stats["title_fallbacks"] = llm.stats.get("title_fallbacks", 0) + fallbacks
             return items, dropped, warnings
         messages = [
             *messages[:2],
@@ -818,6 +944,28 @@ async def _stage1(llm: LLMRoute, content: str) -> tuple[list[dict], list[dict], 
     raise ExtractionError(
         f"모델이 {MAX_ATTEMPTS}회 모두 중국어({''.join(sorted(leaked))})가 섞인 결과를 반환해 후보를 저장하지 않았습니다. 다시 시도하세요."
     )
+
+
+async def _stage1(llm: LLMRoute, content: str) -> tuple[list[dict], list[dict], list[str]]:
+    """(확정 항목, 현재 결정이 없다고 본 항목, warnings). 긴 원문은 chunk마다 부르고 중복을 합친다."""
+    units = _units(content)
+    chunks = _chunks(content)
+    if len(chunks) > 1:
+        llm.stats["chunks"] = len(chunks)
+    items, dropped, warnings = [], [], []
+    for chunk in chunks:
+        it, dr, wa = await _stage1_call(llm, chunk, content, units)
+        items += it
+        dropped += dr
+        warnings += wa
+    if len(chunks) > 1:
+        items = _merge_items(items)
+        dropped = [d for d in _merge_items(dropped) if not any(_same_item(d, i) for i in items)]
+    # title 문제는 재시도하지 않고 decision 문장으로 대체한다
+    fallbacks = _apply_title_fallback(items, content, warnings)
+    if fallbacks:  # retry와 구분되는 통계 (escalation 판단에 쓰지 않는 보조 신호)
+        llm.stats["title_fallbacks"] = llm.stats.get("title_fallbacks", 0) + fallbacks
+    return items, dropped, warnings
 
 
 def _rescue_by_summary(item: dict, items: list[dict], units: list[str], warnings: list[str]) -> bool | None:
@@ -922,29 +1070,16 @@ def _operators_in(text: str) -> set[str]:
     return found
 
 
-# 고유어 수사 + 단위 ("다섯 번", "두 건", "세 대"). 단위가 붙은 경우만 숫자로 본다 ("네 맞아요"의 "네"는 아님)
-_KOREAN_NUMERALS = {"한": 1, "하나": 1, "두": 2, "둘": 2, "세": 3, "셋": 3, "네": 4, "넷": 4, "다섯": 5,
-                    "여섯": 6, "일곱": 7, "여덟": 8, "아홉": 9, "열": 10}
-_KOREAN_NUMBER = re.compile(r"(?<![가-힣])(하나|다섯|여섯|일곱|여덟|아홉|한|두|둘|세|셋|네|넷|열)\s*(?=번|회|건|명|대|개|차례|달|주)")
-
-
-# 한자어 단위 수 ("천 명", "2천 명", "삼천", "5만"). 말로 한 회의 전사(STT)에서 숫자가 글자로 나오는 경우.
-# 단어 일부("백업", "만약", "천천히", "에러율만")는 숫자가 아니다: 앞이 한글/숫자가 아니고 뒤가 단위/조사/공백일 때만
-_SINO_DIGITS = {"일": 1, "이": 2, "삼": 3, "사": 4, "오": 5, "육": 6, "칠": 7, "팔": 8, "구": 9}
-_MAGNITUDES = {"백": 100, "천": 1000, "만": 10000}
-_MAGNITUDE_NUMBER = re.compile(
-    r"(?<![가-힣\d.,])(?:(\d+(?:\.\d+)?)|([일이삼사오육칠팔구]))?\s?([백천만])"
-    r"(?=\s|$|명|대|건|회|번|개|원|[을를이가은는도])"
-)
-
-
 def _number_spans(text: str) -> list[tuple[float, int]]:
-    """원문의 숫자와 끝 위치. "1,000" → 1000, "다섯 번" → 5, "천 명" → 1000, "2만" → 20000"""
-    spans = [(float(m.group().replace(",", "")), m.end()) for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text)]
-    spans += [(float(_KOREAN_NUMERALS[m.group(1)]), m.end()) for m in _KOREAN_NUMBER.finditer(text)]
-    for m in _MAGNITUDE_NUMBER.finditer(text):
-        lead = float(m.group(1)) if m.group(1) else _SINO_DIGITS.get(m.group(2) or "", 1)
-        spans.append((lead * _MAGNITUDES[m.group(3)], m.end()))
+    """원문의 숫자와 끝 위치 (겹치지 않음). "1,000" → 1000, "다섯 번" → 5, "천 명" → 1000, "3만 명" → 30000,
+    "300만원" → 3000000, "천오백" → 1500. 한국어 숫자 해석은 services/korean_numbers.py (어림 표현은 숫자로 만들지 않음).
+    "3만"을 3과 30000 두 개로 내지 않는다 — 예전에는 3이 '빠진 숫자 비교'로 잡혀 구조화가 매번 실패했다."""
+    found = parse_numbers(text)
+    spans = [(s.value, s.end) for s in found]
+    # 한국어 숫자 parser가 보지 않는 위치의 아라비아 숫자 (예: 한글 바로 뒤 "월300") — 기존 동작 유지
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text):
+        if not any(s.start <= m.start() < s.end for s in found):
+            spans.append((float(m.group().replace(",", "")), m.end()))
     return spans
 
 
@@ -980,6 +1115,14 @@ def _check_leaf(c: dict, condition: str, allowed_metrics: list[str], single_metr
         return {"type": "manual", "description": text, "raw_condition": text, "_demoted": True}, problems, notes
     if kind == "metric":
         threshold = c.get("threshold")
+        # 단위에 크기 접두어가 붙은 경우 ("300" + "만원", "3" + "만 명") → 원문 값으로 환산 (원문에 그 값이 있을 때만)
+        magnitude, base_unit = split_unit_magnitude(c.get("unit"))
+        if magnitude > 1 and isinstance(threshold, (int, float)):
+            scaled = float(threshold) * magnitude
+            if any(v == scaled for v, _ in _number_spans(condition)):
+                notes.append(f"단위 환산: {c.get('raw_metric')} {float(threshold):g}{c.get('unit')} → {scaled:,.0f}{base_unit or ''}")
+                c["threshold"] = threshold = scaled
+                c["unit"] = base_unit
         if not c.get("raw_metric"):
             problems.append("metric의 raw_metric이 비어 있다")
         if not isinstance(threshold, (int, float)) or not any(v == float(threshold) for v, _ in _number_spans(condition)):

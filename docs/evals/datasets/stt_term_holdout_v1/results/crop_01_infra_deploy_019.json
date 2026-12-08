@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,360"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1360
+			},
+			"text": " \"Infra Code\" is?",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.977023,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:00,080",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 80,
+						"to": 120
+					},
+					"id": 503,
+					"p": 0.0222007,
+					"t_dtw": -1
+				},
+				{
+					"text": "In",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,360"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 360
+					},
+					"id": 4575,
+					"p": 0.837663,
+					"t_dtw": -1
+				},
+				{
+					"text": "f",
+					"timestamps": {
+						"from": "00:00:00,360",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 360,
+						"to": 460
+					},
+					"id": 69,
+					"p": 0.918192,
+					"t_dtw": -1
+				},
+				{
+					"text": "ra",
+					"timestamps": {
+						"from": "00:00:00,590",
+						"to": "00:00:00,720"
+					},
+					"offsets": {
+						"from": 590,
+						"to": 720
+					},
+					"id": 424,
+					"p": 0.898327,
+					"t_dtw": -1
+				},
+				{
+					"text": " Code",
+					"timestamps": {
+						"from": "00:00:00,720",
+						"to": "00:00:01,090"
+					},
+					"offsets": {
+						"from": 720,
+						"to": 1090
+					},
+					"id": 15549,
+					"p": 0.392737,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,330"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1330
+					},
+					"id": 1,
+					"p": 0.869038,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:01,330",
+						"to": "00:00:01,340"
+					},
+					"offsets": {
+						"from": 1330,
+						"to": 1340
+					},
+					"id": 307,
+					"p": 0.38894,
+					"t_dtw": -1
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:01,340",
+						"to": "00:00:01,340"
+					},
+					"offsets": {
+						"from": 1340,
+						"to": 1340
+					},
+					"id": 30,
+					"p": 0.0903604,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_68]",
+					"timestamps": {
+						"from": "00:00:01,360",
+						"to": "00:00:01,360"
+					},
+					"offsets": {
+						"from": 1360,
+						"to": 1360
+					},
+					"id": 50433,
+					"p": 0.856263,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

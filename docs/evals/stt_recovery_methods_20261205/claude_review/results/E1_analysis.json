@@ -1,0 +1,165 @@
+{
+ "full_db": {
+  "tokens": 663,
+  "p_q10": 0.896,
+  "p_q25": 0.991,
+  "p_median": 0.999,
+  "same_as_db_transcript": true,
+  "suspects": [
+   {
+    "word": "프로그레스",
+    "t": "61.0s",
+    "asr": "프로그레스",
+    "token_p": [
+     0.708,
+     0.789,
+     0.962
+    ],
+    "min_p": 0.708,
+    "min_p_percentile": 0.039,
+    "in_bottom10": true,
+    "in_bottom25": true
+   },
+   {
+    "word": "프로그레스",
+    "t": "85.6s",
+    "asr": "프로그레스",
+    "token_p": [
+     0.996,
+     0.668,
+     0.99
+    ],
+    "min_p": 0.668,
+    "min_p_percentile": 0.029,
+    "in_bottom10": true,
+    "in_bottom25": true
+   },
+   {
+    "word": "레디스",
+    "t": "99.1s",
+    "asr": "레디스",
+    "token_p": [
+     0.985,
+     0.971
+    ],
+    "min_p": 0.971,
+    "min_p_percentile": 0.163,
+    "in_bottom10": false,
+    "in_bottom25": true
+   },
+   {
+    "word": "레디스",
+    "t": "109.9s",
+    "asr": "레디스부터",
+    "token_p": [
+     0.91,
+     0.986
+    ],
+    "min_p": 0.91,
+    "min_p_percentile": 0.109,
+    "in_bottom10": false,
+    "in_bottom25": true
+   },
+   {
+    "word": "레디스",
+    "t": "122.1s",
+    "asr": "레디스",
+    "token_p": [
+     1.0,
+     0.998
+    ],
+    "min_p": 0.998,
+    "min_p_percentile": 0.416,
+    "in_bottom10": false,
+    "in_bottom25": false
+   },
+   {
+    "word": "레디스",
+    "t": "163.3s",
+    "asr": "레디스",
+    "token_p": [
+     0.984,
+     0.998
+    ],
+    "min_p": 0.984,
+    "min_p_percentile": 0.205,
+    "in_bottom10": false,
+    "in_bottom25": true
+   },
+   {
+    "word": "일라스틱",
+    "t": "166.2s",
+    "asr": "일라스틱",
+    "token_p": [
+     0.86,
+     0.992
+    ],
+    "min_p": 0.86,
+    "min_p_percentile": 0.083,
+    "in_bottom10": true,
+    "in_bottom25": true
+   },
+   {
+    "word": "일라스틱",
+    "t": "183.5s",
+    "asr": "일라스틱",
+    "token_p": [
+     0.993,
+     0.999
+    ],
+    "min_p": 0.993,
+    "min_p_percentile": 0.281,
+    "in_bottom10": false,
+    "in_bottom25": false
+   }
+  ]
+ },
+ "full_ops": {
+  "tokens": 753,
+  "p_q10": 0.794,
+  "p_q25": 0.932,
+  "p_median": 0.984,
+  "same_as_db_transcript": true,
+  "suspects": [
+   {
+    "word": "기터브",
+    "t": "17.5s",
+    "asr": "기터브",
+    "token_p": [
+     0.702,
+     0.615
+    ],
+    "min_p": 0.615,
+    "min_p_percentile": 0.032,
+    "in_bottom10": true,
+    "in_bottom25": true
+   },
+   {
+    "word": "기터브",
+    "t": "70.2s",
+    "asr": "기터브",
+    "token_p": [
+     0.809,
+     0.958
+    ],
+    "min_p": 0.809,
+    "min_p_percentile": 0.11,
+    "in_bottom10": false,
+    "in_bottom25": true
+   },
+   {
+    "word": "기터브",
+    "t": "169.6s",
+    "asr": "기터브",
+    "token_p": [
+     0.572,
+     0.726
+    ],
+    "min_p": 0.572,
+    "min_p_percentile": 0.028,
+    "in_bottom10": true,
+    "in_bottom25": true
+   }
+  ]
+ }
+}

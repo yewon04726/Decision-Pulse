@@ -175,6 +175,8 @@ export interface Decision {
   human_verified: boolean;
   evidence: Evidence[];
   superseded_by?: string | null;
+  supersedes?: string | null;
+  folder_id?: string | null;
   created_at: string | null;
   updated_at: string | null;
   history: Revision[];
@@ -290,7 +292,7 @@ export interface AgentResponse {
   /** Dify Answer 노드 원문 */
   raw_answer: string;
   /** backend가 표준 응답으로 대체한 이유. no_evidence: 근거 0건 / non_korean: 재질문 후에도 중국어 답변 */
-  guard: "no_evidence" | "non_korean" | null;
+  guard: "no_evidence" | "non_korean" | "superseded_evidence" | null;
   retrieval: RetrievedChunk[];
   tool_calls: ToolCall[];
   conversation_id: string | null;
@@ -555,4 +557,87 @@ export interface DeepReviewRun {
   created_at: string;
   started_at: string | null;
   completed_at: string | null;
+}
+
+// ---------------------------------------------------------------- 프로젝트 기술 용어 사전 (후보 화면 빨간 표시)
+
+export type TermOrigin = "stack" | "auto" | "user" | "off"; // off = 이 프로젝트에서 끈 기본 사전 용어
+
+export interface ProjectTerm {
+  id: string;
+  project_id: number;
+  canonical: string;
+  surface: string;
+  origin: TermOrigin; // stack = 정식 표기, auto = LLM 발음 표기, user = 사람이 적은 표기
+  created_at: string;
+}
+
+/** 정식 표기와 다르게 적힌 기술 용어 위치 (start/end = 문자열 index) */
+export interface TermMark {
+  start: number;
+  end: number;
+  surface: string;
+  canonical: string;
+  how: "exact" | "fuzzy";
+}
+
+export interface CandidateTermMarks {
+  title: TermMark[];
+  decision: TermMark[];
+  rationale: TermMark[];
+  evidence: TermMark[];
+}
+
+export interface DecisionFolder {
+  id: string;
+  project_id: number;
+  name: string;
+  created_at: string;
+  decision_count: number;
+}
+export interface ApprovalOptions {
+  folder_id?: string | null;
+  supersedes?: string | null;
+}
+export interface FolderMoveResult {
+  previous: Record<string, string | null>;
+  folder_id: string | null;
+}
+
+// ---------------------------------------------------------------- 노션 가져오기
+
+export interface NotionPageInfo {
+  id: string;
+  title: string;
+  url: string;
+  last_edited_time: string | null;
+}
+
+export interface NotionImportResult {
+  status: "imported" | "updated" | "unchanged";
+  page: NotionPageInfo;
+  source: Source;
+  candidates: Candidate[];
+  warnings: string[];
+  previous_source_id: string | null;
+  skipped_blocks: number;
+}
+
+/** 외부에서 가져온 Source의 원본 링크 */
+export interface SourceLink {
+  source_id: string;
+  provider: "notion";
+  external_id: string;
+  url: string;
+  external_edited_at: string | null;
+  imported_at: string;
+}
+
+/** Sources 캘린더에 등록한 예정 회의 (오늘 이후 날짜, 제목만) */
+export interface ScheduledMeeting {
+  id: string;
+  project_id: number;
+  date: string;
+  title: string;
+  created_at: string;
 }

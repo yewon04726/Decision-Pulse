@@ -117,6 +117,9 @@ async def check_project(project) -> list[int]:
 async def _notify_review_due(decision: Decision, view) -> None:
     """새 REVIEW_DUE 이벤트 1건 → Telegram 1회. 실패해도 예외를 밖으로 내지 않는다 (이벤트/상태는 이미 저장됨)."""
     try:
+        latest = db.get_decision(decision.id)
+        if latest is None or latest.status != "active":
+            return
         metric = view.evaluation.metric if view.evaluation else None
         await telegram_notifier.send_review_due_notification(
             decision.id, decision.title, format_review_trigger_v2(decision.review_trigger),

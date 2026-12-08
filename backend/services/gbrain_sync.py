@@ -102,6 +102,11 @@ def decision_to_gbrain_markdown(
     # 본문은 결정 내용부터 쓴다. 모든 page에 같은 메타데이터 줄이 앞에 오면 embedding이 서로 비슷해져 검색 구분력이 떨어지므로
     # 메타데이터는 frontmatter와 맨 아래 Metadata 섹션에 둔다
     lines = [*front, "", f"# {decision.title}", "", "## Decision", "", decision.decision]
+    if decision.superseded_by:
+        lines += ["", "## 이전 버전 — 현재 기준으로 사용하지 마세요", "",
+                  f"이 결정은 {decision.superseded_by}로 대체되었습니다. 현재 조건은 새 결정을 확인하세요."]
+    if decision.supersedes:
+        lines += ["", "## 변경 이력", "", f"이전 결정: {decision.supersedes}"]
     if decision.rationale:
         lines += ["", "## Rationale", "", decision.rationale]
     if decision.assumptions:

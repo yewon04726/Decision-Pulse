@@ -8,6 +8,7 @@
 - v4: decision_knowledge_sync (승인된 Decision의 외부 knowledge layer 동기화 상태. 지금은 target=gbrain)
 - v5: decision_review_memos (REVIEW_DUE 결정에 대한 AI Review Memo. advisory 산출물이며 Decision/review 상태는 바꾸지 않는다)
 - v6: source_audio.title_origin (오디오 Source 제목의 출처: filename | auto_topics | user. user 제목은 자동으로 바꾸지 않는다)
+- v9: 사용자 폴더 및 결정 배치. 기존 결정 내용과 버전 필드는 유지한다.
 
 init_db()는 빈 DB면 최신 스키마 + seed를, v0 DB면 백업 후 v1으로, v1 DB면 백업 후 v2 테이블을 추가한다.
 """
@@ -36,7 +37,7 @@ from schemas import (
     SourceAudio,
 )
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 
 SCHEMA_V1 = """
 CREATE TABLE projects (
@@ -300,6 +301,21 @@ ALTER TABLE deep_review_runs ADD COLUMN review_reason TEXT NOT NULL DEFAULT 'TRI
     CHECK (review_reason IN ('TRIGGERED', 'MANUAL'));
 """
 
+SCHEMA_V9 = """
+CREATE TABLE decision_folders (
+    id TEXT PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id),
+    name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 80),
+    created_at TEXT NOT NULL,
+    UNIQUE(project_id, name)
+);
+CREATE TABLE decision_folder_members (
+    decision_id TEXT PRIMARY KEY REFERENCES decisions(id),
+    folder_id TEXT NOT NULL REFERENCES decision_folders(id) ON DELETE CASCADE
+);
+CREATE INDEX idx_folder_members_folder ON decision_folder_members(folder_id);
+"""
+
 # ---------------------------------------------------------------- init / migration
 
 
@@ -313,7 +329,7 @@ def init_db():
         version = 1
     elif version == 0:
         with connect() as conn:
-            conn.executescript(SCHEMA_V1 + SCHEMA_V2 + SCHEMA_V3 + SCHEMA_V4 + SCHEMA_V5 + SCHEMA_V6 + SCHEMA_V7 + SCHEMA_V8)
+            conn.executescript(SCHEMA_V1 + SCHEMA_V2 + SCHEMA_V3 + SCHEMA_V4 + SCHEMA_V5 + SCHEMA_V6 + SCHEMA_V7 + SCHEMA_V8 + SCHEMA_V9)
             pid = _insert_default_project(conn)
             _seed(conn, pid)
             conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
@@ -338,6 +354,14 @@ def init_db():
         version = 7
     if version == 7:
         _migrate_v7_to_v8()
+        version = 8
+    if version == 8:
+        # SQLite backup API includes committed WAL contents; never copy a live DB file.
+        backup = DB_PATH.with_name(f"{DB_PATH.stem}.v8-backup-{datetime.now():%Y%m%d-%H%M%S}{DB_PATH.suffix}")
+        with sqlite3.connect(DB_PATH) as src, sqlite3.connect(backup) as dst:
+            src.backup(dst)
+        with connect() as conn:
+            conn.executescript("BEGIN IMMEDIATE;" + SCHEMA_V9 + "PRAGMA user_version = 9; COMMIT;")
 
 
 def _migrate_v6_to_v7():
@@ -667,6 +691,8 @@ def _row_to_decision(conn: sqlite3.Connection, row: sqlite3.Row) -> Decision:
         human_verified=bool(row["human_verified"]),
         evidence=[Evidence(source_id=e["source_id"], quote=e["evidence_text"]) for e in evidence],
         superseded_by=row["superseded_by"],
+        supersedes=next((r[0] for r in conn.execute("SELECT id FROM decisions WHERE superseded_by = ?", (row["id"],))), None),
+        folder_id=next((r[0] for r in conn.execute("SELECT folder_id FROM decision_folder_members WHERE decision_id = ?", (row["id"],))), None),
         history=json.loads(row["history_json"]),
         created_at=row["created_at"],
         updated_at=row["updated_at"],
@@ -805,47 +831,74 @@ def ignore_candidate(candidate_id: str) -> Candidate:
     return get_candidate(candidate_id)
 
 
-def approve_candidate(candidate_id: str) -> tuple[Candidate, Decision]:
-    """Candidate → Decision. 하나의 트랜잭션으로 Decision 저장과 Candidate 상태 변경을 함께 처리한다."""
-    c = get_candidate(candidate_id)
-    if c is None:
+def _approve_candidate(conn, candidate_id, options):
+    row = conn.execute(_CANDIDATE_SELECT + " WHERE c.id = ?", (candidate_id,)).fetchone()
+    if row is None:
         raise KeyError(candidate_id)
+    c = _row_to_candidate(row)
+    if c.status != "pending":
+        raise InvalidState(f"candidate {candidate_id} is already {c.status}")
+    old = None
+    if options.get("supersedes"):
+        old = conn.execute("SELECT * FROM decisions WHERE id = ?", (options["supersedes"],)).fetchone()
+        if old is None or old["project_id"] != c.project_id:
+            raise ProjectScopeError("대체할 결정이 현재 프로젝트에 없습니다")
+        if old["status"] != "active" or old["superseded_by"]:
+            raise InvalidState("이미 대체되었거나 활성 상태가 아닌 결정입니다. 새로고침 후 확인하세요")
+    folder_id = options.get("folder_id")
+    if old is not None and "folder_id" not in options:
+        member = conn.execute("SELECT folder_id FROM decision_folder_members WHERE decision_id = ?", (old["id"],)).fetchone()
+        folder_id = member[0] if member else None
+    if folder_id:
+        folder = conn.execute("SELECT project_id FROM decision_folders WHERE id = ?", (folder_id,)).fetchone()
+        if folder is None or folder[0] != c.project_id:
+            raise ProjectScopeError("현재 프로젝트의 폴더를 선택하세요")
+    today, now = _today(), _now()
+    history = [Revision(date=c.created_at[:10], actor=f"Extraction ({c.extractor})", action="Candidate 추출", note=c.source_title)]
+    if c.edited:
+        history.append(Revision(date=today, actor="사람 검토", action="Edit"))
+    history.append(Revision(date=today, actor="사람 검토", action="Approve", note="Decision Memory 저장"))
+    if old is not None:
+        history.append(Revision(date=today, actor="사람 검토", action="Replace", note=f"이전 결정: {old['id']}"))
+    decision = Decision(id=_new_decision_id(conn, c.topic), project_id=c.project_id, topic=c.topic,
+        title=c.title, decision=c.decision, rationale=c.rationale, assumptions=c.assumptions,
+        notes=[], review_trigger=c.review_trigger, status="active", origin="review_approved",
+        human_verified=True, evidence=[Evidence(source_id=c.source_id, quote=c.evidence)],
+        created_at=today, updated_at=today, history=history)
+    insert_decision(conn, decision)
+    if folder_id:
+        conn.execute("INSERT INTO decision_folder_members VALUES (?, ?)", (decision.id, folder_id))
+    if old is not None:
+        old_history = json.loads(old["history_json"])
+        old_history.append(Revision(date=today, actor="사람 검토", action="Superseded", note=f"새 결정: {decision.id}").model_dump())
+        conn.execute("UPDATE decisions SET status='superseded', superseded_by=?, history_json=?, updated_at=? WHERE id=?",
+            (decision.id, json.dumps(old_history, ensure_ascii=False), today, old["id"]))
+        conn.execute("UPDATE review_events SET acknowledged=1, acknowledged_at=COALESCE(acknowledged_at, ?), resolved_at=COALESCE(resolved_at, ?) WHERE decision_id=?", (now, now, old["id"]))
+        # New revision has a baseline so the next actual metric check can emit REVIEW_DUE.
+        conn.execute("INSERT INTO decision_review_state (decision_id,project_id,last_review_status,last_check_status,last_checked_at,last_changed_at) VALUES (?,?,'ACTIVE','UNKNOWN',?,?)", (decision.id,c.project_id,now,now))
+    conn.execute("UPDATE candidates SET status='approved', decision_id=?, resolved_at=? WHERE id=?", (decision.id,now,c.id))
+    return c.id, decision.id
+
+
+def approve_candidate(candidate_id: str, options: dict | None = None) -> tuple[Candidate, Decision]:
     with connect() as conn:
-        if c.status != "pending":
-            raise InvalidState(f"candidate {candidate_id} is already {c.status}")
-        today = _today()
-        history = [
-            Revision(date=c.created_at[:10], actor=f"Extraction ({c.extractor})", action="Candidate 추출", note=c.source_title),
-        ]
-        if c.edited:
-            history.append(Revision(date=today, actor="사람 검토", action="Edit"))
-        history.append(Revision(date=today, actor="사람 검토", action="Approve", note="Decision Memory 저장"))
-        decision = Decision(
-            id=_new_decision_id(conn, c.topic),
-            project_id=c.project_id,
-            topic=c.topic,
-            title=c.title,
-            decision=c.decision,
-            rationale=c.rationale,
-            assumptions=c.assumptions,
-            notes=[],
-            review_trigger=c.review_trigger,
-            status="active",
-            origin="review_approved",
-            human_verified=True,
-            evidence=[Evidence(source_id=c.source_id, quote=c.evidence)],
-            created_at=today,
-            updated_at=today,
-            history=history,
-        )
-        insert_decision(conn, decision)
-        cur = conn.execute(
-            "UPDATE candidates SET status = 'approved', decision_id = ?, resolved_at = ? WHERE id = ? AND status = 'pending'",
-            (decision.id, _now(), candidate_id),
-        )
-        if cur.rowcount == 0:  # 동시에 처리된 경우 Decision 저장도 롤백
-            raise InvalidState(f"candidate {candidate_id} is no longer pending")
-    return get_candidate(candidate_id), decision
+        conn.execute("BEGIN IMMEDIATE")
+        cid, did = _approve_candidate(conn, candidate_id, options or {})
+    return get_candidate(cid), get_decision(did)
+
+
+def approve_candidates(project_id: int, ids: list[str], folder_id: str | None):
+    if len(set(ids)) != len(ids):
+        raise InvalidState("중복 후보가 포함되어 있습니다")
+    approved = []
+    with connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        for cid in ids:
+            row = conn.execute("SELECT project_id FROM candidates WHERE id=?", (cid,)).fetchone()
+            if row is None or row[0] != project_id:
+                raise ProjectScopeError("현재 프로젝트의 후보만 승인할 수 있습니다")
+            approved.append(_approve_candidate(conn, cid, {"folder_id": folder_id}))
+    return [(get_candidate(cid), get_decision(did)) for cid, did in approved]
 
 
 def delete_ignored_candidates(project_id: int, candidate_ids: list[str]) -> tuple[list[str], list[dict]]:
@@ -905,6 +958,10 @@ def record_review_check(
     observed_json = json.dumps(observed, ensure_ascii=False) if observed is not None else None
     event_id = None
     with connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        current = conn.execute("SELECT status, project_id FROM decisions WHERE id=?", (decision_id,)).fetchone()
+        if current is None or current["status"] != "active" or current["project_id"] != project_id:
+            return None
         conn.execute(
             """INSERT INTO decision_review_state (decision_id, project_id, last_review_status, last_check_status,
                    last_observed_json, last_error, last_checked_at, last_changed_at)

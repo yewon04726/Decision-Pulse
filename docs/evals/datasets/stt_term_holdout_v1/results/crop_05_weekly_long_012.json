@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2040
+			},
+			"text": " I'm using the Ravid MQ.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,030",
+						"to": "00:00:00,070"
+					},
+					"offsets": {
+						"from": 30,
+						"to": 70
+					},
+					"id": 286,
+					"p": 0.694989,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,330"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 330
+					},
+					"id": 478,
+					"p": 0.994237,
+					"t_dtw": -1
+				},
+				{
+					"text": " using",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,890"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 890
+					},
+					"id": 1228,
+					"p": 0.948831,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,890",
+						"to": "00:00:01,230"
+					},
+					"offsets": {
+						"from": 890,
+						"to": 1230
+					},
+					"id": 264,
+					"p": 0.997636,
+					"t_dtw": -1
+				},
+				{
+					"text": " R",
+					"timestamps": {
+						"from": "00:00:01,230",
+						"to": "00:00:01,340"
+					},
+					"offsets": {
+						"from": 1230,
+						"to": 1340
+					},
+					"id": 497,
+					"p": 0.418101,
+					"t_dtw": -1
+				},
+				{
+					"text": "av",
+					"timestamps": {
+						"from": "00:00:01,340",
+						"to": "00:00:01,560"
+					},
+					"offsets": {
+						"from": 1340,
+						"to": 1560
+					},
+					"id": 706,
+					"p": 0.999786,
+					"t_dtw": -1
+				},
+				{
+					"text": "id",
+					"timestamps": {
+						"from": "00:00:01,560",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1560,
+						"to": 1760
+					},
+					"id": 327,
+					"p": 0.999989,
+					"t_dtw": -1
+				},
+				{
+					"text": " M",
+					"timestamps": {
+						"from": "00:00:01,800",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1800,
+						"to": 1890
+					},
+					"id": 376,
+					"p": 0.999905,
+					"t_dtw": -1
+				},
+				{
+					"text": "Q",
+					"timestamps": {
+						"from": "00:00:01,890",
+						"to": "00:00:01,960"
+					},
+					"offsets": {
+						"from": 1890,
+						"to": 1960
+					},
+					"id": 48,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,040",
+						"to": "00:00:02,040"
+					},
+					"offsets": {
+						"from": 2040,
+						"to": 2040
+					},
+					"id": 13,
+					"p": 0.935735,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_102]",
+					"timestamps": {
+						"from": "00:00:02,040",
+						"to": "00:00:02,040"
+					},
+					"offsets": {
+						"from": 2040,
+						"to": 2040
+					},
+					"id": 50467,
+					"p": 0.690163,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

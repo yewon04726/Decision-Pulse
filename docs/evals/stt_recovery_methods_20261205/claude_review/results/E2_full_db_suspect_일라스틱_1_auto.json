@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "auto",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,920"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1920
+			},
+			"text": " 뭐 그러면 엘라스틱 설치",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.793553,
+					"t_dtw": -1
+				},
+				{
+					"text": " 뭐",
+					"timestamps": {
+						"from": "00:00:00,260",
+						"to": "00:00:00,480"
+					},
+					"offsets": {
+						"from": 260,
+						"to": 480
+					},
+					"id": 7034,
+					"p": 0.200571,
+					"t_dtw": -1
+				},
+				{
+					"text": " 그러면",
+					"timestamps": {
+						"from": "00:00:00,480",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 480,
+						"to": 1900
+					},
+					"id": 16645,
+					"p": 0.723267,
+					"t_dtw": -1
+				},
+				{
+					"text": " 엘라",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 1900
+					},
+					"id": 2087,
+					"p": 0.235959,
+					"t_dtw": -1
+				},
+				{
+					"text": "스틱",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 1900
+					},
+					"id": 9605,
+					"p": 0.989255,
+					"t_dtw": -1
+				},
+				{
+					"text": " 설",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 1900
+					},
+					"id": 30630,
+					"p": 0.679688,
+					"t_dtw": -1
+				},
+				{
+					"text": "치",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 1900
+					},
+					"id": 8464,
+					"p": 0.719085,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_96]",
+					"timestamps": {
+						"from": "00:00:01,920",
+						"to": "00:00:01,920"
+					},
+					"offsets": {
+						"from": 1920,
+						"to": 1920
+					},
+					"id": 50461,
+					"p": 0.538901,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

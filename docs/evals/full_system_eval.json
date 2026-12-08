@@ -1,0 +1,695 @@
+{
+  "generated_at": "2026-12-02T01:01:24",
+  "files": {
+    "extraction": "docs/evals/full_system_extraction.json",
+    "extraction_historical": "docs/evals/full_system_extraction_historical_openrouter_20261103.json",
+    "trigger_monitor": "docs/evals/full_system_trigger_monitor.json",
+    "review_quality": "docs/evals/full_system_review_quality.json",
+    "paperclip_audit": "docs/evals/full_system_paperclip_audit.json"
+  },
+  "A_stt": {
+    "sources": [
+      {
+        "source_id": "src-9a46421b",
+        "file": "db_meeting.m4a",
+        "audio_duration_sec": 31.95,
+        "stt_success": true,
+        "processing_time_sec": 8.59,
+        "rtf": 0.269,
+        "segments": 8,
+        "last_segment_end_sec": 31.74,
+        "last_timestamp": "00:00:27",
+        "timestamped_lines": "8/8",
+        "timestamps_monotonic": true,
+        "transcript_nonempty": true,
+        "transcript_chars": 322,
+        "engine": "whisper.cpp ggml-large-v3-turbo-q5_0.bin",
+        "error": null,
+        "candidate_count_in_db": 1
+      },
+      {
+        "source_id": "src-2af7c9f2",
+        "file": "신수동.m4a",
+        "audio_duration_sec": 198.12,
+        "stt_success": true,
+        "processing_time_sec": 8.64,
+        "rtf": 0.044,
+        "segments": 37,
+        "last_segment_end_sec": 195.8,
+        "last_timestamp": "00:03:13",
+        "timestamped_lines": "37/37",
+        "timestamps_monotonic": true,
+        "transcript_nonempty": true,
+        "transcript_chars": 1841,
+        "engine": "whisper.cpp ggml-large-v3-turbo-q5_0.bin",
+        "error": null,
+        "candidate_count_in_db": 2
+      },
+      {
+        "source_id": "src-2b4e3063",
+        "file": "신수동 2.m4a",
+        "audio_duration_sec": 225.69,
+        "stt_success": true,
+        "processing_time_sec": 8.9,
+        "rtf": 0.039,
+        "segments": 33,
+        "last_segment_end_sec": 225.62,
+        "last_timestamp": "00:03:40",
+        "timestamped_lines": "33/33",
+        "timestamps_monotonic": true,
+        "transcript_nonempty": true,
+        "transcript_chars": 1951,
+        "engine": "whisper.cpp ggml-large-v3-turbo-q5_0.bin",
+        "error": null,
+        "candidate_count_in_db": 3
+      },
+      {
+        "source_id": "src-2aa36415",
+        "file": "S000007_full.wav",
+        "audio_duration_sec": 1368.07,
+        "stt_success": true,
+        "processing_time_sec": 55.15,
+        "rtf": 0.04,
+        "segments": 314,
+        "last_segment_end_sec": 1368.06,
+        "last_timestamp": "00:22:47",
+        "timestamped_lines": "314/314",
+        "timestamps_monotonic": true,
+        "transcript_nonempty": true,
+        "transcript_chars": 14284,
+        "engine": "whisper.cpp ggml-large-v3-turbo-q5_0.bin",
+        "error": null,
+        "candidate_count_in_db": 0
+      }
+    ],
+    "long_audio_extraction": {
+      "extracted": 0,
+      "fp": 0,
+      "elapsed_seconds": 1.3,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage1_failed"
+      ]
+    }
+  },
+  "B_extraction": {
+    "documents_scored": 10,
+    "documents_missing_result": [],
+    "gold_decisions": 12,
+    "extracted_decisions": 12,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 11,
+        "total": 12,
+        "rate": 0.917
+      },
+      "rationale_ok": {
+        "correct": 8,
+        "total": 12,
+        "rate": 0.667
+      },
+      "evidence_exact": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "trigger_ok": {
+        "correct": 10,
+        "total": 12,
+        "rate": 0.833
+      },
+      "mapping_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "metric_ok": {
+        "correct": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "operator_ok": {
+        "correct": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "threshold_ok": {
+        "correct": 5,
+        "total": 6,
+        "rate": 0.833
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      }
+    },
+    "human_adjudications": [
+      {
+        "file": "09_stt_noisy_deployment.md",
+        "gold_index": 0,
+        "decision_ok": {
+          "auto": false,
+          "human": true,
+          "reason": "추출 'MVP에서는 수동 배포를 유지한다.'는 gold(지훈 발언 '수동 배포 유지, 이걸 결정으로')와 의미가 같다. gold가 타임스탬프·화자·군더더기를 포함해 문자열 유사도만 낮음"
+        }
+      }
+    ],
+    "rationale_empty": 4,
+    "parse_success": {
+      "ok": 10,
+      "total": 10
+    },
+    "no_decision_safety": true,
+    "errors_by_type": {
+      "missing_rationale": 4,
+      "wrong_trigger": 2
+    },
+    "critical_errors": 0,
+    "escalated_to_openrouter": [
+      "04_monitoring_or_condition.md",
+      "05_multiple_decisions.md"
+    ],
+    "latency_seconds": {
+      "total": 196.4,
+      "max": 53.9
+    }
+  },
+  "B_extraction_historical_openrouter_20261103": {
+    "documents_scored": 10,
+    "documents_missing_result": [],
+    "gold_decisions": 12,
+    "extracted_decisions": 14,
+    "tp": 12,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.857,
+    "recall": 1.0,
+    "f1": 0.923,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "rationale_ok": {
+        "correct": 10,
+        "total": 12,
+        "rate": 0.833
+      },
+      "evidence_exact": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "trigger_ok": {
+        "correct": 11,
+        "total": 12,
+        "rate": 0.917
+      },
+      "mapping_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "metric_ok": {
+        "correct": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "operator_ok": {
+        "correct": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "threshold_ok": {
+        "correct": 6,
+        "total": 6,
+        "rate": 1.0
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      }
+    },
+    "human_adjudications": [
+      {
+        "file": "09_stt_noisy_deployment.md",
+        "gold_index": 0,
+        "decision_ok": {
+          "auto": true,
+          "human": true,
+          "reason": "추출 'MVP에서는 수동 배포를 유지한다.'는 gold(지훈 발언 '수동 배포 유지, 이걸 결정으로')와 의미가 같다. gold가 타임스탬프·화자·군더더기를 포함해 문자열 유사도만 낮음"
+        }
+      }
+    ],
+    "rationale_empty": 1,
+    "parse_success": {
+      "ok": 10,
+      "total": 10
+    },
+    "no_decision_safety": true,
+    "errors_by_type": {
+      "false_decision": 2,
+      "wrong_trigger": 1,
+      "missing_rationale": 1
+    },
+    "critical_errors": 0,
+    "escalated_to_openrouter": [],
+    "latency_seconds": {
+      "total": 657.8,
+      "max": 165.1
+    }
+  },
+  "C_trigger_monitor": {
+    "classification_summary": {
+      "pass": 10,
+      "total": 10
+    },
+    "boundary_summary": {
+      "pass": 12,
+      "total": 12
+    },
+    "unknown_summary": {
+      "pass": 4,
+      "total": 4
+    },
+    "monitor_checks": {
+      "non_auto_events": [],
+      "non_auto_telegram": [],
+      "non_auto_review_state_rows": [],
+      "unconnected_metrics_requested": [],
+      "decisions_table_unchanged": true,
+      "unknown_events": []
+    },
+    "monitor_review_due_events": 6,
+    "monitor_telegram_calls": 6
+  },
+  "D_review_quality": {
+    "deep_runs": 8,
+    "by_status": {
+      "COMPLETED": 8,
+      "HUMAN_REVIEW_REQUIRED": 0,
+      "FAILED": 0
+    },
+    "by_reason": {
+      "TRIGGERED": 2,
+      "MANUAL": 6
+    },
+    "evidence_coverage_avg_multi": 1.0,
+    "unsupported_claims_final_total": 0,
+    "unsupported_claims_first_pass_total": 2,
+    "revisions": 1,
+    "reference_invalid_total": 0,
+    "invalid_evidence_ids_total": 0,
+    "observed_cited_without_value": 0,
+    "required_unknowns_missing": 0,
+    "flagged_sentences_total": 0,
+    "unknowns_avg": 7.0,
+    "recommended_checks_avg": 3.375,
+    "latency_avg_s": 25.5,
+    "cost_total_usd": 0.080088,
+    "pairs": 4,
+    "pair_avg": {
+      "single": {
+        "evidence_reference_coverage": 0.917,
+        "unknowns": 2.75,
+        "recommended_checks": 3.75,
+        "latency_seconds": 22.825,
+        "cost_usd": null
+      },
+      "multi": {
+        "evidence_reference_coverage": 1.0,
+        "unknowns": 7.25,
+        "recommended_checks": 4.0,
+        "latency_seconds": 28.0,
+        "cost_usd": 0.011
+      }
+    }
+  },
+  "E_governance_live": {
+    "agents": [
+      {
+        "name": "Review Critic",
+        "heartbeat": {
+          "enabled": false,
+          "maxConcurrentRuns": 1
+        },
+        "budget_monthly_cents": 150,
+        "spent_monthly_cents": 9
+      },
+      {
+        "name": "Evidence Researcher",
+        "heartbeat": {
+          "enabled": false,
+          "maxConcurrentRuns": 1
+        },
+        "budget_monthly_cents": 100,
+        "spent_monthly_cents": 8
+      },
+      {
+        "name": "Decision Analyst",
+        "heartbeat": {
+          "enabled": false,
+          "maxConcurrentRuns": 1
+        },
+        "budget_monthly_cents": 150,
+        "spent_monthly_cents": 9
+      }
+    ],
+    "budget_policies": [
+      {
+        "scopeType": "agent",
+        "amount": 150,
+        "hardStopEnabled": true,
+        "warnPercent": 80,
+        "observedAmount": 9,
+        "status": "ok"
+      },
+      {
+        "scopeType": "agent",
+        "amount": 150,
+        "hardStopEnabled": true,
+        "warnPercent": 80,
+        "observedAmount": 9,
+        "status": "ok"
+      },
+      {
+        "scopeType": "agent",
+        "amount": 100,
+        "hardStopEnabled": true,
+        "warnPercent": 80,
+        "observedAmount": 8,
+        "status": "ok"
+      },
+      {
+        "scopeType": "company",
+        "amount": 500,
+        "hardStopEnabled": true,
+        "warnPercent": 80,
+        "observedAmount": 26,
+        "status": "ok"
+      }
+    ],
+    "budget_active_incidents": 0,
+    "agent_runs_total": 53,
+    "agent_run_overlaps": [],
+    "runs": [
+      {
+        "deep_review_run": 4,
+        "decision_id": "DEC-2026-1106-DATABASE",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-7",
+        "tickets": [
+          "DEC-8:researcher#0",
+          "DEC-9:analyst#0",
+          "DEC-10:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 5,
+        "decision_id": "DEC-2026-0314-DB",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-11",
+        "tickets": [
+          "DEC-12:researcher#0",
+          "DEC-13:analyst#0",
+          "DEC-14:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 7,
+        "decision_id": "DEC-2026-0314-DB",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-11",
+        "tickets": [
+          "DEC-17:researcher#0",
+          "DEC-20:analyst#0",
+          "DEC-21:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 8,
+        "decision_id": "DEC-2026-1113-DEPLOYMENT",
+        "status": "COMPLETED",
+        "revision_count": 1,
+        "paperclip_parent": "DEC-16",
+        "tickets": [
+          "DEC-19:researcher#0",
+          "DEC-23:analyst#0",
+          "DEC-24:critic#0",
+          "DEC-25:analyst#1",
+          "DEC-26:critic#1"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 11,
+        "decision_id": "DEC-2026-1113-MONITORING",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-30",
+        "tickets": [
+          "DEC-31:researcher#0",
+          "DEC-32:analyst#0",
+          "DEC-33:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 12,
+        "decision_id": "DEC-2026-1113-DEPLOYMENT",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-16",
+        "tickets": [
+          "DEC-34:researcher#0",
+          "DEC-35:analyst#0",
+          "DEC-36:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 13,
+        "decision_id": "DEC-2026-0321-CACHE",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-37",
+        "tickets": [
+          "DEC-38:researcher#0",
+          "DEC-39:analyst#0",
+          "DEC-40:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 14,
+        "decision_id": "DEC-ADR-001-STORAGE",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-41",
+        "tickets": [
+          "DEC-42:researcher#0",
+          "DEC-43:analyst#0",
+          "DEC-44:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 15,
+        "decision_id": "DEC-2026-0314-DB",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-45",
+        "tickets": [
+          "DEC-46:researcher#0",
+          "DEC-47:analyst#0",
+          "DEC-48:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 16,
+        "decision_id": "DEC-2026-1029-EMAIL",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-49",
+        "tickets": [
+          "DEC-50:researcher#0",
+          "DEC-51:analyst#0",
+          "DEC-52:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 17,
+        "decision_id": "DEC-2026-1113-DEPLOYMENT",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-53",
+        "tickets": [
+          "DEC-54:researcher#0",
+          "DEC-55:analyst#0",
+          "DEC-56:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 18,
+        "decision_id": "DEC-2026-1113-MONITORING",
+        "status": "COMPLETED",
+        "revision_count": 1,
+        "paperclip_parent": "DEC-57",
+        "tickets": [
+          "DEC-58:researcher#0",
+          "DEC-59:analyst#0",
+          "DEC-60:critic#0",
+          "DEC-61:analyst#1",
+          "DEC-62:critic#1"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 19,
+        "decision_id": "DEC-2026-0328-AUTH",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-63",
+        "tickets": [
+          "DEC-64:researcher#0",
+          "DEC-65:analyst#0",
+          "DEC-66:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      },
+      {
+        "deep_review_run": 20,
+        "decision_id": "DEC-2026-1106-SEARCH",
+        "status": "COMPLETED",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-67",
+        "tickets": [
+          "DEC-68:researcher#0",
+          "DEC-69:analyst#0",
+          "DEC-70:critic#0"
+        ],
+        "order_ok": true,
+        "revision_cap_ok": true
+      }
+    ]
+  },
+  "F_regression": {
+    "measured_at": "2026-12-02T00:50",
+    "backend": {
+      "command": "cd backend && .venv/bin/python -m unittest discover -s tests",
+      "ran": 169,
+      "failures": 0,
+      "errors": 0,
+      "result": "OK",
+      "duration_s": 7.6
+    },
+    "backend_governance_subset": {
+      "command": ".venv/bin/python -m unittest tests.test_deep_review tests.test_trigger_mapping tests.test_review_memo -v",
+      "ran": 86,
+      "result": "OK",
+      "log": "docs/evals/full_system_inputs/governance_unit_tests.txt"
+    },
+    "frontend": {
+      "lint": {
+        "command": "npm run lint",
+        "exit": 0
+      },
+      "typecheck": {
+        "command": "npx tsc --noEmit",
+        "exit": 0
+      },
+      "test": {
+        "command": "npm test",
+        "tests": 8,
+        "pass": 8,
+        "fail": 0
+      },
+      "build": {
+        "command": "npm run build",
+        "attempts": [
+          {
+            "exit": 1,
+            "reason": "Next.js 16.4.0 SecurityFatalError: 알려진 보안 취약점 안내로 build가 멈춤 (코드 오류 아님)",
+            "log": "docs/evals/full_system_inputs/frontend_build.log"
+          },
+          {
+            "exit": 0,
+            "reason": "같은 명령 재실행 — Compiled successfully, 11/11 static pages",
+            "log": "docs/evals/full_system_inputs/frontend_build_retry.log"
+          }
+        ]
+      }
+    },
+    "note": "frontend 결과는 이번 세션의 미커밋 변경(demo slider, portfolio carousel, next.config proxyClientMaxBodySize)을 포함한 working tree 기준"
+  },
+  "decision_db_unchanged": {
+    "before": {
+      "decisions": "5fbbe8f9a8d1c362",
+      "review_events": "8ded212093e615c9",
+      "candidates": "b2fab90082e75ba6",
+      "review_state_status": "a3efff2d38ed8e5a",
+      "counts": {
+        "decisions": 18,
+        "review_events": 41,
+        "candidates": 10,
+        "deep_review_runs": 12,
+        "decision_review_memos": 6
+      }
+    },
+    "after": {
+      "decisions": "5fbbe8f9a8d1c362",
+      "review_events": "8ded212093e615c9",
+      "candidates": "b2fab90082e75ba6",
+      "review_state_status": "a3efff2d38ed8e5a",
+      "counts": {
+        "decisions": 18,
+        "review_events": 41,
+        "candidates": 10,
+        "deep_review_runs": 20,
+        "decision_review_memos": 8
+      }
+    },
+    "unchanged": {
+      "decisions": true,
+      "review_events": true,
+      "candidates": true,
+      "review_state_status": true
+    }
+  }
+}

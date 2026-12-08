@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,260"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1260
+			},
+			"text": " I'm going to use the GitHub",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,050"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 50
+					},
+					"id": 286,
+					"p": 0.579153,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,050",
+						"to": "00:00:00,070"
+					},
+					"offsets": {
+						"from": 50,
+						"to": 70
+					},
+					"id": 478,
+					"p": 0.999367,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 440
+					},
+					"id": 516,
+					"p": 0.985658,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,480"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 480
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " use",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,610"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 610
+					},
+					"id": 764,
+					"p": 0.716193,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:00,890"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 890
+					},
+					"id": 264,
+					"p": 0.537087,
+					"t_dtw": -1
+				},
+				{
+					"text": " GitHub",
+					"timestamps": {
+						"from": "00:00:00,890",
+						"to": "00:00:01,240"
+					},
+					"offsets": {
+						"from": 890,
+						"to": 1240
+					},
+					"id": 23331,
+					"p": 0.998045,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_63]",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1260
+					},
+					"id": 50428,
+					"p": 0.728556,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -72,7 +72,7 @@ export function Section({
 export function Field({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <dt className="eyebrow text-[10px]">{label}</dt>
+      <dt className="eyebrow text-[14px]">{label}</dt>
       <dd className="mt-1.5 text-sm text-ink">{children}</dd>
     </div>
   );

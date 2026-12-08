@@ -1,0 +1,67 @@
+{
+  "audio_manifest.json": {
+    "successful_runs": 22,
+    "seconds": 57.952,
+    "db_changed_tables": [
+      "decision_review_state"
+    ],
+    "tracked_files_unchanged": true,
+    "schema": 8
+  },
+  "phase2_manifest.json": {
+    "successful_runs": 7,
+    "seconds": 15.291,
+    "db_changed_tables": [
+      "decision_review_state"
+    ],
+    "tracked_files_unchanged": true,
+    "schema": 8
+  },
+  "syntax_and_json_valid": true,
+  "raw_transcript_hashes_preserved": true,
+  "all_proposals_unapproved": true,
+  "phase2_term_observations": {
+    "gha1_G_beam8.txt": {
+      "PostgreSQL": 0,
+      "프로그레스 SQL": 0,
+      "기터브 액션": 1,
+      "GitHub Action": 0
+    },
+    "gha1_H_loudnorm.txt": {
+      "PostgreSQL": 0,
+      "프로그레스 SQL": 0,
+      "기터브 액션": 1,
+      "GitHub Action": 0
+    },
+    "gha1_I_slow.txt": {
+      "PostgreSQL": 0,
+      "프로그레스 SQL": 0,
+      "기터브 액션": 1,
+      "GitHub Action": 0
+    },
+    "pg_F_wide.txt": {
+      "PostgreSQL": 2,
+      "프로그레스 SQL": 2,
+      "기터브 액션": 0,
+      "GitHub Action": 0
+    },
+    "pg_G_beam8.txt": {
+      "PostgreSQL": 0,
+      "프로그레스 SQL": 2,
+      "기터브 액션": 0,
+      "GitHub Action": 0
+    },
+    "pg_H_loudnorm.txt": {
+      "PostgreSQL": 0,
+      "프로그레스 SQL": 2,
+      "기터브 액션": 0,
+      "GitHub Action": 0
+    },
+    "pg_I_slow.txt": {
+      "PostgreSQL": 0,
+      "프로그레스 SQL": 2,
+      "기터브 액션": 0,
+      "GitHub Action": 0
+    }
+  }
+}

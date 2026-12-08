@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "auto",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1640
+			},
+			"text": " 지금 굳이 프로그레스 키워드",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.639805,
+					"t_dtw": -1
+				},
+				{
+					"text": " 지금",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 540
+					},
+					"id": 7356,
+					"p": 0.954444,
+					"t_dtw": -1
+				},
+				{
+					"text": " 굳",
+					"timestamps": {
+						"from": "00:00:00,540",
+						"to": "00:00:01,350"
+					},
+					"offsets": {
+						"from": 540,
+						"to": 1350
+					},
+					"id": 4946,
+					"p": 0.960381,
+					"t_dtw": -1
+				},
+				{
+					"text": "이",
+					"timestamps": {
+						"from": "00:00:01,350",
+						"to": "00:00:01,610"
+					},
+					"offsets": {
+						"from": 1350,
+						"to": 1610
+					},
+					"id": 1129,
+					"p": 0.999519,
+					"t_dtw": -1
+				},
+				{
+					"text": " 프로",
+					"timestamps": {
+						"from": "00:00:01,610",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1610,
+						"to": 1630
+					},
+					"id": 27758,
+					"p": 0.930393,
+					"t_dtw": -1
+				},
+				{
+					"text": "그레",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 10557,
+					"p": 0.896239,
+					"t_dtw": -1
+				},
+				{
+					"text": "스",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 7785,
+					"p": 0.980604,
+					"t_dtw": -1
+				},
+				{
+					"text": " 키",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 31855,
+					"p": 0.183258,
+					"t_dtw": -1
+				},
+				{
+					"text": "워드",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 3860,
+					"p": 0.645658,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_82]",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 50447,
+					"p": 0.278508,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

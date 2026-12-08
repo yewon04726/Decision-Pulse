@@ -1,0 +1,115 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,960"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1960
+			},
+			"text": " PostgreSQL",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.521243,
+					"t_dtw": -1
+				},
+				{
+					"text": " Post",
+					"timestamps": {
+						"from": "00:00:00,010",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 10,
+						"to": 780
+					},
+					"id": 10223,
+					"p": 0.0963205,
+					"t_dtw": -1
+				},
+				{
+					"text": "gre",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:01,230"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 1230
+					},
+					"id": 33248,
+					"p": 0.861845,
+					"t_dtw": -1
+				},
+				{
+					"text": "SQL",
+					"timestamps": {
+						"from": "00:00:01,490",
+						"to": "00:00:01,940"
+					},
+					"offsets": {
+						"from": 1490,
+						"to": 1940
+					},
+					"id": 39934,
+					"p": 0.962356,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_98]",
+					"timestamps": {
+						"from": "00:00:01,960",
+						"to": "00:00:01,960"
+					},
+					"offsets": {
+						"from": 1960,
+						"to": 1960
+					},
+					"id": 50463,
+					"p": 0.627563,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

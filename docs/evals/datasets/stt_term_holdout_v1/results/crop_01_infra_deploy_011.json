@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1400
+			},
+			"text": " If you have 5 people over the top",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " If",
+					"timestamps": {
+						"from": "00:00:00,060",
+						"to": "00:00:00,100"
+					},
+					"offsets": {
+						"from": 60,
+						"to": 100
+					},
+					"id": 759,
+					"p": 0.927624,
+					"t_dtw": -1
+				},
+				{
+					"text": " you",
+					"timestamps": {
+						"from": "00:00:00,100",
+						"to": "00:00:00,250"
+					},
+					"offsets": {
+						"from": 100,
+						"to": 250
+					},
+					"id": 291,
+					"p": 0.984357,
+					"t_dtw": -1
+				},
+				{
+					"text": " have",
+					"timestamps": {
+						"from": "00:00:00,250",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 250,
+						"to": 440
+					},
+					"id": 362,
+					"p": 0.888435,
+					"t_dtw": -1
+				},
+				{
+					"text": " 5",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,560"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 560
+					},
+					"id": 1025,
+					"p": 0.879221,
+					"t_dtw": -1
+				},
+				{
+					"text": " people",
+					"timestamps": {
+						"from": "00:00:00,660",
+						"to": "00:00:00,880"
+					},
+					"offsets": {
+						"from": 660,
+						"to": 880
+					},
+					"id": 561,
+					"p": 0.346062,
+					"t_dtw": -1
+				},
+				{
+					"text": " over",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 1070
+					},
+					"id": 670,
+					"p": 0.978327,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:01,070",
+						"to": "00:00:01,220"
+					},
+					"offsets": {
+						"from": 1070,
+						"to": 1220
+					},
+					"id": 264,
+					"p": 0.935947,
+					"t_dtw": -1
+				},
+				{
+					"text": " top",
+					"timestamps": {
+						"from": "00:00:01,220",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 1220,
+						"to": 1320
+					},
+					"id": 1192,
+					"p": 0.629041,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_70]",
+					"timestamps": {
+						"from": "00:00:01,400",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1400,
+						"to": 1400
+					},
+					"id": 50435,
+					"p": 0.892998,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -76,10 +76,10 @@ export function DemoControlCenter({ initial }: { initial: DemoState }) {
         <div className="min-w-0">
           <div className="eyebrow mb-3 flex items-center gap-2">
             Demo
-            <span className="rounded border border-line-strong px-1 py-px text-[9px] tracking-[0.08em]">DEV · Presentation only</span>
+            <span className="rounded border border-line-strong px-1 py-px text-[13px] tracking-[0.08em]">DEV · Presentation only</span>
           </div>
           <h1 className="text-[34px] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-[44px]">Demo Control Center</h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
+          <p className="mt-3 max-w-2xl text-[18.5px] leading-relaxed text-muted">
             Simulate external system state and trigger real Decision review workflows.
             <br />
             실제 Review Monitor가 읽는 외부 상태값만 바꿉니다. Decision 상태와 알림은 기존 시스템이 판정합니다.
@@ -155,7 +155,7 @@ export function DemoControlCenter({ initial }: { initial: DemoState }) {
             return (
               <li key={s.id} className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-8">
                 <div className="min-w-0 flex-1">
-                  <div className="text-[15px] font-medium">{s.title}</div>
+                  <div className="text-[16.5px] font-medium">{s.title}</div>
                   <div className="mt-1 font-mono text-xs text-muted">
                     {s.metric} {formatDemoValue(current)} → {formatDemoValue(s.value, s.unit)}
                   </div>
@@ -176,7 +176,7 @@ export function DemoControlCenter({ initial }: { initial: DemoState }) {
           })}
           <li className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-8">
             <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-medium">Reset all</div>
+              <div className="text-[16.5px] font-medium">Reset all</div>
               <div className="mt-1 font-mono text-xs text-muted">
                 {state.metrics
                   .filter((m) => m.baseline !== null)
@@ -226,7 +226,7 @@ function ActivityFeedback({
           ) : (
             <ul className="mt-2 space-y-1">
               {activity.changes.map((c) => (
-                <li key={c.metric} className="text-[15px]">
+                <li key={c.metric} className="text-[18.5px]">
                   <span className="font-mono text-sm text-muted">{c.metric}</span>{" "}
                   <span className="font-semibold tabular-nums">
                     {formatDemoValue(c.before)} → {formatDemoValue(c.after, c.unit)}

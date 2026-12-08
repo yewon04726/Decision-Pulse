@@ -17,7 +17,9 @@ __pycache__/
 *.db-journal
 *.db-wal
 *.db-shm
-backend/data/
+backend/data/*
+# 기본 기술 용어 사전은 코드와 함께 배포한다
+!backend/data/default_terms.json
 backend/results/
 
 # web
@@ -34,3 +36,7 @@ skills-lock.json
 paperclip/node_modules/
 paperclip/data/
 paperclip/org.json
+
+# STT 평가 녹음·변환 음성 (본인 목소리. 공개 저장소에 올리지 않는다 — 체크섬·대본·결과 텍스트만 올린다)
+docs/evals/**/*.m4a
+docs/evals/**/*.wav

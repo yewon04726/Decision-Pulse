@@ -30,11 +30,11 @@ export function DecisionRow({ decision }: { decision: DecisionView }) {
         <p className="mt-1 line-clamp-2 text-sm text-muted">{decision.decision}</p>
       </div>
       <div className="min-w-0">
-        <div className="eyebrow text-[10px]">Reason</div>
+        <div className="eyebrow text-[14px]">Reason</div>
         <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-ink-2">{decision.rationale}</p>
       </div>
       <div className="min-w-0">
-        <div className="eyebrow text-[10px]">Review trigger</div>
+        <div className="eyebrow text-[14px]">Review trigger</div>
         <div className="mt-1.5">
           {decision.review_trigger ? (
             <ReviewTriggerView trigger={decision.review_trigger} evaluation={evaluation} status={decision.trigger_status} size="sm" />
@@ -42,7 +42,7 @@ export function DecisionRow({ decision }: { decision: DecisionView }) {
             <span className="text-sm text-faint">없음 (영구 결정)</span>
           )}
         </div>
-        <div className="mt-2 font-mono text-[10.5px] text-faint">{decision.id}</div>
+        <div className="mt-2 font-mono text-[14px] text-faint">{decision.id}</div>
       </div>
       <span aria-hidden className="hidden pt-6 text-faint transition-transform duration-200 group-hover:translate-x-0.5 md:block">
         →

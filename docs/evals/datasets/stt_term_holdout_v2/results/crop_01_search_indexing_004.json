@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 980
+			},
+			"text": " The answer is the answer.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 120
+					},
+					"id": 440,
+					"p": 0.806496,
+					"t_dtw": -1
+				},
+				{
+					"text": " answer",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,370"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 370
+					},
+					"id": 1867,
+					"p": 0.997196,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:00,370",
+						"to": "00:00:00,450"
+					},
+					"offsets": {
+						"from": 370,
+						"to": 450
+					},
+					"id": 307,
+					"p": 0.999977,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,450",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 450,
+						"to": 540
+					},
+					"id": 264,
+					"p": 0.955398,
+					"t_dtw": -1
+				},
+				{
+					"text": " answer",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,820"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 820
+					},
+					"id": 1867,
+					"p": 0.999275,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,820",
+						"to": "00:00:00,920"
+					},
+					"offsets": {
+						"from": 820,
+						"to": 920
+					},
+					"id": 13,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_49]",
+					"timestamps": {
+						"from": "00:00:00,980",
+						"to": "00:00:00,980"
+					},
+					"offsets": {
+						"from": 980,
+						"to": 980
+					},
+					"id": 50414,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

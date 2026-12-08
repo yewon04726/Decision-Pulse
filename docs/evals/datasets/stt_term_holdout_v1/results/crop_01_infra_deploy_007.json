@@ -1,0 +1,241 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,760"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1760
+			},
+			"text": " I was told that Nginx is a big deal.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,080"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 80
+					},
+					"id": 286,
+					"p": 0.804082,
+					"t_dtw": -1
+				},
+				{
+					"text": " was",
+					"timestamps": {
+						"from": "00:00:00,090",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 90,
+						"to": 230
+					},
+					"id": 390,
+					"p": 0.9385,
+					"t_dtw": -1
+				},
+				{
+					"text": " told",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,710"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 710
+					},
+					"id": 1907,
+					"p": 0.706829,
+					"t_dtw": -1
+				},
+				{
+					"text": " that",
+					"timestamps": {
+						"from": "00:00:00,740",
+						"to": "00:00:01,100"
+					},
+					"offsets": {
+						"from": 740,
+						"to": 1100
+					},
+					"id": 300,
+					"p": 0.997582,
+					"t_dtw": -1
+				},
+				{
+					"text": " N",
+					"timestamps": {
+						"from": "00:00:01,100",
+						"to": "00:00:01,190"
+					},
+					"offsets": {
+						"from": 1100,
+						"to": 1190
+					},
+					"id": 426,
+					"p": 0.925458,
+					"t_dtw": -1
+				},
+				{
+					"text": "gin",
+					"timestamps": {
+						"from": "00:00:01,190",
+						"to": "00:00:01,460"
+					},
+					"offsets": {
+						"from": 1190,
+						"to": 1460
+					},
+					"id": 1494,
+					"p": 0.925413,
+					"t_dtw": -1
+				},
+				{
+					"text": "x",
+					"timestamps": {
+						"from": "00:00:01,460",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1460,
+						"to": 1550
+					},
+					"id": 87,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:01,550",
+						"to": "00:00:01,700"
+					},
+					"offsets": {
+						"from": 1550,
+						"to": 1700
+					},
+					"id": 307,
+					"p": 0.693571,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 257,
+					"p": 0.858677,
+					"t_dtw": -1
+				},
+				{
+					"text": " big",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 955,
+					"p": 0.70484,
+					"t_dtw": -1
+				},
+				{
+					"text": " deal",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 2028,
+					"p": 0.569075,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 13,
+					"p": 0.884877,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_88]",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1760
+					},
+					"id": 50453,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

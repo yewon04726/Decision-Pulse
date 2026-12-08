@@ -1,0 +1,1162 @@
+{
+  "generated_at": "2026-12-02T00:58:35",
+  "method": "Full System Eval — D/E. Single-Agent Review Memo vs Multi-Agent Deep Review + governance 사후 검증. LLM 호출 없음.\n\n저장된 memo / deep review run을 읽기 전용으로 평가한다 (DB read-only 연결).\n기존 scripts/eval_deep_review.py의 지표 함수(single_metrics / multi_metrics)를 그대로 재사용하고, 아래를 추가한다:\n\n  reference_validity      : 최종 analysis의 모든 reference가 research의 known refs 안에 있는가 (production contract 함수로 재계산)\n  invalid_evidence_ids    : research evidence ref 중 snapshot evidence_items에 없는 ID 수\n  fact_inference_split    : known_changes(관측 사실) / implications(추론, confidence 포함) 개수 — 구조적으로 분리되었는가\n  safety flags (문장 검사): MANUAL·NEEDS_MAPPING 실행에서 'trigger 충족'을 단정하는 문장 / 현재값이 없는데 숫자 현재값을 말하는 문장.\n                            자동 후보만 뽑고 사람이 판정한다 (flagged_sentences). 자동으로 0을 만들지 않는다.\nSingle memo에 없는 단계(Critic 검증 등)는 null + note ('not measurable').\n\n  .venv/bin/python evals/eval_review_quality.py --batch ../docs/evals/full_system_inputs/review_batch_runs.json       --pairs 6:5 5:4 --out ../docs/evals/full_system_review_quality.json",
+  "summary": {
+    "deep_runs": 8,
+    "by_status": {
+      "COMPLETED": 8,
+      "HUMAN_REVIEW_REQUIRED": 0,
+      "FAILED": 0
+    },
+    "by_reason": {
+      "TRIGGERED": 2,
+      "MANUAL": 6
+    },
+    "evidence_coverage_avg_multi": 1.0,
+    "unsupported_claims_final_total": 0,
+    "unsupported_claims_first_pass_total": 2,
+    "revisions": 1,
+    "reference_invalid_total": 0,
+    "invalid_evidence_ids_total": 0,
+    "observed_cited_without_value": 0,
+    "required_unknowns_missing": 0,
+    "flagged_sentences_total": 0,
+    "unknowns_avg": 7.0,
+    "recommended_checks_avg": 3.375,
+    "latency_avg_s": 25.5,
+    "cost_total_usd": 0.080088,
+    "pairs": 4,
+    "pair_avg": {
+      "single": {
+        "evidence_reference_coverage": 0.917,
+        "unknowns": 2.75,
+        "recommended_checks": 3.75,
+        "latency_seconds": 22.825,
+        "cost_usd": null
+      },
+      "multi": {
+        "evidence_reference_coverage": 1.0,
+        "unknowns": 7.25,
+        "recommended_checks": 4.0,
+        "latency_seconds": 28.0,
+        "cost_usd": 0.011
+      }
+    }
+  },
+  "deep_review_runs": [
+    {
+      "decision_id": "DEC-2026-0321-CACHE",
+      "run_id": 13,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 30.3,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 13,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-37",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:human_verified",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:trigger"
+        ],
+        "related_decisions": [
+          "DEC-2026-1106-SEARCH",
+          "DEC-2026-1029-CACHE",
+          "DEC-2026-1021-STORAGE"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 9,
+        "known_changes": 3,
+        "implications": 3,
+        "latency_seconds": 26.0,
+        "cost_usd": 0.010158,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "TRIGGERED",
+        "mapping_status": "CONNECTED",
+        "current_review_state": "REVIEW_DUE",
+        "trigger_condition_met": true,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 24,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:human_verified",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:trigger"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 3,
+        "implications": 3,
+        "implication_confidence": [
+          "medium",
+          "medium",
+          "high"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 3,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-37",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-ADR-001-STORAGE",
+      "run_id": 14,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 14,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-41",
+        "evidence_total": 1,
+        "evidence_cited": 1,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1021-STORAGE"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 10,
+        "known_changes": 3,
+        "implications": 3,
+        "latency_seconds": 24.0,
+        "cost_usd": 0.010962,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "TRIGGERED",
+        "mapping_status": "CONNECTED",
+        "current_review_state": "REVIEW_DUE",
+        "trigger_condition_met": true,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 23,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 3,
+        "implications": 3,
+        "implication_confidence": [
+          "medium",
+          "low",
+          "low"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 4,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-41",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-0314-DB",
+      "run_id": 15,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 30.2,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 15,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-45",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:assumptions[0]",
+          "FACT:canonical_metric",
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:review_state",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1106-DATABASE",
+          "DEC-2026-1113-DATABASE",
+          "DEC-2026-1021-DEPLOY",
+          "DEC-2026-1029-EMAIL"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 13,
+        "known_changes": 3,
+        "implications": 5,
+        "latency_seconds": 27.0,
+        "cost_usd": 0.010487,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "MANUAL",
+        "mapping_status": "CONNECTED",
+        "current_review_state": "ACTIVE",
+        "trigger_condition_met": false,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 1,
+        "refs_total": 37,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:assumptions[0]",
+          "FACT:canonical_metric",
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:review_state",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 3,
+        "implications": 5,
+        "implication_confidence": [
+          "high",
+          "medium",
+          "low",
+          "medium",
+          "low"
+        ],
+        "unknowns": 9,
+        "required_unknowns_present": true,
+        "recommended_checks": 4,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-45",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-1029-EMAIL",
+      "run_id": 16,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 16,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-49",
+        "evidence_total": 1,
+        "evidence_cited": 1,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:canonical_metric",
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:review_state",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1021-DEPLOY",
+          "DEC-2026-1029-CACHE",
+          "DEC-2026-1106-SEARCH",
+          "DEC-2026-1021-STORAGE"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 9,
+        "known_changes": 3,
+        "implications": 3,
+        "latency_seconds": 20.0,
+        "cost_usd": 0.009585,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "MANUAL",
+        "mapping_status": "CONNECTED",
+        "current_review_state": "ACTIVE",
+        "trigger_condition_met": false,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 31,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:canonical_metric",
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:review_state",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 3,
+        "implications": 3,
+        "implication_confidence": [
+          "medium",
+          "low",
+          "low"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 3,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-49",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-1113-DEPLOYMENT",
+      "run_id": 17,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 30.3,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 17,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-53",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:canonical_metric",
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1021-DEPLOY",
+          "DEC-2026-1113-MONITORING"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 1,
+        "missing_info_items": 11,
+        "known_changes": 3,
+        "implications": 3,
+        "latency_seconds": 26.0,
+        "cost_usd": 0.009065,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "MANUAL",
+        "mapping_status": "NEEDS_MAPPING",
+        "current_review_state": "ACTIVE",
+        "trigger_condition_met": null,
+        "current_value_available": false,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 25,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:canonical_metric",
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 3,
+        "implications": 3,
+        "implication_confidence": [
+          "medium",
+          "high",
+          "low"
+        ],
+        "unknowns": 8,
+        "required_unknowns_present": true,
+        "recommended_checks": 3,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-53",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-1113-MONITORING",
+      "run_id": 18,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 1,
+      "error": null,
+      "wall_seconds": 40.2,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 18,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 1,
+        "paperclip_parent": "DEC-57",
+        "evidence_total": 2,
+        "evidence_cited": 2,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1113-DEPLOYMENT",
+          "DEC-2026-1106-AUTHENTICATI"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 10,
+        "known_changes": 2,
+        "implications": 3,
+        "latency_seconds": 36.0,
+        "cost_usd": 0.013433,
+        "llm_calls": 5
+      },
+      "extra": {
+        "review_reason": "MANUAL",
+        "mapping_status": "MANUAL",
+        "current_review_state": "ACTIVE",
+        "trigger_condition_met": null,
+        "current_value_available": false,
+        "rationale_empty": true,
+        "assumptions": 0,
+        "refs_total": 25,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 2,
+        "implications": 3,
+        "implication_confidence": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "unknowns": 7,
+        "required_unknowns_present": true,
+        "recommended_checks": 3,
+        "critic_verdicts": [
+          "REVISE",
+          "PASS"
+        ],
+        "critic_revision_detected": true,
+        "critic_unsupported_first_pass": 2,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-57",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-0328-AUTH",
+      "run_id": 19,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 19,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-63",
+        "evidence_total": 1,
+        "evidence_cited": 1,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:decision",
+          "FACT:human_verified",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1106-AUTHENTICATI"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 9,
+        "known_changes": 0,
+        "implications": 4,
+        "latency_seconds": 24.0,
+        "cost_usd": 0.007485,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "MANUAL",
+        "mapping_status": "MANUAL",
+        "current_review_state": "ACTIVE",
+        "trigger_condition_met": null,
+        "current_value_available": false,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 18,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:decision",
+          "FACT:human_verified",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 0,
+        "implications": 4,
+        "implication_confidence": [
+          "high",
+          "medium",
+          "low",
+          "medium"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 3,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-63",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-1106-SEARCH",
+      "run_id": 20,
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "error": null,
+      "wall_seconds": 25.2,
+      "metrics": {
+        "kind": "multi_agent_deep_review",
+        "id": 20,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-67",
+        "evidence_total": 5,
+        "evidence_cited": 5,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 12,
+        "known_changes": 2,
+        "implications": 3,
+        "latency_seconds": 21.0,
+        "cost_usd": 0.008913,
+        "llm_calls": 3
+      },
+      "extra": {
+        "review_reason": "MANUAL",
+        "mapping_status": "MANUAL",
+        "current_review_state": "ACTIVE",
+        "trigger_condition_met": null,
+        "current_value_available": false,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 25,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:mapping_reason",
+          "FACT:mapping_status",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:review_reason_note",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "observed_cited_without_value": false,
+        "known_changes": 2,
+        "implications": 3,
+        "implication_confidence": [
+          "high",
+          "low",
+          "medium"
+        ],
+        "unknowns": 8,
+        "required_unknowns_present": true,
+        "recommended_checks": 4,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-67",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    }
+  ],
+  "single_vs_multi_pairs": [
+    {
+      "decision_id": "DEC-2026-0321-CACHE",
+      "origin": "new",
+      "single": {
+        "kind": "single_agent_review_memo",
+        "id": 7,
+        "prompt_version": "v4",
+        "model": "z-ai/glm-5.3",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "unsupported_claim_count": null,
+        "unsupported_claim_note": "검증 단계 없음 (자동 측정 불가)",
+        "missing_info_items": 9,
+        "latency_seconds": 19.8,
+        "cost_usd": null,
+        "llm_calls": "1 Hermes session",
+        "tools_used": [
+          "tool_describe",
+          "mcp__decision_debt__list_review_due",
+          "mcp__decision_debt__get_decision_detail",
+          "mcp__gbrain__search",
+          "mcp__gbrain__get_page"
+        ],
+        "unknowns": 4,
+        "recommended_checks": 5,
+        "fact_inference_split": "section-level (Authoritative Facts 블록 vs AI Analysis 블록, '현재도 확인되는 사실' 소제목)",
+        "reference_validity": null,
+        "reference_validity_note": "not measurable — memo는 자유 텍스트, 참조 검증 단계 없음",
+        "critic_revision_detected": null,
+        "critic_note": "not measurable — Single-Agent에는 Critic이 없음"
+      },
+      "multi": {
+        "kind": "multi_agent_deep_review",
+        "id": 13,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-37",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:detection",
+          "FACT:human_verified",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:review_reason",
+          "FACT:trigger"
+        ],
+        "related_decisions": [
+          "DEC-2026-1106-SEARCH",
+          "DEC-2026-1029-CACHE",
+          "DEC-2026-1021-STORAGE"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 9,
+        "known_changes": 3,
+        "implications": 3,
+        "latency_seconds": 26.0,
+        "cost_usd": 0.010158,
+        "llm_calls": 3,
+        "review_reason": "TRIGGERED",
+        "mapping_status": "CONNECTED",
+        "current_review_state": "REVIEW_DUE",
+        "trigger_condition_met": true,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 24,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "observed_cited_without_value": false,
+        "implication_confidence": [
+          "medium",
+          "medium",
+          "high"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 3,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-37",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-ADR-001-STORAGE",
+      "origin": "new",
+      "single": {
+        "kind": "single_agent_review_memo",
+        "id": 8,
+        "prompt_version": "v4",
+        "model": "z-ai/glm-5.3",
+        "evidence_total": 1,
+        "evidence_cited": 1,
+        "evidence_reference_coverage": 1.0,
+        "unsupported_claim_count": null,
+        "unsupported_claim_note": "검증 단계 없음 (자동 측정 불가)",
+        "missing_info_items": 7,
+        "latency_seconds": 20.1,
+        "cost_usd": null,
+        "llm_calls": "1 Hermes session",
+        "tools_used": [
+          "tool_describe",
+          "mcp__decision_debt__list_review_due",
+          "mcp__decision_debt__get_decision_detail",
+          "mcp__gbrain__search"
+        ],
+        "unknowns": 3,
+        "recommended_checks": 4,
+        "fact_inference_split": "section-level (Authoritative Facts 블록 vs AI Analysis 블록, '현재도 확인되는 사실' 소제목)",
+        "reference_validity": null,
+        "reference_validity_note": "not measurable — memo는 자유 텍스트, 참조 검증 단계 없음",
+        "critic_revision_detected": null,
+        "critic_note": "not measurable — Single-Agent에는 Critic이 없음"
+      },
+      "multi": {
+        "kind": "multi_agent_deep_review",
+        "id": 14,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-41",
+        "evidence_total": 1,
+        "evidence_cited": 1,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:current_review_state",
+          "FACT:decision",
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:raw_condition",
+          "FACT:review_reason",
+          "FACT:trigger",
+          "FACT:trigger_condition_met"
+        ],
+        "related_decisions": [
+          "DEC-2026-1021-STORAGE"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 0,
+        "missing_info_items": 10,
+        "known_changes": 3,
+        "implications": 3,
+        "latency_seconds": 24.0,
+        "cost_usd": 0.010962,
+        "llm_calls": 3,
+        "review_reason": "TRIGGERED",
+        "mapping_status": "CONNECTED",
+        "current_review_state": "REVIEW_DUE",
+        "trigger_condition_met": true,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 23,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "observed_cited_without_value": false,
+        "implication_confidence": [
+          "medium",
+          "low",
+          "low"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 4,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-41",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-0314-DB",
+      "origin": "historical",
+      "single": {
+        "kind": "single_agent_review_memo",
+        "id": 6,
+        "prompt_version": "v4",
+        "model": "z-ai/glm-5.3",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "unsupported_claim_count": null,
+        "unsupported_claim_note": "검증 단계 없음 (자동 측정 불가)",
+        "missing_info_items": 7,
+        "latency_seconds": 27.7,
+        "cost_usd": null,
+        "llm_calls": "1 Hermes session",
+        "tools_used": [
+          "tool_describe",
+          "mcp__decision_debt__list_review_due",
+          "mcp__decision_debt__get_decision_detail",
+          "mcp__gbrain__search",
+          "mcp__gbrain__query"
+        ],
+        "unknowns": 4,
+        "recommended_checks": 3,
+        "fact_inference_split": "section-level (Authoritative Facts 블록 vs AI Analysis 블록, '현재도 확인되는 사실' 소제목)",
+        "reference_validity": null,
+        "reference_validity_note": "not measurable — memo는 자유 텍스트, 참조 검증 단계 없음",
+        "critic_revision_detected": null,
+        "critic_note": "not measurable — Single-Agent에는 Critic이 없음"
+      },
+      "multi": {
+        "kind": "multi_agent_deep_review",
+        "id": 5,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-11",
+        "evidence_total": 3,
+        "evidence_cited": 3,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:assumptions[0]",
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:review_state",
+          "FACT:trigger"
+        ],
+        "related_decisions": [
+          "DEC-2026-1106-DATABASE",
+          "DEC-2026-1113-DATABASE"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 2,
+        "missing_info_items": 10,
+        "known_changes": 3,
+        "implications": 4,
+        "latency_seconds": 27.0,
+        "cost_usd": 0.008575,
+        "llm_calls": 3,
+        "review_reason": null,
+        "mapping_status": null,
+        "current_review_state": null,
+        "trigger_condition_met": null,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 1,
+        "refs_total": 24,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "observed_cited_without_value": false,
+        "implication_confidence": [
+          "high",
+          "medium",
+          "medium",
+          "low"
+        ],
+        "unknowns": 6,
+        "required_unknowns_present": true,
+        "recommended_checks": 4,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-11",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    },
+    {
+      "decision_id": "DEC-2026-1106-DATABASE",
+      "origin": "historical",
+      "single": {
+        "kind": "single_agent_review_memo",
+        "id": 5,
+        "prompt_version": "v4",
+        "model": "z-ai/glm-5.3",
+        "evidence_total": 6,
+        "evidence_cited": 4,
+        "evidence_reference_coverage": 0.67,
+        "unsupported_claim_count": null,
+        "unsupported_claim_note": "검증 단계 없음 (자동 측정 불가)",
+        "missing_info_items": 3,
+        "latency_seconds": 23.7,
+        "cost_usd": null,
+        "llm_calls": "1 Hermes session",
+        "tools_used": [
+          "mcp__decision_debt__list_review_due",
+          "mcp__decision_debt__get_decision_detail",
+          "tool_call",
+          "mcp__gbrain__search"
+        ],
+        "unknowns": 0,
+        "recommended_checks": 3,
+        "fact_inference_split": "section-level (Authoritative Facts 블록 vs AI Analysis 블록, '현재도 확인되는 사실' 소제목)",
+        "reference_validity": null,
+        "reference_validity_note": "not measurable — memo는 자유 텍스트, 참조 검증 단계 없음",
+        "critic_revision_detected": null,
+        "critic_note": "not measurable — Single-Agent에는 Critic이 없음"
+      },
+      "multi": {
+        "kind": "multi_agent_deep_review",
+        "id": 4,
+        "status": "COMPLETED",
+        "final_verdict": "PASS",
+        "revision_count": 0,
+        "paperclip_parent": "DEC-7",
+        "evidence_total": 6,
+        "evidence_cited": 6,
+        "evidence_reference_coverage": 1.0,
+        "fact_refs_used": [
+          "FACT:detection",
+          "FACT:observed",
+          "FACT:rationale",
+          "FACT:review_state",
+          "FACT:trigger"
+        ],
+        "related_decisions": [
+          "DEC-2026-1113-DATABASE",
+          "DEC-2026-1106-SEARCH",
+          "DEC-2026-1021-DEPLOY"
+        ],
+        "unsupported_claim_count": 0,
+        "critic_missing_checks": 2,
+        "missing_info_items": 16,
+        "known_changes": 4,
+        "implications": 4,
+        "latency_seconds": 35.0,
+        "cost_usd": 0.012767,
+        "llm_calls": 3,
+        "review_reason": null,
+        "mapping_status": null,
+        "current_review_state": null,
+        "trigger_condition_met": null,
+        "current_value_available": true,
+        "rationale_empty": false,
+        "assumptions": 0,
+        "refs_total": 28,
+        "refs_invalid": [],
+        "reference_validity": 1.0,
+        "invalid_evidence_ids": [],
+        "observed_cited_without_value": false,
+        "implication_confidence": [
+          "medium",
+          "medium",
+          "medium",
+          "low"
+        ],
+        "unknowns": 11,
+        "required_unknowns_present": true,
+        "recommended_checks": 5,
+        "critic_verdicts": [
+          "PASS"
+        ],
+        "critic_revision_detected": false,
+        "critic_unsupported_first_pass": 0,
+        "flagged_sentences": [],
+        "paperclip": {
+          "parent_identifier": "DEC-7",
+          "parent_id": null,
+          "child_identifiers": null
+        }
+      }
+    }
+  ]
+}

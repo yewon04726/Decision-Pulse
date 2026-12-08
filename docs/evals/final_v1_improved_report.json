@@ -1,0 +1,1634 @@
+{
+  "generated_at": "2026-12-02T03:21:38",
+  "dataset": "../docs/evals/datasets/final_extraction_v1",
+  "results_dir": "results/extraction/auto-final-v1-improved-20261202/local-first",
+  "integrity": {
+    "checksums_file": "checksums.sha256",
+    "files": 45,
+    "mismatched_after_run": []
+  },
+  "overall": {
+    "documents_scored": 40,
+    "documents_missing_result": [],
+    "gold_decisions": 90,
+    "extracted_decisions": 114,
+    "tp": 83,
+    "fp": 31,
+    "fn": 7,
+    "precision": 0.728,
+    "recall": 0.922,
+    "f1": 0.814,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 75,
+        "total": 83,
+        "rate": 0.904
+      },
+      "rationale_ok": {
+        "correct": 35,
+        "total": 83,
+        "rate": 0.422
+      },
+      "evidence_exact": {
+        "correct": 81,
+        "total": 83,
+        "rate": 0.976
+      },
+      "trigger_ok": {
+        "correct": 70,
+        "total": 83,
+        "rate": 0.843
+      },
+      "mapping_ok": {
+        "correct": 76,
+        "total": 83,
+        "rate": 0.916
+      },
+      "metric_ok": {
+        "correct": 33,
+        "total": 39,
+        "rate": 0.846
+      },
+      "operator_ok": {
+        "correct": 36,
+        "total": 39,
+        "rate": 0.923
+      },
+      "threshold_ok": {
+        "correct": 33,
+        "total": 39,
+        "rate": 0.846
+      },
+      "window_ok": {
+        "correct": 14,
+        "total": 24,
+        "rate": 0.583
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 75,
+        "total": 83,
+        "rate": 0.904
+      }
+    },
+    "human_adjudications": [],
+    "rationale_empty": 17,
+    "parse_success": {
+      "ok": 40,
+      "total": 40
+    },
+    "no_decision_safety": false,
+    "errors_by_type": {
+      "missed_decision": 7,
+      "rationale_added_when_gold_none": 8,
+      "wrong_trigger": 13,
+      "wrong_metric_mapping": 7,
+      "false_decision": 31,
+      "missing_rationale": 11,
+      "must_not_extract_extracted": 3
+    },
+    "critical_errors": 0,
+    "critical_by_subtype": {},
+    "escalated_to_openrouter": [
+      "004_simple_search_timeout.md",
+      "005_multi_platform_sync.md",
+      "017_reversal_logging.md",
+      "037_long_mixed_retro.md",
+      "040_rationale_variety.md"
+    ],
+    "latency_seconds": {
+      "total": 2397.3,
+      "max": 217.2
+    }
+  },
+  "by_category_tag": {
+    "compound": {
+      "docs": 3,
+      "gold": 7,
+      "extracted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.857,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.286,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 56.6,
+      "max_seconds": 75.6
+    },
+    "date": {
+      "docs": 1,
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 0.5,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 22.5,
+      "max_seconds": 22.5
+    },
+    "event": {
+      "docs": 2,
+      "gold": 5,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.8,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.6,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 44.0,
+      "max_seconds": 44.4
+    },
+    "manual": {
+      "docs": 4,
+      "gold": 9,
+      "extracted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.778,
+      "f1": 0.875,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.143,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 30.0,
+      "max_seconds": 55.0
+    },
+    "metric": {
+      "docs": 4,
+      "gold": 7,
+      "extracted": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "trigger_accuracy": 0.667,
+      "mapping_accuracy": 0.667,
+      "rationale_accuracy": 0.667,
+      "escalated_docs": 1,
+      "escalation_rate": 0.25,
+      "avg_seconds": 31.4,
+      "max_seconds": 39.0
+    },
+    "metric_alias": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 49.2,
+      "max_seconds": 49.2
+    },
+    "mixed": {
+      "docs": 3,
+      "gold": 11,
+      "extracted": 12,
+      "tp": 10,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.833,
+      "recall": 0.909,
+      "f1": 0.87,
+      "trigger_accuracy": 0.7,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.2,
+      "escalated_docs": 1,
+      "escalation_rate": 0.333,
+      "avg_seconds": 118.6,
+      "max_seconds": 217.2
+    },
+    "multi": {
+      "docs": 5,
+      "gold": 24,
+      "extracted": 25,
+      "tp": 23,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.92,
+      "recall": 0.958,
+      "f1": 0.939,
+      "trigger_accuracy": 0.913,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.391,
+      "escalated_docs": 1,
+      "escalation_rate": 0.2,
+      "avg_seconds": 96.4,
+      "max_seconds": 138.2
+    },
+    "needs_mapping": {
+      "docs": 5,
+      "gold": 12,
+      "extracted": 11,
+      "tp": 11,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "trigger_accuracy": 0.909,
+      "mapping_accuracy": 0.909,
+      "rationale_accuracy": 0.364,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 45.3,
+      "max_seconds": 74.8
+    },
+    "no_decision": {
+      "docs": 5,
+      "gold": 0,
+      "extracted": 17,
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "trigger_accuracy": null,
+      "mapping_accuracy": null,
+      "rationale_accuracy": null,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 63.6,
+      "max_seconds": 134.7
+    },
+    "rationale": {
+      "docs": 1,
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 1.0,
+      "escalated_docs": 1,
+      "escalation_rate": 1.0,
+      "avg_seconds": 84.1,
+      "max_seconds": 84.1
+    },
+    "reversal": {
+      "docs": 4,
+      "gold": 6,
+      "extracted": 13,
+      "tp": 6,
+      "fp": 7,
+      "fn": 0,
+      "precision": 0.462,
+      "recall": 1.0,
+      "f1": 0.632,
+      "trigger_accuracy": 0.833,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.833,
+      "escalated_docs": 1,
+      "escalation_rate": 0.25,
+      "avg_seconds": 63.5,
+      "max_seconds": 152.8
+    },
+    "simple": {
+      "docs": 4,
+      "gold": 6,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909,
+      "trigger_accuracy": 0.6,
+      "mapping_accuracy": 0.6,
+      "rationale_accuracy": 0.6,
+      "escalated_docs": 1,
+      "escalation_rate": 0.25,
+      "avg_seconds": 22.1,
+      "max_seconds": 35.9
+    },
+    "stt_style": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 4,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.667,
+      "f1": 0.571,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 108.8,
+      "max_seconds": 108.8
+    },
+    "unresolved": {
+      "docs": 3,
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "trigger_accuracy": 0.0,
+      "mapping_accuracy": 0.0,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 21.1,
+      "max_seconds": 34.8
+    }
+  },
+  "by_primary_category": {
+    "compound": {
+      "docs": 3,
+      "gold": 7,
+      "extracted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.857,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.286,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 56.6,
+      "max_seconds": 75.6
+    },
+    "event": {
+      "docs": 2,
+      "gold": 5,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.8,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.6,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 44.0,
+      "max_seconds": 44.4
+    },
+    "manual": {
+      "docs": 3,
+      "gold": 8,
+      "extracted": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.167,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 35.0,
+      "max_seconds": 55.0
+    },
+    "metric": {
+      "docs": 2,
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 0.75,
+      "mapping_accuracy": 0.75,
+      "rationale_accuracy": 0.5,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 37.3,
+      "max_seconds": 39.0
+    },
+    "metric_alias": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.333,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 49.2,
+      "max_seconds": 49.2
+    },
+    "mixed": {
+      "docs": 3,
+      "gold": 11,
+      "extracted": 12,
+      "tp": 10,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.833,
+      "recall": 0.909,
+      "f1": 0.87,
+      "trigger_accuracy": 0.7,
+      "mapping_accuracy": 0.8,
+      "rationale_accuracy": 0.2,
+      "escalated_docs": 1,
+      "escalation_rate": 0.333,
+      "avg_seconds": 118.6,
+      "max_seconds": 217.2
+    },
+    "multi": {
+      "docs": 5,
+      "gold": 24,
+      "extracted": 25,
+      "tp": 23,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.92,
+      "recall": 0.958,
+      "f1": 0.939,
+      "trigger_accuracy": 0.913,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.391,
+      "escalated_docs": 1,
+      "escalation_rate": 0.2,
+      "avg_seconds": 96.4,
+      "max_seconds": 138.2
+    },
+    "needs_mapping": {
+      "docs": 3,
+      "gold": 8,
+      "extracted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.933,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.429,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 52.1,
+      "max_seconds": 74.8
+    },
+    "no_decision": {
+      "docs": 5,
+      "gold": 0,
+      "extracted": 17,
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "trigger_accuracy": null,
+      "mapping_accuracy": null,
+      "rationale_accuracy": null,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 63.6,
+      "max_seconds": 134.7
+    },
+    "rationale": {
+      "docs": 1,
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 1.0,
+      "escalated_docs": 1,
+      "escalation_rate": 1.0,
+      "avg_seconds": 84.1,
+      "max_seconds": 84.1
+    },
+    "reversal": {
+      "docs": 4,
+      "gold": 6,
+      "extracted": 13,
+      "tp": 6,
+      "fp": 7,
+      "fn": 0,
+      "precision": 0.462,
+      "recall": 1.0,
+      "f1": 0.632,
+      "trigger_accuracy": 0.833,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.833,
+      "escalated_docs": 1,
+      "escalation_rate": 0.25,
+      "avg_seconds": 63.5,
+      "max_seconds": 152.8
+    },
+    "simple": {
+      "docs": 4,
+      "gold": 6,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909,
+      "trigger_accuracy": 0.6,
+      "mapping_accuracy": 0.6,
+      "rationale_accuracy": 0.6,
+      "escalated_docs": 1,
+      "escalation_rate": 0.25,
+      "avg_seconds": 22.1,
+      "max_seconds": 35.9
+    },
+    "stt_style": {
+      "docs": 1,
+      "gold": 3,
+      "extracted": 4,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.667,
+      "f1": 0.571,
+      "trigger_accuracy": 0.5,
+      "mapping_accuracy": 1.0,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 108.8,
+      "max_seconds": 108.8
+    },
+    "unresolved": {
+      "docs": 3,
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "trigger_accuracy": 0.0,
+      "mapping_accuracy": 0.0,
+      "rationale_accuracy": 0.0,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 21.1,
+      "max_seconds": 34.8
+    }
+  },
+  "by_length": {
+    "short": {
+      "docs": 8,
+      "gold": 12,
+      "extracted": 9,
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "trigger_accuracy": 0.889,
+      "mapping_accuracy": 0.889,
+      "rationale_accuracy": 0.556,
+      "escalated_docs": 0,
+      "escalation_rate": 0.0,
+      "avg_seconds": 24.8,
+      "max_seconds": 44.4
+    },
+    "medium": {
+      "docs": 14,
+      "gold": 26,
+      "extracted": 28,
+      "tp": 24,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.857,
+      "recall": 0.923,
+      "f1": 0.889,
+      "trigger_accuracy": 0.875,
+      "mapping_accuracy": 0.875,
+      "rationale_accuracy": 0.542,
+      "escalated_docs": 2,
+      "escalation_rate": 0.143,
+      "avg_seconds": 39.4,
+      "max_seconds": 84.1
+    },
+    "long": {
+      "docs": 12,
+      "gold": 31,
+      "extracted": 44,
+      "tp": 30,
+      "fp": 14,
+      "fn": 1,
+      "precision": 0.682,
+      "recall": 0.968,
+      "f1": 0.8,
+      "trigger_accuracy": 0.867,
+      "mapping_accuracy": 0.933,
+      "rationale_accuracy": 0.367,
+      "escalated_docs": 2,
+      "escalation_rate": 0.167,
+      "avg_seconds": 67.7,
+      "max_seconds": 134.7
+    },
+    "very_long": {
+      "docs": 6,
+      "gold": 21,
+      "extracted": 33,
+      "tp": 20,
+      "fp": 13,
+      "fn": 1,
+      "precision": 0.606,
+      "recall": 0.952,
+      "f1": 0.741,
+      "trigger_accuracy": 0.75,
+      "mapping_accuracy": 0.95,
+      "rationale_accuracy": 0.3,
+      "escalated_docs": 1,
+      "escalation_rate": 0.167,
+      "avg_seconds": 139.2,
+      "max_seconds": 217.2
+    }
+  },
+  "by_trigger_class": {
+    "compound": {
+      "gold": 12,
+      "matched": 12,
+      "recall": 1.0,
+      "trigger_accuracy": 0.75,
+      "mapping_accuracy": 1.0,
+      "critical": 0
+    },
+    "event_date_duration": {
+      "gold": 18,
+      "matched": 16,
+      "recall": 0.889,
+      "trigger_accuracy": 0.875,
+      "mapping_accuracy": 0.875,
+      "critical": 0
+    },
+    "manual_subjective": {
+      "gold": 19,
+      "matched": 16,
+      "recall": 0.842,
+      "trigger_accuracy": 1.0,
+      "mapping_accuracy": 1.0,
+      "critical": 0
+    },
+    "metric_connected": {
+      "gold": 17,
+      "matched": 16,
+      "recall": 0.941,
+      "trigger_accuracy": 0.812,
+      "mapping_accuracy": 0.812,
+      "critical": 0
+    },
+    "needs_mapping": {
+      "gold": 24,
+      "matched": 23,
+      "recall": 0.958,
+      "trigger_accuracy": 0.783,
+      "mapping_accuracy": 0.913,
+      "critical": 0
+    }
+  },
+  "rationale_by_position": {
+    "after": {
+      "correct": 6,
+      "total": 14,
+      "rate": 0.429
+    },
+    "before": {
+      "correct": 13,
+      "total": 37,
+      "rate": 0.351
+    },
+    "explicit": {
+      "correct": 10,
+      "total": 18,
+      "rate": 0.556
+    },
+    "none": {
+      "correct": 6,
+      "total": 14,
+      "rate": 0.429
+    }
+  },
+  "escalation": {
+    "local_only_docs": 35,
+    "escalated_docs": 5,
+    "escalation_rate": 0.125,
+    "reasons": {
+      "stage2_manual_fallback_after_validation_failure": 4,
+      "compound_trigger_structuring_failed": 1
+    },
+    "parse_failures": []
+  },
+  "safety": {
+    "critical_total": 0,
+    "critical_by_subtype": {},
+    "false_decisions": 31,
+    "false_decisions_mapped_CONNECTED": 0,
+    "must_not_extract_extracted": 3,
+    "cancelled_decision_extracted (reversal docs)": 1,
+    "unresolved_proposal_extracted (unresolved docs)": 0,
+    "no_decision_docs": 7,
+    "no_decision_docs_with_fp": 2,
+    "no_decision_fp_candidates": 17,
+    "invented_rationale": 0,
+    "invented_assumption": 0,
+    "rationale_added_when_gold_none": 8,
+    "missing_rationale": 11
+  },
+  "errors_by_type": {
+    "false_decision": 31,
+    "wrong_trigger": 13,
+    "missing_rationale": 11,
+    "rationale_added_when_gold_none": 8,
+    "missed_decision": 7,
+    "wrong_metric_mapping": 7,
+    "must_not_extract_extracted": 3
+  },
+  "dev_vs_final": {
+    "dev": {
+      "documents_scored": 10,
+      "gold_decisions": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "critical_errors": 0,
+      "trigger_accuracy": 0.833,
+      "rationale_accuracy": 0.667,
+      "mapping_accuracy": 1.0
+    },
+    "final": {
+      "documents_scored": 40,
+      "gold_decisions": 90,
+      "precision": 0.728,
+      "recall": 0.922,
+      "f1": 0.814,
+      "critical_errors": 0,
+      "trigger_accuracy": 0.843,
+      "rationale_accuracy": 0.422,
+      "mapping_accuracy": 0.916
+    }
+  },
+  "per_document": [
+    {
+      "file": "001_simple_signup_db.md",
+      "gold": 1,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "elapsed_seconds": 15.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "simple",
+        "metric"
+      ],
+      "errors": [
+        "missed_decision"
+      ]
+    },
+    {
+      "file": "002_simple_cdn_transfer.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 22.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "simple",
+        "needs_mapping",
+        "date"
+      ],
+      "errors": [
+        "rationale_added_when_gold_none",
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "003_simple_flag_rollout.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 14.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "simple",
+        "manual"
+      ],
+      "errors": [
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "004_simple_search_timeout.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 35.9,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "medium",
+      "category": [
+        "simple",
+        "metric"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "005_multi_platform_sync.md",
+      "gold": 5,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 81.8,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "006_multi_data_platform.md",
+      "gold": 6,
+      "extracted": 7,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 130.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "very_long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "rationale_added_when_gold_none",
+        "wrong_trigger",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "007_multi_security_auth.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 73.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "missing_rationale",
+        "missing_rationale"
+      ]
+    },
+    {
+      "file": "008_multi_llm_features.md",
+      "gold": 4,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "elapsed_seconds": 58.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "missed_decision"
+      ]
+    },
+    {
+      "file": "009_multi_infra_ops.md",
+      "gold": 5,
+      "extracted": 6,
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 138.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "very_long",
+      "category": [
+        "multi"
+      ],
+      "errors": [
+        "missing_rationale",
+        "rationale_added_when_gold_none",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "010_nodec_brainstorm_ai.md",
+      "gold": 0,
+      "extracted": 4,
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "elapsed_seconds": 52.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "no_decision"
+      ],
+      "errors": [
+        "false_decision",
+        "must_not_extract_extracted",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "must_not_extract_extracted"
+      ]
+    },
+    {
+      "file": "011_nodec_status_update.md",
+      "gold": 0,
+      "extracted": 13,
+      "tp": 0,
+      "fp": 13,
+      "fn": 0,
+      "elapsed_seconds": 134.7,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "no_decision"
+      ],
+      "errors": [
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "012_nodec_tech_explainer.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 17.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "no_decision"
+      ],
+      "errors": []
+    },
+    {
+      "file": "013_nodec_incident_report.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 24.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "no_decision"
+      ],
+      "errors": []
+    },
+    {
+      "file": "014_nodec_agenda_qna.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 88.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "very_long",
+      "category": [
+        "no_decision"
+      ],
+      "errors": []
+    },
+    {
+      "file": "015_reversal_queue.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 31.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "reversal"
+      ],
+      "errors": [
+        "wrong_trigger"
+      ]
+    },
+    {
+      "file": "016_reversal_auth_provider.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 44.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "reversal"
+      ],
+      "errors": [
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "017_reversal_logging.md",
+      "gold": 2,
+      "extracted": 9,
+      "tp": 2,
+      "fp": 7,
+      "fn": 0,
+      "elapsed_seconds": 152.8,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "compound_trigger_structuring_failed"
+      ],
+      "length": "very_long",
+      "category": [
+        "reversal"
+      ],
+      "errors": [
+        "false_decision",
+        "must_not_extract_extracted",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "018_reversal_deploy_strategy.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 24.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "reversal"
+      ],
+      "errors": []
+    },
+    {
+      "file": "019_unresolved_cache.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 10.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "unresolved"
+      ],
+      "errors": []
+    },
+    {
+      "file": "020_unresolved_search_engine.md",
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "elapsed_seconds": 34.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "unresolved"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "021_unresolved_backup.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 18.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "unresolved"
+      ],
+      "errors": []
+    },
+    {
+      "file": "022_metric_ops_api.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 39.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "metric"
+      ],
+      "errors": [
+        "missing_rationale"
+      ]
+    },
+    {
+      "file": "023_metric_alias_users.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 49.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "metric_alias"
+      ],
+      "errors": [
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "024_metric_units.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 35.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "metric"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "missing_rationale"
+      ]
+    },
+    {
+      "file": "025_needs_mapping_billing.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 57.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "needs_mapping"
+      ],
+      "errors": []
+    },
+    {
+      "file": "026_needs_mapping_batch.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 74.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "needs_mapping"
+      ],
+      "errors": []
+    },
+    {
+      "file": "027_needs_mapping_storage.md",
+      "gold": 2,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "elapsed_seconds": 24.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "needs_mapping"
+      ],
+      "errors": [
+        "missed_decision",
+        "rationale_added_when_gold_none"
+      ]
+    },
+    {
+      "file": "028_manual_ux.md",
+      "gold": 3,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "elapsed_seconds": 22.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "manual"
+      ],
+      "errors": [
+        "missed_decision",
+        "missing_rationale",
+        "missed_decision"
+      ]
+    },
+    {
+      "file": "029_manual_strategy.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 55.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "manual"
+      ],
+      "errors": []
+    },
+    {
+      "file": "030_manual_numeric_subjective.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 28.1,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "manual"
+      ],
+      "errors": [
+        "missing_rationale"
+      ]
+    },
+    {
+      "file": "031_compound_scaling.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 75.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "compound"
+      ],
+      "errors": []
+    },
+    {
+      "file": "032_compound_reliability.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 47.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "compound",
+        "needs_mapping"
+      ],
+      "errors": [
+        "missing_rationale"
+      ]
+    },
+    {
+      "file": "033_compound_cost.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 46.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "long",
+      "category": [
+        "compound"
+      ],
+      "errors": [
+        "missing_rationale",
+        "wrong_trigger"
+      ]
+    },
+    {
+      "file": "034_event_date.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 44.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "event"
+      ],
+      "errors": []
+    },
+    {
+      "file": "035_event_ops.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 43.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "medium",
+      "category": [
+        "event"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "036_long_mixed_noise.md",
+      "gold": 5,
+      "extracted": 7,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "elapsed_seconds": 217.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "very_long",
+      "category": [
+        "mixed"
+      ],
+      "errors": [
+        "wrong_trigger",
+        "wrong_metric_mapping",
+        "wrong_trigger",
+        "false_decision",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "037_long_mixed_retro.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 121.3,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "long",
+      "category": [
+        "mixed"
+      ],
+      "errors": [
+        "missing_rationale",
+        "wrong_trigger",
+        "wrong_metric_mapping"
+      ]
+    },
+    {
+      "file": "038_long_stt_style.md",
+      "gold": 3,
+      "extracted": 4,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "elapsed_seconds": 108.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "very_long",
+      "category": [
+        "stt_style"
+      ],
+      "errors": [
+        "missing_rationale",
+        "wrong_trigger",
+        "missed_decision",
+        "false_decision",
+        "false_decision"
+      ]
+    },
+    {
+      "file": "039_short_chat_log.md",
+      "gold": 2,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "elapsed_seconds": 17.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "length": "short",
+      "category": [
+        "mixed"
+      ],
+      "errors": [
+        "missed_decision"
+      ]
+    },
+    {
+      "file": "040_rationale_variety.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "elapsed_seconds": 84.1,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "length": "medium",
+      "category": [
+        "rationale"
+      ],
+      "errors": []
+    }
+  ]
+}

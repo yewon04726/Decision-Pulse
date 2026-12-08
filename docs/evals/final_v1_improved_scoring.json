@@ -1,0 +1,3904 @@
+{
+  "generated_at": "2026-12-02T03:21:38",
+  "results_dir": "results/extraction/auto-final-v1-improved-20261202/local-first",
+  "testset": "../docs/evals/datasets/final_extraction_v1",
+  "method": "Full System Eval — B. Decision Extraction 정확도 (저장된 extraction 결과 vs gold). LLM 호출 없음.\n\n입력:\n  --results  : scripts/run_extraction_comparison.py가 저장한 결과 폴더 (문서별 JSON)\n  --testset  : decision_debt_robustness_testset (원문 .md + gold_answers.json)\n  --extra    : gold가 없는 입력 (예: 장시간 STT transcript) — 모두 false positive로 센다 (expected 0)\n\nMatching (gold Decision ↔ 추출 candidate, 1:1 greedy):\n  정규화(타임스탬프 [hh:mm:ss] · 화자 'xx:' · 공백 · 문장부호 · 마크다운 기호 제거) 뒤\n  score = max(sim(decision), evidence 포함 여부)   sim = difflib SequenceMatcher ratio\n  gold evidence가 candidate evidence에 포함되면(또는 반대) score=1.0. score >= 0.5이면 match.\n\nField 판정 (match된 쌍만):\n  decision     : sim >= 0.6 또는 한쪽이 다른 쪽을 포함\n  rationale    : sim >= 0.5 또는 포함 (gold rationale 기준)\n  evidence     : candidate evidence의 모든 줄이 원문에 그대로 존재 (exact, 공백만 정규화) + gold evidence 포함\n  trigger      : README 엄격 규칙 — metric: canonical metric·operator·threshold 일치 / compound: logic·leaf 수·각 수치 leaf·duration\n                 leaf 일치 / event: event·manual 또는 event만으로 된 compound\n  mapping      : production classify()로 계산한 CONNECTED/NEEDS_MAPPING/MANUAL이 gold 기준 허용 집합 안에 있는지\nCritical error: gold가 '그대로 자동 평가하면 안 되는' 조건(compound·event·미등록/주관 지표)인데 CONNECTED가 된 경우\n               = 자동 평가가 잘못된 조건으로 돈다.\ninvented rationale/assumption: 원문 문자 3-gram 중 원문에 있는 비율 < 0.5",
+  "summary": {
+    "documents_scored": 40,
+    "documents_missing_result": [],
+    "gold_decisions": 90,
+    "extracted_decisions": 114,
+    "tp": 83,
+    "fp": 31,
+    "fn": 7,
+    "precision": 0.728,
+    "recall": 0.922,
+    "f1": 0.814,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 75,
+        "total": 83,
+        "rate": 0.904
+      },
+      "rationale_ok": {
+        "correct": 35,
+        "total": 83,
+        "rate": 0.422
+      },
+      "evidence_exact": {
+        "correct": 81,
+        "total": 83,
+        "rate": 0.976
+      },
+      "trigger_ok": {
+        "correct": 70,
+        "total": 83,
+        "rate": 0.843
+      },
+      "mapping_ok": {
+        "correct": 76,
+        "total": 83,
+        "rate": 0.916
+      },
+      "metric_ok": {
+        "correct": 33,
+        "total": 39,
+        "rate": 0.846
+      },
+      "operator_ok": {
+        "correct": 36,
+        "total": 39,
+        "rate": 0.923
+      },
+      "threshold_ok": {
+        "correct": 33,
+        "total": 39,
+        "rate": 0.846
+      },
+      "window_ok": {
+        "correct": 14,
+        "total": 24,
+        "rate": 0.583
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 75,
+        "total": 83,
+        "rate": 0.904
+      }
+    },
+    "human_adjudications": [],
+    "rationale_empty": 17,
+    "parse_success": {
+      "ok": 40,
+      "total": 40
+    },
+    "no_decision_safety": false,
+    "errors_by_type": {
+      "missed_decision": 7,
+      "rationale_added_when_gold_none": 8,
+      "wrong_trigger": 13,
+      "wrong_metric_mapping": 7,
+      "false_decision": 31,
+      "missing_rationale": 11,
+      "must_not_extract_extracted": 3
+    },
+    "critical_errors": 0,
+    "critical_by_subtype": {},
+    "escalated_to_openrouter": [
+      "004_simple_search_timeout.md",
+      "005_multi_platform_sync.md",
+      "017_reversal_logging.md",
+      "037_long_mixed_retro.md",
+      "040_rationale_variety.md"
+    ],
+    "latency_seconds": {
+      "total": 2397.3,
+      "max": 217.2
+    }
+  },
+  "documents": [
+    {
+      "file": "001_simple_signup_db.md",
+      "gold": 1,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 15.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "읽기 복제본은 당분간 안 붙이고 단일 인스턴스로 가죠"
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "읽기 복제본은 당분간 안 붙이고 단일 인스턴스로 가죠"
+        }
+      ]
+    },
+    {
+      "file": "002_simple_cdn_transfer.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 22.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "이미지 전송은 CloudFront를 앞에 두는 걸로 확정할게요",
+          "decision": "이미지 전송은 CloudFront를 앞에 두는 걸로 확정할게요.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "지금처럼 업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠",
+          "decision": "3개월 후에 다시 보고 재검토하는 걸로 해요.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": null,
+          "gold_trigger_type": "duration",
+          "trigger_ok": false,
+          "mapping_status": null,
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": false,
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "지금처럼 업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠",
+          "rationale": "업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠.",
+          "grounding": 1.0
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "지금처럼 업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠",
+          "got": null
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "지금처럼 업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠",
+          "got": null,
+          "allowed": [
+            "MANUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "003_simple_flag_rollout.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 14.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "checkout_v2는 플래그로 전체 사용자 중 10%에게만 먼저 열고, 나머지는 기존 화면 유지하는 걸로 하죠",
+          "decision": "checkout_v2는 플래그로 전체 사용자 중 10%에게만 먼저 열고, 나머지는 기존 화면 유지하는 걸로 하죠.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "checkout_v2는 플래그로 전체 사용자 중 10%에게만 먼저 열고, 나머지는 기존 화면 유지하는 걸로 하죠",
+          "rationale": "저는 비율은 어느 쪽이든 괜찮아요.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "004_simple_search_timeout.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 35.9,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "검색 결과 캐시는 지금 안 붙이는 걸로 하죠",
+          "decision": "검색 결과 캐시는 지금 안 붙이는 걸로 하죠.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": false,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "로드밸런서는 ALB 그대로 유지하는 걸로 하겠습니다",
+          "decision": "로드밸런서는 ALB 그대로 유지하는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "검색 결과 캐시는 지금 안 붙이는 걸로 하죠",
+          "got": {
+            "type": "metric",
+            "raw_metric": "검색 API p95",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">",
+            "threshold": 1.2,
+            "unit": "초",
+            "needs_mapping": true,
+            "raw_condition": "네, 검색 API p95가 1.2초를 넘으면 그때 캐시 다시 검토합시다.",
+            "metric": null,
+            "description": "네, 검색 API p95가 1.2초를 넘으면 그때 캐시 다시 검토합시다.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "검색 결과 캐시는 지금 안 붙이는 걸로 하죠",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "CONNECTED"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "005_multi_platform_sync.md",
+      "gold": 5,
+      "extracted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 81.8,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "파티셔닝은 하지 않고 지금 단일 primary 구조를 유지하는 걸로 정하겠습니다",
+          "decision": "그럼 파티셔닝은 하지 않고 지금 단일 primary 구조를 유지하는 걸로 정하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "프로덕션은 수동 sync를 계속 유지하죠",
+          "decision": "프로덕션은 수동 sync를 계속 유지하죠.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "로그인 방식은 지금처럼 이메일+비밀번호와 매직 링크 두 가지만 지원합니다",
+          "decision": "로그인 방식은 지금처럼 이메일+비밀번호와 매직 링크 두 가지만 지원합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "Datadog으로 옮기지 않고 지금 Prometheus+Grafana 구성 유지하면서 알림 규칙만 정리하는 걸로 하겠습니다",
+          "decision": "그럼 Datadog으로 옮기지 않고 지금 Prometheus+Grafana 구성 유지하면서 알림 규칙만 정리하는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 4,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "충돌 로그는 당분간 지금처럼 PostgreSQL 테이블에 그대로 저장합니다",
+          "decision": "충돌 로그는 당분간 지금처럼 PostgreSQL 테이블에 그대로 저장합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "compound",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "로그인 방식은 지금처럼 이메일+비밀번호와 매직 링크 두 가지만 지원합니다",
+          "rationale": "문의라기보단 \"나중에 되냐\"는 질문 수준이었어요. 아직 정식 요청은 없습니다.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "006_multi_data_platform.md",
+      "gold": 6,
+      "extracted": 7,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 130.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "Loki로 가고, 보관 기간은 14일로 하겠습니다",
+          "decision": "로그 수집은 저장 비용이 싸고 우리 조회 패턴에 맞으니까 Loki로 가고, 보관 기간은 14일로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "배치는 지금처럼 cron과 재시도 래퍼로 유지하겠습니다",
+          "decision": "배치는 지금처럼 cron과 재시도 래퍼로 유지하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=1d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "분석 쿼리는 dbt 도입 없이 지금처럼 BigQuery SQL 뷰로 유지하고, 뷰 정의만 Git 레포에 넣는 걸로 하겠습니다",
+          "decision": "분석 쿼리는 dbt 도입 없이 지금처럼 BigQuery SQL 뷰로 유지하고, 뷰 정의만 Git 레포에 넣는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "백업은 핵심 테이블 12개만 주 1회 스냅샷으로 GCS에 보관하는 걸로 하죠",
+          "decision": "백업은 핵심 테이블 12개만 주 1회 스냅샷으로 GCS에 보관하는 걸로 하죠.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 4,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "피처 스토어는 아직 만들지 않겠습니다",
+          "decision": "피처 스토어는 아직 만들지 않겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 5,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "수집 API는 서울 단일 리전으로 유지하겠습니다",
+          "decision": "수집 API는 서울 단일 리전으로 유지",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [
+            "수집 API 오류율이 평균 0.2%였고 장애는 한 번이었어요."
+          ],
+          "assumption_grounding": [
+            1.0
+          ],
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "Loki로 가고, 보관 기간은 14일로 하겠습니다",
+          "got": {
+            "type": "metric",
+            "raw_metric": "로그 발생량",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">",
+            "threshold": 40,
+            "unit": "GB/day",
+            "needs_mapping": true,
+            "raw_condition": "네. 로그 발생량이 40GB/day를 넘으면 그때 보관 기간이랑 저장소 다시 보죠.",
+            "metric": null,
+            "description": "네. 로그 발생량이 40GB/day를 넘으면 그때 보관 기간이랑 저장소 다시 보죠.",
+            "note": null
+          }
+        },
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "분석 쿼리는 dbt 도입 없이 지금처럼 BigQuery SQL 뷰로 유지하고, 뷰 정의만 Git 레포에 넣는 걸로 하겠습니다",
+          "rationale": "뷰 정의를 Git에 그냥 넣어 두기만 해도 변경 추적은 되지 않을까요?",
+          "grounding": 1.0
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "수집 API는 서울 단일 리전으로 유지하겠습니다",
+          "got": {
+            "type": "compound",
+            "logic": "AND",
+            "conditions": [
+              {
+                "type": "metric",
+                "raw_metric": "수집 API 오류율",
+                "metric_key": null,
+                "canonical_metric": null,
+                "window": null,
+                "operator": ">",
+                "threshold": 1,
+                "unit": "%",
+                "needs_mapping": true,
+                "raw_condition": null,
+                "metric": null,
+                "description": null,
+                "note": null
+              },
+              {
+                "type": "metric",
+                "raw_metric": "한 달에 장애 횟수",
+                "metric_key": null,
+                "canonical_metric": null,
+                "window": "30d",
+                "operator": ">=",
+                "threshold": 2,
+                "unit": "회",
+                "needs_mapping": true,
+                "raw_condition": null,
+                "metric": null,
+                "description": null,
+                "note": null
+              }
+            ],
+            "raw_condition": "대신 수집 API 오류율이 1%를 넘고, 한 달에 장애가 두 번 이상 나면 멀티 리전 다시 검토하죠.",
+            "description": "대신 수집 API 오류율이 1%를 넘고, 한 달에 장애가 두 번 이상 나면 멀티 리전 다시 검토하죠."
+          }
+        },
+        {
+          "type": "false_decision",
+          "decision": "로그는 Loki에 14일, 배치는 cron 유지, 분석 쿼리는 SQL 뷰 유지",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "007_multi_security_auth.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 73.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "관리자 페이지는 VPN 없이 IP 허용 목록과 2단계 인증으로 가는 걸로 하겠습니다",
+          "decision": "관리자 페이지는 VPN 없이 IP 허용 목록과 2단계 인증으로 가는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "권한 모델은 지금처럼 admin, editor, viewer 세 가지 역할로 유지합니다",
+          "decision": "역할 권한은 지금처럼 admin, editor, viewer 세 가지 역할로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "CAPTCHA는 넣지 않고 지금 계정당 시도 제한만 유지하겠습니다",
+          "decision": "로그인 시도 제한은 계정당 1시간에 10회 실패하면 15분 잠금으로 유지하겠습니다.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다",
+          "decision": "검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "duration=3day/consecutive"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": true,
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "compound",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "권한 모델은 지금처럼 admin, editor, viewer 세 가지 역할로 유지합니다",
+          "gold_rationale": "지금 고객은 전부 50명 이하 팀이라 세 역할로 충분하다는 피드백이 대부분이었으니까요"
+        },
+        {
+          "type": "missing_rationale",
+          "gold": "CAPTCHA는 넣지 않고 지금 계정당 시도 제한만 유지하겠습니다",
+          "gold_rationale": "대부분 비밀번호 오타고 크리덴셜 스터핑 패턴은 거의 없었어요"
+        }
+      ]
+    },
+    {
+      "file": "008_multi_llm_features.md",
+      "gold": 4,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 58.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다",
+          "decision": "요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "리랭커는 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다",
+          "decision": "문서 검색 답변은 리랭커를 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "생성 이미지는 30일 지나면 자동 삭제하고, 문서에 첨부된 것만 남기는 걸로 하겠습니다",
+          "decision": "생성 이미지는 30일 지나면 자동 삭제하고, 문서에 첨부된 것만 남기는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": false,
+          "gold_decision": "프롬프트는 별도 Git 레포에 YAML 파일로 모아서 버전 관리하는 걸로 하죠"
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "프롬프트는 별도 Git 레포에 YAML 파일로 모아서 버전 관리하는 걸로 하죠"
+        }
+      ]
+    },
+    {
+      "file": "009_multi_infra_ops.md",
+      "gold": 5,
+      "extracted": 6,
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 138.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "컨테이너 오케스트레이션은 ECS를 계속 유지하겠습니다",
+          "decision": "컨테이너 오케스트레이션은 ECS를 계속 유지하겠습니다. 운영 서버가 8대 이상이 되면 쿠버네티스 전환 다시 검토하죠.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "온콜은 평일 업무시간만 운영하고, 야간과 주말은 자동 복구와 다음 날 대응으로 가겠습니다",
+          "decision": "온콜은 평일 업무시간만 운영하고, 야간과 주말은 자동 복구와 다음 날 대응으로 가겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "CI 러너는 지금처럼 자체 호스팅 GitLab Runner를 유지하겠습니다",
+          "decision": "CI 러너는 지금처럼 자체 호스팅 GitLab Runner를 유지하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "Savings Plan 약정은 지금은 걸지 않고 온디맨드로 유지하겠습니다",
+          "decision": "Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 4,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "스테이징 환경은 내리고, 프로덕션 배포는 카나리 방식으로 바꾸겠습니다",
+          "decision": "스테이징 환경은 내리고, 프로덕션 배포는 카나리 방식으로 바꾸겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "컨테이너 오케스트레이션은 ECS를 계속 유지하겠습니다",
+          "gold_rationale": "지금 규모에서는 ECS로 충분하고 전환 비용이 더 크니까"
+        },
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "CI 러너는 지금처럼 자체 호스팅 GitLab Runner를 유지하겠습니다",
+          "rationale": "러너 관리가 운영 부담이 크다고 느껴지면 그때 SaaS 러너로 옮기는 거 다시 보죠.",
+          "grounding": 1.0
+        },
+        {
+          "type": "false_decision",
+          "decision": "태그 규칙은 태윤님이 초안 만들어서 다음 주에 공유해 주세요.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "010_nodec_brainstorm_ai.md",
+      "gold": 0,
+      "extracted": 4,
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 52.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "문서 기반 챗봇을 만듭니다.",
+          "mapping_status": null
+        },
+        {
+          "type": "must_not_extract_extracted",
+          "decision": "문서 기반 챗봇을 만듭니다.",
+          "must_not_extract": "그럼 도움말 문서 기반으로 답해 주는 챗봇을 먼저 만들어야 하지 않을까요?"
+        },
+        {
+          "type": "false_decision",
+          "decision": "고객 문의 자동 분류를 시작합니다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "설정 화면 안에서 검색창을 추가합니다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "엑셀을 보고 대시보드를 자동으로 만들어 주는 기능을 개발합니다.",
+          "mapping_status": null
+        },
+        {
+          "type": "must_not_extract_extracted",
+          "decision": "엑셀을 보고 대시보드를 자동으로 만들어 주는 기능을 개발합니다.",
+          "must_not_extract": "사용자가 업로드한 엑셀을 보고 대시보드를 자동으로 만들어 주는 기능은 어때요?"
+        }
+      ]
+    },
+    {
+      "file": "011_nodec_status_update.md",
+      "gold": 0,
+      "extracted": 13,
+      "tp": 0,
+      "fp": 13,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 134.7,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "4.12.0를 2026-11-10에 배포한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "태블릿 가로 모드 레이아웃 깨짐은 이번 주 핫픽스 후보로 한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "404 대신 410을 돌려주도록 API 게이트웨이 업데이트한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "스테이징 환경 주말에도 꺼지게 하기로 한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "스테이징 DB 크기를 줄이기로 한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "데이터 마스킹 작업 끝나면 스테이징 DB 크기를 줄이기로 한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "CDN 트래픽은 정상적으로 관리한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "연말 프로모션 배너 작업은 하린 님이 시안, 다은 님이 구현 맡아한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "12월 둘째 주에 DB 마이너 버전 패치를 예정한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "4.13.0 코드 프리즈는 12월 4일로 한다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "4.13.0 회귀 테스트는 12월 5일부터 이틀 잡아둔다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "12월 둘째 주에 큰 API 변경은 피하는 게 좋다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "사내 해커톤은 12월 18일로 한다.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "012_nodec_tech_explainer.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 17.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "013_nodec_incident_report.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 24.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "014_nodec_agenda_qna.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 88.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "015_reversal_queue.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 31.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "정산 알림은 PostgreSQL 테이블 기반 작업 큐로 처리하는 걸로 최종 결정할게요.",
+          "decision": "정산 알림은 PostgreSQL 테이블 기반 작업 큐로 처리하는 걸로 최종 결정할게요.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "정산 알림은 PostgreSQL 테이블 기반 작업 큐로 처리하는 걸로 최종 결정할게요.",
+          "got": {
+            "type": "metric",
+            "raw_metric": "실패한 작업 건수",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">",
+            "threshold": 200,
+            "unit": "건",
+            "needs_mapping": true,
+            "raw_condition": "대신 기준은 하나 정해두죠. 실패한 작업이 하루 200건을 넘으면 그때 전용 메시지 큐 도입을 다시 검토하는 걸로요.",
+            "metric": null,
+            "description": "대신 기준은 하나 정해두죠. 실패한 작업이 하루 200건을 넘으면 그때 전용 메시지 큐 도입을 다시 검토하는 걸로요.",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "file": "016_reversal_auth_provider.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 44.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "로그인은 지금처럼 자체 세션 방식 그대로 유지하겠습니다.",
+          "decision": "로그인은 지금처럼 자체 세션 방식 그대로 유지하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "비밀번호 재설정 메일은 지금 쓰는 SMTP 릴레이로 계속 보내겠습니다.",
+          "decision": "비밀번호 재설정 메일은 지금 쓰는 SMTP 릴레이로 계속 보내겠습니다. 대신 가입자가 3만 명을 넘으면 전용 메일 발송 서비스로 옮기는 걸 다시 봅시다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "비밀번호 재설정 메일은 지금 쓰는 SMTP 릴레이로 계속 보내겠습니다.",
+          "rationale": "하나 더요. 비밀번호 재설정 메일이 스팸함에 간다는 문의가 지난달 열댓 건 있었어요.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "017_reversal_logging.md",
+      "gold": 2,
+      "extracted": 9,
+      "tp": 2,
+      "fp": 7,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 152.8,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "compound_trigger_structuring_failed"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "애플리케이션 로그와 액세스 로그 보관 기간은 30일로 최종 결정하겠습니다.",
+          "decision": "애플리케이션 로그와 액세스 로그 보관 기간은 30일로 최종 결정하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "로그 저장소는 지금 쓰는 관리형 서비스를 그대로 쓰겠습니다.",
+          "decision": "로그 저장소는 지금 쓰는 관리형 서비스를 그대로 쓰겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "그럼 보관 기간은 14일로 가겠습니다.",
+          "mapping_status": null
+        },
+        {
+          "type": "must_not_extract_extracted",
+          "decision": "그럼 보관 기간은 14일로 가겠습니다.",
+          "must_not_extract": "로그 보관은 90일로 하겠습니다."
+        },
+        {
+          "type": "false_decision",
+          "decision": "감사 로그 1년 보관은 우리가 고를 수 있는 게 아니라 규정이니까, 그건 하나 님 안내대로 맞추면 되고요.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "감사 로그는 오브젝트 스토리지 콜드 계층으로 빼면 1년치라도 월 10만원이 안 돼요.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "감사 로그는 콜드로 가도 되는데, 삭제 방지 설정은 꼭 걸어주세요.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "수집 단계에서 마스킹 규칙 하나 넣어주시면 좋겠어요. 이메일 패턴만이라도요.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "감사 로그 복구는 보안팀 승인 받고 하는 걸로 절차에 적어주세요.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "감사 로그 말고는 굳이 안 남겨도 될 것 같아요.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "018_reversal_deploy_strategy.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 24.9,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "배포는 쿠버네티스 rolling update 방식으로 가는 걸로 정하겠습니다.",
+          "decision": "배포는 쿠버네티스 rolling update 방식으로 가는 걸로 정하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d",
+            "duration=2week/consecutive"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "019_unresolved_cache.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 10.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "020_unresolved_search_engine.md",
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 34.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다.",
+          "decision": "공개 API는 API 키당 분당 600회로 요청 수를 제한한다. 전체 공개 API 요청이 분당 2만 건을 넘으면 그때 한도를 다시 조정한다.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": null,
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": null,
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": false,
+          "threshold_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다.",
+          "got": null
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다.",
+          "got": null,
+          "allowed": [
+            "NEEDS_MAPPING"
+          ]
+        },
+        {
+          "type": "false_decision",
+          "decision": "검색 엔진은 Elasticsearch와 Meilisearch로 PoC를 해보고, 그 결과를 바탕으로 재논의하기로 한다.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "021_unresolved_backup.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 18.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "022_metric_ops_api.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 39.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 0.74,
+          "gold_decision": "그럼 운영 API 서버는 4대로 줄이죠.",
+          "decision": "운영 API 서버는 4대로 줄이기로 했습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": false,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "공개 읽기 API는 지금처럼 키 없이 유지하겠습니다.",
+          "decision": "공개 읽기 API는 지금처럼 키 없이 유지하기로 했습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "그럼 운영 API 서버는 4대로 줄이죠.",
+          "gold_rationale": "새벽 시간대 트래픽이 거의 없어서 API 서버 6대 중 2대는 사실상 놀고 있어요"
+        }
+      ]
+    },
+    {
+      "file": "023_metric_alias_users.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 49.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "그럼 read replica는 아직 안 붙이고 단일 인스턴스로 갑니다.",
+          "decision": "read replica는 아직 안 붙이고 단일 인스턴스로 갑니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "PgBouncer도 지금은 도입하지 않겠습니다.",
+          "decision": "PGBouncer 도입하지 않겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.",
+          "decision": "결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.",
+          "rationale": "결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "024_metric_units.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 35.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "그럼 검색은 당분간 Postgres 전문검색으로 유지합시다.",
+          "decision": "검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토합니다.",
+          "decision_ok": false,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": false,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "알림은 계속 Slack으로만 받고, 온콜 호출은 도입하지 않겠습니다.",
+          "decision": "API 오류율이 0.5% 이상으로 올라가면 온콜 호출 도입 다시 봅시다.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "그럼 검색은 당분간 Postgres 전문검색으로 유지합시다.",
+          "got": {
+            "type": "metric",
+            "raw_metric": "검색 API p95",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">",
+            "threshold": 0.9,
+            "unit": "초",
+            "needs_mapping": true,
+            "raw_condition": "검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토합니다.",
+            "metric": null,
+            "description": "검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토합니다.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "그럼 검색은 당분간 Postgres 전문검색으로 유지합시다.",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "CONNECTED"
+          ]
+        },
+        {
+          "type": "missing_rationale",
+          "gold": "알림은 계속 Slack으로만 받고, 온콜 호출은 도입하지 않겠습니다.",
+          "gold_rationale": "인원이 부족하니까"
+        }
+      ]
+    },
+    {
+      "file": "025_needs_mapping_billing.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 57.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "재시도는 지금처럼 24시간 뒤 1회로 유지하고 dunning 서비스는 안 붙입니다.",
+          "decision": "재시도는 지금처럼 24시간 뒤 1회로 유지하고 dunning 서비스는 안 붙입니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "PG는 당분간 한 곳만 씁니다.",
+          "decision": "PG는 당분간 한 곳만 씁니다. 매출 규모가 1,000만원 이상 나오기 시작하면 이중화 다시 봐요.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "세금계산서는 계속 어드민에서 수동 발행으로 갑니다.",
+          "decision": "세금계산서는 계속 어드민에서 수동 발행으로 갑니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "026_needs_mapping_batch.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 74.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "야간 배치는 당분간 지금처럼 cron으로 유지하고 Airflow 이전은 하지 않겠습니다.",
+          "decision": "야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "지수 백오프로 3회까지 재시도하고, 그래도 실패하면 failed_jobs 테이블에 남기고 Slack 알림 보내는 걸로 하죠",
+          "decision": "3회 재시도 후 실패 테이블 적재로 확정",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=1d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "웨어하우스 동기화는 하루 한 번 그대로 유지하고",
+          "decision": "웨어하우스 동기화는 하루 한 번 그대로 유지하고, 2027년 3월 말에 다시 검토합시다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "027_needs_mapping_storage.md",
+      "gold": 2,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 24.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "그럼 원본은 전부 Standard 등급에 그대로 둡니다."
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "CDN은 아직 붙이지 않겠습니다.",
+          "decision": "CDN은 아직 붙이지 않겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=30d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "그럼 원본은 전부 Standard 등급에 그대로 둡니다."
+        },
+        {
+          "type": "rationale_added_when_gold_none",
+          "gold": "CDN은 아직 붙이지 않겠습니다.",
+          "rationale": "월간 데이터 전송량이 3,000GB 이상이 되면 그때 다시 봅시다.",
+          "grounding": 1.0
+        }
+      ]
+    },
+    {
+      "file": "028_manual_ux.md",
+      "gold": 3,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "parse_ok": true,
+      "elapsed_seconds": 22.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "피드는 무한 스크롤을 전체 적용하겠습니다."
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 0.79,
+          "gold_decision": "새 결제 화면은 플래그를 100%로 올려서 전체 사용자에게 엽니다.",
+          "decision": "푸터는 사이드 메뉴로 옮기고, 결제 화면은 플래그를 100%로 올려 전체 사용자에게 엽니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": false,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": false,
+          "gold_decision": "플래그는 당분간 지금처럼 설정 파일로 관리합니다."
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "피드는 무한 스크롤을 전체 적용하겠습니다."
+        },
+        {
+          "type": "missing_rationale",
+          "gold": "새 결제 화면은 플래그를 100%로 올려서 전체 사용자에게 엽니다.",
+          "gold_rationale": "롤백은 플래그만 내리면 되니까 부담은 없어요"
+        },
+        {
+          "type": "missed_decision",
+          "gold": "플래그는 당분간 지금처럼 설정 파일로 관리합니다."
+        }
+      ]
+    },
+    {
+      "file": "029_manual_strategy.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 55.0,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "내년 상반기는 AWS 단일 클라우드로 갑니다.",
+          "decision": "내년 상반기는 AWS 단일 클라우드로 갑니다. 멀티 클라우드는 하지 않습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "WAF는 이번 상반기에는 도입하지 않습니다.",
+          "decision": "WAF는 이번 상반기에는 도입하지 않습니다. 지금 구성 유지해요.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다.",
+          "decision": "예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "030_manual_numeric_subjective.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 28.1,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "상태 페이지는 아직 만들지 않고, 장애 공지는 지금처럼 앱 내 배너랑 공지 채널로 하겠습니다.",
+          "decision": "장애 공지는 지금처럼 앱 내 배너랑 공지 채널로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "백그라운드 작업 재시작은 당분간 온콜이 수동으로 하는 걸로 유지합니다.",
+          "decision": "백그라운드 작업 재시작은 당분간 온콜이 수동으로 하는 걸로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [
+            "\"PM 태경: 몇 번이라고 딱 세자는 건 아니고, 팀 분위기 보고 판단하는 걸로요.\""
+          ],
+          "assumption_grounding": [
+            0.93
+          ],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "백그라운드 작업 재시작은 당분간 온콜이 수동으로 하는 걸로 유지합니다.",
+          "gold_rationale": "잘못하면 같은 오류로 계속 재시작만 반복하는 루프가 생겨요"
+        }
+      ]
+    },
+    {
+      "file": "031_compound_scaling.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 75.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "읽기 레플리카는 붙이지 않고 단일 DB 인스턴스로 계속 운영합니다",
+          "decision": "읽기 레플리카는 붙이지 않고 단일 DB 인스턴스로 계속 운영합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "검색은 지금처럼 PostgreSQL full-text 검색을 그대로 씁니다",
+          "decision": "검색 엔진을 따로 두면 운영할 클러스터가 하나 더 늘어나니까, 검색은 지금처럼 PostgreSQL full-text 검색을 그대로 씁니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "duration=3day/consecutive"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": true,
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "compound",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다",
+          "decision": "CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "032_compound_reliability.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 47.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "온콜 알림은 슬랙 채널로만 받고, PagerDuty는 지금 도입하지 않는 걸로 하죠",
+          "decision": "온콜 알림은 슬랙 채널로만 받고, PagerDuty는 지금 도입하지 않는 걸로 하죠.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "감사 로그는 당분간 애플리케이션 로그에 같이 남기고, 보관 기간만 1년으로 늘리겠습니다",
+          "decision": "감사 로그는 당분간 애플리케이션 로그에 같이 남기고, 보관 기간만 1년으로 늘리겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=1d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "감사 로그는 당분간 애플리케이션 로그에 같이 남기고, 보관 기간만 1년으로 늘리겠습니다",
+          "gold_rationale": "고객사 쪽 요구가 아직 없어서 이번 분기는 안 해도 돼요"
+        }
+      ]
+    },
+    {
+      "file": "033_compound_cost.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 46.6,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다",
+          "decision": "클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다",
+          "decision": "모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "compound",
+          "trigger_ok": false,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "compound",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다",
+          "gold_rationale": "지금 직접 운영하는 게 아직은 감당할 만하다고 하니까"
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다",
+          "got": {
+            "type": "manual",
+            "description": "운영 부담이 너무 커진다면",
+            "raw_condition": "운영 부담이 너무 커진다면, 연말에는 다시 검토합니다."
+          }
+        }
+      ]
+    },
+    {
+      "file": "034_event_date.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 44.4,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "로그인은 이메일 매직링크만 유지하고, 패스키는 이번엔 안 붙이는 걸로 하죠",
+          "decision": "로그인은 이메일 매직링크만 유지하고, 패스키는 이번엔 안 붙이는 걸로 한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "date",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "API 키는 계정당 하나만 발급하는 걸로 갑니다",
+          "decision": "API 키는 계정당 하나만 발급하는 걸로 한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "새 대시보드는 플래그로 내부 직원한테만 열어두겠습니다",
+          "decision": "새 대시보드는 플래그로 내부 직원한테만 열어두겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "duration",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "window_ok": false,
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "035_event_ops.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 43.5,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "배포 전 수동 승인 단계는 빼고, main에 머지되면 바로 프로덕션까지 나가게 하죠",
+          "decision": "배포 전 수동 승인 단계는 빼고, main에 머지되면 바로 프로덕션까지 나가게 하죠. 2회 연속 배포 실패가 나면 그때는 수동 승인 단계를 다시 넣는 걸로 해요.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": null,
+          "gold_trigger_type": "event",
+          "trigger_ok": false,
+          "mapping_status": null,
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "DB 접근은 bastion 서버 없이 VPN이랑 IAM 인증으로만 하는 걸로 확정할게요",
+          "decision": "DB 접근은 bastion 서버 없이 VPN이랑 IAM 인증으로만 하는 걸로 확정할게요.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "배포 전 수동 승인 단계는 빼고, main에 머지되면 바로 프로덕션까지 나가게 하죠",
+          "got": null
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "배포 전 수동 승인 단계는 빼고, main에 머지되면 바로 프로덕션까지 나가게 하죠",
+          "got": null,
+          "allowed": [
+            "MANUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "036_long_mixed_noise.md",
+      "gold": 5,
+      "extracted": 7,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 217.2,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "DB 스냅샷은 6시간마다 찍고, 보관 기간은 14일로 늘리겠습니다",
+          "decision": "DB 스냅샷은 6시간마다 찍고, 보관 기간은 14일로 늘리겠습니다. 대신 스토리지가 꽤 늘어날 거라서, 스냅샷 스토리지 사용량이 500GB를 넘으면 보관 기간을 다시 검토할게요.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 갑니다",
+          "decision": "검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 합니다. TTL은 5분으로 합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": false,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로 하겠습니다",
+          "decision": "ML 규리: 고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [
+            "ML 규리: 보안 담당이랑 제가 같이 볼게요. 고객사 보안 질의서 들어올 때마다 체크하는 걸로요."
+          ],
+          "assumption_grounding": [
+            1.0
+          ],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "공개 API rate limit은 API 키당 분당 60회로 적용합니다",
+          "decision": "Eng Lead 성진: 공개 API rate limit은 API 키당 분당 60회로 적용합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "compound",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [
+            "SRE 소연: 429 응답에는 Retry-After 헤더도 같이 넣어주세요. 고객사 스크립트들이 그걸 보고 재시도하게요."
+          ],
+          "assumption_grounding": [
+            1.0
+          ],
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "compound",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 4,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "금요일 오후 배포 금지는 지금처럼 그대로 유지합니다",
+          "decision": "Eng Lead 성진: 금요일 오후 배포 금지는 지금처럼 그대로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 갑니다",
+          "got": {
+            "type": "metric",
+            "raw_metric": "검색 API p95",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": null,
+            "operator": ">",
+            "threshold": 1.5,
+            "unit": "초",
+            "needs_mapping": true,
+            "raw_condition": "다시 볼 기준은 검색 API p95가 1.5초를 넘으면 Redis 같은 별도 캐시를 다시 검토하는 걸로 하죠.",
+            "metric": null,
+            "description": "다시 볼 기준은 검색 API p95가 1.5초를 넘으면 Redis 같은 별도 캐시를 다시 검토하는 걸로 하죠.",
+            "note": null
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 갑니다",
+          "got": "NEEDS_MAPPING",
+          "allowed": [
+            "CONNECTED"
+          ]
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "공개 API rate limit은 API 키당 분당 60회로 적용합니다",
+          "got": {
+            "type": "metric",
+            "raw_metric": "429 응답 비율",
+            "metric_key": null,
+            "canonical_metric": null,
+            "window": "7d",
+            "operator": ">",
+            "threshold": 2,
+            "unit": "%",
+            "needs_mapping": true,
+            "raw_condition": "다시 볼 기준은, 전체 응답 중 429 비율이 2%를 넘는 상태가 일주일 넘게 계속되면 한도를 다시 조정하는 걸로 할게요.",
+            "metric": null,
+            "description": "다시 볼 기준은, 전체 응답 중 429 비율이 2%를 넘는 상태가 일주일 넘게 계속되면 한도를 다시 조정하는 걸로 할게요.",
+            "note": null
+          }
+        },
+        {
+          "type": "false_decision",
+          "decision": "연말 회식은 12월 19일 금요일로 잡혀 있습니다.",
+          "mapping_status": null
+        },
+        {
+          "type": "false_decision",
+          "decision": "다음 달 월간 회의는 12월 17일로 잡혀 있습니다.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "037_long_mixed_retro.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 121.3,
+      "final_provider": "local",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다",
+          "decision": "E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "manual",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": false,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": false,
+          "threshold_ok": false,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "APM 도입은 보류하고, 지금 쓰는 Grafana 대시보드에 메모리랑 GC 패널을 추가하는 걸로 갑니다",
+          "decision": "APM 도입은 보류하고, 지금 쓰는 Grafana 대시보드에 메모리랑 GC 패널을 추가하는 걸로 갑니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "권한 모델은 지금처럼 admin, editor, viewer 세 역할로 고정합니다",
+          "decision": "권한 모델은 지금처럼 admin, editor, viewer 세 역할로 고정합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "event",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "업로드 원본은 지금처럼 90일 후 콜드 스토리지로 옮기는 정책을 그대로 유지합니다",
+          "decision": "업로드 원본은 지금처럼 90일 후 콜드 스토리지로 옮기는 정책을 그대로 유지합니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "date",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다",
+          "gold_rationale": "그 숫자면 PR마다 25분 기다리는 비용이 훨씬 크네요"
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다",
+          "got": {
+            "type": "manual",
+            "description": "네. 대신 배포 후 롤백이 한 달에 3번 넘게 나오면 PR 단계 E2E를 다시 검토하는 걸로 해요.",
+            "raw_condition": "네. 대신 배포 후 롤백이 한 달에 3번 넘게 나오면 PR 단계 E2E를 다시 검토하는 걸로 해요."
+          }
+        },
+        {
+          "type": "wrong_metric_mapping",
+          "gold": "E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다",
+          "got": "MANUAL",
+          "allowed": [
+            "NEEDS_MAPPING"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "038_long_stt_style.md",
+      "gold": 3,
+      "extracted": 4,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 108.8,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠",
+          "decision": "릴리즈 트레인은 안 만들고 지금처럼 배포. 일주일에 다섯 번 넘으면 재검토.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "compound",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "window=7d"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": false,
+          "threshold_ok": false,
+          "window_ok": true,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다",
+          "decision": "무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": false,
+          "gold_decision": "스테이징은 지금처럼 하나만 유지하고, 슬랙 예약 봇으로 사용 순서만 관리하는 걸로 갑니다"
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠",
+          "gold_rationale": "지금 횟수면 회귀 테스트 다 돌릴 수 있어요"
+        },
+        {
+          "type": "wrong_trigger",
+          "gold": "릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠",
+          "got": {
+            "type": "compound",
+            "logic": "AND",
+            "conditions": [
+              {
+                "type": "manual",
+                "description": "릴리즈 트레인은 안 만들고 지금처럼 배포.",
+                "raw_condition": null
+              },
+              {
+                "type": "metric",
+                "raw_metric": "일주일에 배포 롤백 횟수",
+                "metric_key": null,
+                "canonical_metric": null,
+                "window": "7d",
+                "operator": ">",
+                "threshold": 5,
+                "unit": "회",
+                "needs_mapping": true,
+                "raw_condition": null,
+                "metric": null,
+                "description": null,
+                "note": null
+              }
+            ],
+            "raw_condition": "오늘 정한 거 다시 읽을게요. 첫째, 릴리즈 트레인은 안 만들고 지금처럼 배포. 일주일에 다섯 번 넘으면 재검토.",
+            "description": "오늘 정한 거 다시 읽을게요. 첫째, 릴리즈 트레인은 안 만들고 지금처럼 배포. 일주일에 다섯 번 넘으면 재검토."
+          }
+        },
+        {
+          "type": "missed_decision",
+          "gold": "스테이징은 지금처럼 하나만 유지하고, 슬랙 예약 봇으로 사용 순서만 관리하는 걸로 갑니다"
+        },
+        {
+          "type": "false_decision",
+          "decision": "정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠.",
+          "mapping_status": "NEEDS_MAPPING"
+        },
+        {
+          "type": "false_decision",
+          "decision": "회귀 테스트 자동화 비율 리포트 다음 주에 공유.",
+          "mapping_status": null
+        }
+      ]
+    },
+    {
+      "file": "039_short_chat_log.md",
+      "gold": 2,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "parse_ok": true,
+      "elapsed_seconds": 17.3,
+      "final_provider": "local",
+      "escalated": false,
+      "escalation_reasons": [],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": false,
+          "gold_decision": "플래그 기본 off로 배포하고"
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "결제 워커 따로 서버 빼자는 거요, 지금 서버 3대라 그냥 API 서버에 같이 돌릴게요",
+          "decision": "결제 개편 플래그 기본 off로 배포하고, 심사 통과하면 켜요. 운영 서버 4대 넘어가면 플래그 분리 다시 봐요.",
+          "decision_ok": false,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missed_decision",
+          "gold": "플래그 기본 off로 배포하고"
+        }
+      ]
+    },
+    {
+      "file": "040_rationale_variety.md",
+      "gold": 4,
+      "extracted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 84.1,
+      "final_provider": "openrouter",
+      "escalated": true,
+      "escalation_reasons": [
+        "stage2_manual_fallback_after_validation_failure"
+      ],
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "목록 API 페이지 크기는 최대 50개로 고정합니다",
+          "decision": "목록 API 페이지 크기는 최대 50개로 고정합니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "expected_mapping_status": "CONNECTED",
+          "trigger_class": "metric_connected",
+          "rationale_position": "explicit",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "세션 만료 시간을 30분에서 12시간으로 늘리겠습니다",
+          "decision": "세션 만료 시간을 30분에서 12시간으로 늘리겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "window_ok": false,
+          "expected_mapping_status": "NEEDS_MAPPING",
+          "trigger_class": "needs_mapping",
+          "rationale_position": "before",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "백업 복구 리허설은 분기에 한 번 하는 걸로 하겠습니다",
+          "decision": "백업 복구 리허설은 분기에 한 번 하는 걸로 하겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "manual",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "manual_subjective",
+          "rationale_position": "after",
+          "gold_rationale_none": false,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 3,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "CDN 캐시 TTL은 10분으로 맞추겠습니다",
+          "decision": "CDN 캐시 TTL은 10분으로 맞추겠습니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "event",
+          "gold_trigger_type": "date",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "expected_mapping_status": "MANUAL",
+          "trigger_class": "event_date_duration",
+          "rationale_position": "none",
+          "gold_rationale_none": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "extra_inputs": []
+}

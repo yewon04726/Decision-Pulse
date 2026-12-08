@@ -1,0 +1,269 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,500"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1500
+			},
+			"text": " I'm going to use the \"Docca Compose\" file",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,030",
+						"to": "00:00:00,040"
+					},
+					"offsets": {
+						"from": 30,
+						"to": 40
+					},
+					"id": 286,
+					"p": 0.990943,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,040",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 40,
+						"to": 120
+					},
+					"id": 478,
+					"p": 0.612873,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,340"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 340
+					},
+					"id": 516,
+					"p": 0.99984,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,340",
+						"to": "00:00:00,390"
+					},
+					"offsets": {
+						"from": 340,
+						"to": 390
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " use",
+					"timestamps": {
+						"from": "00:00:00,450",
+						"to": "00:00:00,510"
+					},
+					"offsets": {
+						"from": 450,
+						"to": 510
+					},
+					"id": 764,
+					"p": 0.957269,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,570",
+						"to": "00:00:00,680"
+					},
+					"offsets": {
+						"from": 570,
+						"to": 680
+					},
+					"id": 264,
+					"p": 0.993161,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:00,680",
+						"to": "00:00:00,720"
+					},
+					"offsets": {
+						"from": 680,
+						"to": 720
+					},
+					"id": 503,
+					"p": 0.61188,
+					"t_dtw": -1
+				},
+				{
+					"text": "D",
+					"timestamps": {
+						"from": "00:00:00,720",
+						"to": "00:00:00,720"
+					},
+					"offsets": {
+						"from": 720,
+						"to": 720
+					},
+					"id": 35,
+					"p": 0.995904,
+					"t_dtw": -1
+				},
+				{
+					"text": "oc",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:00,840"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 840
+					},
+					"id": 905,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": "ca",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:00,920"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 920
+					},
+					"id": 496,
+					"p": 0.999981,
+					"t_dtw": -1
+				},
+				{
+					"text": " Comp",
+					"timestamps": {
+						"from": "00:00:01,090",
+						"to": "00:00:01,090"
+					},
+					"offsets": {
+						"from": 1090,
+						"to": 1090
+					},
+					"id": 6620,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "ose",
+					"timestamps": {
+						"from": "00:00:01,090",
+						"to": "00:00:01,220"
+					},
+					"offsets": {
+						"from": 1090,
+						"to": 1220
+					},
+					"id": 541,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,220",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1220,
+						"to": 1260
+					},
+					"id": 1,
+					"p": 0.999981,
+					"t_dtw": -1
+				},
+				{
+					"text": " file",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,490"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1490
+					},
+					"id": 3991,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_75]",
+					"timestamps": {
+						"from": "00:00:01,500",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1500,
+						"to": 1500
+					},
+					"id": 50440,
+					"p": 0.597063,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,940"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 940
+			},
+			"text": " Thế thơ tục",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.489332,
+					"t_dtw": -1
+				},
+				{
+					"text": " Th",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,200"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 200
+					},
+					"id": 334,
+					"p": 0.0975628,
+					"t_dtw": -1
+				},
+				{
+					"text": "ế",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,290"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 290
+					},
+					"id": 6115,
+					"p": 0.43512,
+					"t_dtw": -1
+				},
+				{
+					"text": " th",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,500"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 500
+					},
+					"id": 258,
+					"p": 0.303711,
+					"t_dtw": -1
+				},
+				{
+					"text": "ơ",
+					"timestamps": {
+						"from": "00:00:00,500",
+						"to": "00:00:00,570"
+					},
+					"offsets": {
+						"from": 500,
+						"to": 570
+					},
+					"id": 9621,
+					"p": 0.80478,
+					"t_dtw": -1
+				},
+				{
+					"text": " t",
+					"timestamps": {
+						"from": "00:00:00,670",
+						"to": "00:00:00,700"
+					},
+					"offsets": {
+						"from": 670,
+						"to": 700
+					},
+					"id": 256,
+					"p": 0.472294,
+					"t_dtw": -1
+				},
+				{
+					"text": "ục",
+					"timestamps": {
+						"from": "00:00:00,700",
+						"to": "00:00:00,890"
+					},
+					"offsets": {
+						"from": 700,
+						"to": 890
+					},
+					"id": 37664,
+					"p": 0.74848,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_47]",
+					"timestamps": {
+						"from": "00:00:00,940",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 940,
+						"to": 940
+					},
+					"id": 50412,
+					"p": 0.966829,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

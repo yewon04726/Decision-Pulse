@@ -1,0 +1,258 @@
+{
+ "model": "z-ai/glm-5.3",
+ "stack": [
+  "TypeScript",
+  "Next.js",
+  "React",
+  "React Native",
+  "Kotlin",
+  "Spring Boot",
+  "Java",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "Redis",
+  "Elasticsearch",
+  "Kafka",
+  "Kafka Connect",
+  "Amazon MSK",
+  "AWS",
+  "Amazon EKS",
+  "Amazon S3",
+  "Amazon RDS",
+  "CloudFront",
+  "Kubernetes",
+  "Docker",
+  "Helm",
+  "Terraform",
+  "Argo CD",
+  "GitHub Actions",
+  "Nginx",
+  "Vault",
+  "Datadog",
+  "Sentry",
+  "Grafana",
+  "Prometheus",
+  "PagerDuty",
+  "Airflow",
+  "BigQuery",
+  "dbt",
+  "Looker Studio",
+  "Amplitude",
+  "Braze",
+  "Firebase",
+  "Storybook",
+  "Jest",
+  "Playwright",
+  "Figma",
+  "Jira",
+  "Confluence",
+  "Slack",
+  "MLflow",
+  "PyTorch",
+  "Toss Payments"
+ ],
+ "variants": {
+  "TypeScript": [
+   "타입스크립트",
+   "타스"
+  ],
+  "Next.js": [
+   "넥스트",
+   "넥스트제이에스"
+  ],
+  "React": [
+   "리액트"
+  ],
+  "React Native": [
+   "리액트 네이티브",
+   "리액트네이티브",
+   "알엔"
+  ],
+  "Kotlin": [
+   "코틀린"
+  ],
+  "Spring Boot": [
+   "스프링부트",
+   "스프링 부트",
+   "스프링"
+  ],
+  "Java": [
+   "자바"
+  ],
+  "Python": [
+   "파이썬"
+  ],
+  "FastAPI": [
+   "패스트에이피아이"
+  ],
+  "PostgreSQL": [
+   "포스트그레스",
+   "포스트그레스큐엘",
+   "포스그레"
+  ],
+  "Redis": [
+   "레디스"
+  ],
+  "Elasticsearch": [
+   "엘라스틱서치",
+   "엘라스틱"
+  ],
+  "Kafka": [
+   "카프카"
+  ],
+  "Kafka Connect": [
+   "카프카 커넥트",
+   "카프카커넥트"
+  ],
+  "Amazon MSK": [
+   "엠에스케이",
+   "아마존 엠에스케이"
+  ],
+  "AWS": [
+   "에이더블유에스",
+   "아마존웹서비스",
+   "아마존"
+  ],
+  "Amazon EKS": [
+   "이케이에스",
+   "아마존 이케이에스"
+  ],
+  "Amazon S3": [
+   "에스쓰리",
+   "아마존 에스쓰리"
+  ],
+  "Amazon RDS": [
+   "알디에스",
+   "아마존 알디에스"
+  ],
+  "CloudFront": [
+   "클라우드프론트",
+   "클라우드 프론트"
+  ],
+  "Kubernetes": [
+   "쿠버네티스",
+   "쿠버",
+   "케이에이츠"
+  ],
+  "Docker": [
+   "도커"
+  ],
+  "Helm": [
+   "헬름"
+  ],
+  "Terraform": [
+   "테라폼"
+  ],
+  "Argo CD": [
+   "아르고씨디",
+   "아르고시디",
+   "아르고"
+  ],
+  "GitHub Actions": [
+   "깃허브액션스",
+   "깃허브 액션스",
+   "깃헙액션스",
+   "깃허브액션즈"
+  ],
+  "Nginx": [
+   "엔진엑스"
+  ],
+  "Vault": [
+   "볼트"
+  ],
+  "Datadog": [
+   "데이터독",
+   "데이타독"
+  ],
+  "Sentry": [
+   "센트리"
+  ],
+  "Grafana": [
+   "그라파나"
+  ],
+  "Prometheus": [
+   "프로메테우스"
+  ],
+  "PagerDuty": [
+   "페이저듀티"
+  ],
+  "Airflow": [
+   "에어플로우"
+  ],
+  "BigQuery": [
+   "빅쿼리"
+  ],
+  "dbt": [
+   "디비티"
+  ],
+  "Looker Studio": [
+   "루커스튜디오",
+   "루커 스튜디오",
+   "루커"
+  ],
+  "Amplitude": [
+   "앰플리튜드"
+  ],
+  "Braze": [
+   "브레이즈"
+  ],
+  "Firebase": [
+   "파이어베이스"
+  ],
+  "Storybook": [
+   "스토리북"
+  ],
+  "Jest": [
+   "제스트"
+  ],
+  "Playwright": [
+   "플레이라이트"
+  ],
+  "Figma": [
+   "피그마"
+  ],
+  "Jira": [
+   "지라"
+  ],
+  "Confluence": [
+   "컨플루언스"
+  ],
+  "Slack": [
+   "슬랙"
+  ],
+  "MLflow": [
+   "엠엘플로우"
+  ],
+  "PyTorch": [
+   "파이토치"
+  ],
+  "Toss Payments": [
+   "토스페이먼츠",
+   "토스 페이먼츠"
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 435,
+  "completion_tokens": 11123,
+  "total_tokens": 11558,
+  "cost": 0.03369525,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.03369525,
+   "upstream_inference_prompt_cost": 0.00032625,
+   "upstream_inference_completions_cost": 0.033369
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 10300,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

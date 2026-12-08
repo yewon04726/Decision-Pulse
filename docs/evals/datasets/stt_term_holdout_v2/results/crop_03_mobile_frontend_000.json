@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,560"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1560
+			},
+			"text": " It's good to know each other.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.929862,
+					"t_dtw": -1
+				},
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,220"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 220
+					},
+					"id": 467,
+					"p": 0.385009,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:00,220",
+						"to": "00:00:00,430"
+					},
+					"offsets": {
+						"from": 220,
+						"to": 430
+					},
+					"id": 311,
+					"p": 0.999561,
+					"t_dtw": -1
+				},
+				{
+					"text": " good",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:00,880"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 880
+					},
+					"id": 665,
+					"p": 0.894857,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 1070
+					},
+					"id": 281,
+					"p": 0.981171,
+					"t_dtw": -1
+				},
+				{
+					"text": " know",
+					"timestamps": {
+						"from": "00:00:01,100",
+						"to": "00:00:01,530"
+					},
+					"offsets": {
+						"from": 1100,
+						"to": 1530
+					},
+					"id": 458,
+					"p": 0.970365,
+					"t_dtw": -1
+				},
+				{
+					"text": " each",
+					"timestamps": {
+						"from": "00:00:01,550",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1550,
+						"to": 1550
+					},
+					"id": 1184,
+					"p": 0.951223,
+					"t_dtw": -1
+				},
+				{
+					"text": " other",
+					"timestamps": {
+						"from": "00:00:01,550",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1550,
+						"to": 1550
+					},
+					"id": 661,
+					"p": 0.999641,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,550",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1550,
+						"to": 1550
+					},
+					"id": 13,
+					"p": 0.991503,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_78]",
+					"timestamps": {
+						"from": "00:00:01,560",
+						"to": "00:00:01,560"
+					},
+					"offsets": {
+						"from": 1560,
+						"to": 1560
+					},
+					"id": 50443,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

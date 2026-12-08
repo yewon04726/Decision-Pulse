@@ -1,0 +1,1830 @@
+{
+  "generated_at": "2026-12-03T01:27:38",
+  "corpus": {
+    "filter": "status=active AND human_verified=1",
+    "size": 10,
+    "ids": [
+      "DEC-2026-1021-DEPLOY",
+      "DEC-2026-1021-STORAGE",
+      "DEC-2026-1029-CACHE",
+      "DEC-2026-1029-EMAIL",
+      "DEC-2026-1106-AUTHENTICATI",
+      "DEC-2026-1106-DATABASE",
+      "DEC-2026-1106-SEARCH",
+      "DEC-2026-1113-DATABASE",
+      "DEC-2026-1113-DEPLOYMENT",
+      "DEC-2026-1113-MONITORING"
+    ],
+    "document_format": "title / 결정 / 이유 / 전제 / 재검토 조건 원문 (source 전문 제외)",
+    "pwc_doc_tokens": {
+      "max": 120,
+      "mean": 88.5,
+      "limit": 512
+    },
+    "pwc_query_tokens_max": 41
+  },
+  "queries": 27,
+  "models": {
+    "qwen3_production": {
+      "model": "Qwen3-Embedding-0.6B (qwen3-embedding-0.6b-f16.gguf)",
+      "endpoint": "llama-swap /v1/embeddings",
+      "query_format": "원문 그대로 (gbrain production과 같음: embedding_query_prefix 미설정)",
+      "dim": 1024
+    },
+    "qwen3_instruct_reference": {
+      "note": "비 production 참고: Qwen3 query에 PwC와 같은 Instruct 형식",
+      "query_format": "Instruct: …\\nQuery: …"
+    },
+    "pwc_expr": {
+      "model": "SamilPwC-AXNode-GenAI/PwC-Embedding_expr",
+      "runtime": "sentence-transformers (mps), 로컬 메모리만",
+      "query_format": "Instruct: …\\nQuery: … (e5-instruct 권장)",
+      "document_format": "instruction 없음",
+      "dim": 1024
+    }
+  },
+  "instruction": "주어진 한국어 질의와 관련된 기술 의사결정을 검색하라",
+  "similarity": "cosine",
+  "embed_seconds": {
+    "qwen3_production": 2.7,
+    "qwen3_instruct_reference": 0.24,
+    "pwc_expr": 2.55
+  },
+  "summary": {
+    "qwen3_production": {
+      "n": 27,
+      "recall@1": 0.926,
+      "recall@3": 0.926,
+      "recall@5": 0.963,
+      "mrr": 0.94
+    },
+    "qwen3_instruct_reference": {
+      "n": 27,
+      "recall@1": 0.963,
+      "recall@3": 0.963,
+      "recall@5": 0.963,
+      "mrr": 0.969
+    },
+    "pwc_expr": {
+      "n": 27,
+      "recall@1": 0.889,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.932
+    }
+  },
+  "by_type": {
+    "qwen3_production": {
+      "ambiguous": {
+        "n": 2,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "rationale": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "trigger": {
+        "n": 7,
+        "recall@1": 0.714,
+        "recall@3": 0.714,
+        "recall@5": 0.857,
+        "mrr": 0.77
+      }
+    },
+    "qwen3_instruct_reference": {
+      "ambiguous": {
+        "n": 2,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "rationale": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "trigger": {
+        "n": 7,
+        "recall@1": 0.857,
+        "recall@3": 0.857,
+        "recall@5": 0.857,
+        "mrr": 0.881
+      }
+    },
+    "pwc_expr": {
+      "ambiguous": {
+        "n": 2,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "rationale": {
+        "n": 6,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "trigger": {
+        "n": 7,
+        "recall@1": 0.571,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.738
+      }
+    }
+  },
+  "per_query": [
+    {
+      "id": "k1",
+      "type": "keyword",
+      "query": "SQLite에서 PostgreSQL로 전환하는 결정",
+      "gold": [
+        "DEC-2026-1106-DATABASE",
+        "DEC-2026-1113-DATABASE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.6153
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4052
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.3973
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.6417
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.376
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.3537
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.7001
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.5916
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.5401
+          ]
+        ]
+      }
+    },
+    {
+      "id": "k2",
+      "type": "keyword",
+      "query": "Redis 도입 보류하고 검색 쿼리와 인덱스 먼저 개선",
+      "gold": [
+        "DEC-2026-1106-SEARCH"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.6759
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.4633
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4092
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.7215
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.466
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.416
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.7272
+          ],
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.5666
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.5536
+          ]
+        ]
+      }
+    },
+    {
+      "id": "k3",
+      "type": "keyword",
+      "query": "SendGrid 메일 발송 서비스 사용",
+      "gold": [
+        "DEC-2026-1029-EMAIL"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.6254
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.494
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.3656
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.7071
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4917
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.3601
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.7807
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5598
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5566
+          ]
+        ]
+      }
+    },
+    {
+      "id": "k4",
+      "type": "keyword",
+      "query": "S3 오브젝트 스토리지 대신 로컬 디스크 저장",
+      "gold": [
+        "DEC-2026-1021-STORAGE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.7032
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.3946
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.3757
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.7346
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.3943
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.3676
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.7161
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5484
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.5344
+          ]
+        ]
+      }
+    },
+    {
+      "id": "k5",
+      "type": "keyword",
+      "query": "SAML IdP 연동 SSO 도입 여부",
+      "gold": [
+        "DEC-2026-1106-AUTHENTICATI"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.7017
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4197
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.3981
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.7386
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4115
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.3875
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.8036
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.5869
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.581
+          ]
+        ]
+      }
+    },
+    {
+      "id": "k6",
+      "type": "keyword",
+      "query": "GitHub Actions 자동 배포 도입",
+      "gold": [
+        "DEC-2026-1113-DEPLOYMENT"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5594
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.3901
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.3722
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5968
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.3564
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.3138
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.7287
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5551
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.5394
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p1",
+      "type": "paraphrase",
+      "query": "회원 가입 확인 이메일을 외부 업체에 맡기기로 한 결정",
+      "gold": [
+        "DEC-2026-1029-EMAIL"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.6338
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4517
+          ],
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.4083
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.672
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5091
+          ],
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.4687
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.7549
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6051
+          ],
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.5921
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "type": "paraphrase",
+      "query": "업로드 파일을 서버 자체 저장 공간에 두기로 한 결정",
+      "gold": [
+        "DEC-2026-1021-STORAGE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.5914
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.5089
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4013
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.6047
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.4672
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4059
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.6451
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.6234
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5981
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "type": "paraphrase",
+      "query": "사진 크기 변환을 따로 서버 두지 않고 처리하기로 한 것",
+      "gold": [
+        "DEC-2026-1029-CACHE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-CACHE",
+            0.6262
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4778
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4434
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-CACHE",
+            0.6605
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4978
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4785
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-CACHE",
+            0.6802
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5883
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.5742
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "type": "paraphrase",
+      "query": "알림을 큐 없이 API에서 바로 보내기로 한 결정",
+      "gold": [
+        "DEC-2026-1021-DEPLOY"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6646
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4324
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4131
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.7277
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4898
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.4545
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6977
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.6308
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5936
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "type": "paraphrase",
+      "query": "사람이 직접 서버에 올리는 배포 방식을 계속 쓰기로 한 것",
+      "gold": [
+        "DEC-2026-1113-DEPLOYMENT"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.4941
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4411
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4297
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.6019
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5408
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4984
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.7015
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6521
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.6158
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p6",
+      "type": "paraphrase",
+      "query": "장애 관측 도구를 최소한으로만 두기로 한 결정",
+      "gold": [
+        "DEC-2026-1113-MONITORING"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4496
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4025
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.3858
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4925
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4197
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.3951
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.7035
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.5856
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5809
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r1",
+      "type": "rationale",
+      "query": "캐시 무효화 문제가 걱정돼서 미룬 결정",
+      "gold": [
+        "DEC-2026-1106-SEARCH"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4988
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.3793
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.3717
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.5587
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4156
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.3892
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.6346
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6156
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5999
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r2",
+      "type": "rationale",
+      "query": "스팸 평판 관리 부담 때문에 내린 결정",
+      "gold": [
+        "DEC-2026-1029-EMAIL"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4708
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4286
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4245
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.5283
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4781
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4754
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.698
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6251
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.598
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "type": "rationale",
+      "query": "배포 빈도가 낮아서 자동화를 미룬 결정",
+      "gold": [
+        "DEC-2026-1113-DEPLOYMENT"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.6991
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4652
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.437
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.789
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5217
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4358
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.8104
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.641
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6288
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r4",
+      "type": "rationale",
+      "query": "고객이 아직 요구한 적이 없어서 보류한 로그인 기능",
+      "gold": [
+        "DEC-2026-1106-AUTHENTICATI"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.4997
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4073
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.3866
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.5071
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4591
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.418
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.635
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.5823
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.576
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r5",
+      "type": "rationale",
+      "query": "개발 속도가 더 중요해서 가벼운 데이터베이스를 고른 결정",
+      "gold": [
+        "DEC-2026-1106-DATABASE",
+        "DEC-2026-1113-DATABASE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.5222
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.5039
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4572
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.5285
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4883
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4576
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.6079
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5975
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.5931
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r6",
+      "type": "rationale",
+      "query": "서버가 한 대뿐이라 저장 구조를 단순하게 유지한 결정",
+      "gold": [
+        "DEC-2026-1021-STORAGE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.6108
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.4319
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.403
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.6476
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.5049
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.4566
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.7374
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6113
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.6019
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t1",
+      "type": "trigger",
+      "query": "가입자가 1,300명을 넘으면 다시 봐야 하는 결정",
+      "gold": [
+        "DEC-2026-1021-DEPLOY"
+      ],
+      "qwen3_production": {
+        "gold_rank": 4,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4702
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4471
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4233
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.551
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.5288
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.5153
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6872
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6657
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.6628
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "type": "trigger",
+      "query": "가입자 5천 명이 되면 비용 때문에 다시 검토할 결정",
+      "gold": [
+        "DEC-2026-1029-EMAIL"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4882
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.455
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4385
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.5205
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4964
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4869
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1029-EMAIL",
+            0.7001
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6575
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6442
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "type": "trigger",
+      "query": "검색 응답이 사흘 연속 느리면 다시 봐야 하는 결정",
+      "gold": [
+        "DEC-2026-1106-SEARCH"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.5456
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.5059
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.457
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-SEARCH",
+            0.5556
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.5032
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4737
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 3,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6973
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.6601
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.6467
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "type": "trigger",
+      "query": "운영 서버를 두 대로 늘리면 바꿔야 하는 결정",
+      "gold": [
+        "DEC-2026-1021-STORAGE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4911
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.4715
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4216
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-STORAGE",
+            0.4987
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.474
+          ],
+          [
+            "DEC-2026-1106-DATABASE",
+            0.4459
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 2,
+        "top3": [
+          [
+            "DEC-2026-1029-CACHE",
+            0.6377
+          ],
+          [
+            "DEC-2026-1021-STORAGE",
+            0.6241
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6213
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "type": "trigger",
+      "query": "원인 모를 장애가 한 달에 두 번 이상 나면 재검토할 결정",
+      "gold": [
+        "DEC-2026-1113-MONITORING"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6885
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4986
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.4419
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6601
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4954
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.4461
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1113-MONITORING",
+            0.8146
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.6614
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.6065
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t6",
+      "type": "trigger",
+      "query": "첫 유료 기업 고객이 계약 조건으로 요구하면 다시 볼 결정",
+      "gold": [
+        "DEC-2026-1106-AUTHENTICATI"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.4236
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.3917
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.3398
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.4242
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.387
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.3692
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-AUTHENTICATI",
+            0.6479
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.593
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.5812
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t7",
+      "type": "trigger",
+      "query": "가입자 2천 명이 넘으면 전용 Worker를 검토하기로 한 결정",
+      "gold": [
+        "DEC-2026-1029-CACHE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 7,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4611
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4319
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4225
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 6,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5382
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.4774
+          ],
+          [
+            "DEC-2026-1113-DATABASE",
+            0.4682
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 3,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.7041
+          ],
+          [
+            "DEC-2026-1029-EMAIL",
+            0.6524
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.645
+          ]
+        ]
+      }
+    },
+    {
+      "id": "a1",
+      "type": "ambiguous",
+      "query": "사용자가 늘어나면 다시 봐야 하는 데이터베이스 결정",
+      "gold": [
+        "DEC-2026-1106-DATABASE",
+        "DEC-2026-1113-DATABASE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.5197
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4715
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.4696
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.5105
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4686
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.4428
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1106-DATABASE",
+            0.6703
+          ],
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.6123
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6105
+          ]
+        ]
+      }
+    },
+    {
+      "id": "a2",
+      "type": "ambiguous",
+      "query": "트래픽이 늘면 비동기 처리로 바꿔야 할 수도 있는 결정",
+      "gold": [
+        "DEC-2026-1021-DEPLOY",
+        "DEC-2026-1029-CACHE"
+      ],
+      "qwen3_production": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5282
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.4751
+          ],
+          [
+            "DEC-2026-1106-SEARCH",
+            0.4414
+          ]
+        ]
+      },
+      "qwen3_instruct_reference": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.5112
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.4352
+          ],
+          [
+            "DEC-2026-1029-CACHE",
+            0.4229
+          ]
+        ]
+      },
+      "pwc_expr": {
+        "gold_rank": 1,
+        "top3": [
+          [
+            "DEC-2026-1021-DEPLOY",
+            0.651
+          ],
+          [
+            "DEC-2026-1113-MONITORING",
+            0.6389
+          ],
+          [
+            "DEC-2026-1113-DEPLOYMENT",
+            0.6318
+          ]
+        ]
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "DEC-2026-1021-DEPLOY",
+      "text": "MVP 기간 동안 알림 발송 방식\n결정: API 서버에서 직접 처리\n이유: 현재 사용자 규모에서는 알림 처리량이 크지 않고, 추가 인프라를 도입하는 것보다 개발 속도와 운영 단순성을 우선하기로 했다.\n재검토 조건: 가입자 수가 1,300명을 초과하면 알림 처리량 증가 가능성을 고려해 비동기 Worker와 Message Queue 도입을 다시 검토한다."
+    },
+    {
+      "id": "DEC-2026-1021-STORAGE",
+      "text": "MVP 기간 동안 로컬 디스크 사용\n결정: MVP 기간에는 별도의 오브젝트 스토리지를 도입하지 않고 로컬 디스크 저장 방식을 유지한다.\n이유: 현재는 서버가 1대뿐이고 저장 구조가 단순하므로, S3 호환 오브젝트 스토리지를 추가하는 것보다 개발과 운영 단순성을 우선하기로 했다.\n재검토 조건: 운영 서버 수가 2대 이상이 되면 여러 서버에서 파일을 공유해야 하므로 S3 호환 오브젝트 스토리지 도입을 다시 검토한다."
+    },
+    {
+      "id": "DEC-2026-1029-CACHE",
+      "text": "업로드 이미지 리사이징은 API 서버에서 처리한다.\n결정: 업로드 이미지 리사이징은 별도 이미지 처리 서버 없이 API 서버에서 동기 방식으로 처리한다.\n이유: 현재 업로드 빈도가 낮아 별도 서버를 운영할 필요가 없고, MVP 개발 속도를 우선한다.\n재검토 조건: 가입자 수가 2,000명을 초과하면 이미지 처리 전용 Worker 도입을 다시 검토한다."
+    },
+    {
+      "id": "DEC-2026-1029-EMAIL",
+      "text": "회원가입 인증 메일 발송 서비스 선택\n결정: 외부 메일 발송 서비스(SendGrid)를 사용한다.\n이유: 메일 서버 운영과 스팸 평판 관리 부담을 줄이고 MVP 개발 속도를 우선한다.\n재검토 조건: 가입자 수가 5,000명을 초과하면 메일 발송 비용을 고려해 자체 메일 발송 구조 도입을 다시 검토한다."
+    },
+    {
+      "id": "DEC-2026-1106-AUTHENTICATI",
+      "text": "SSO 도입 미확정\n결정: 현재는 SAML이나 사내에 IDP 연동은 하지 않는 걸로 하죠.\n이유: 지금 구글하고 기터브 로그인만 있어도 사용하는데 문제 없고 실제 고객이 SSO를 요구한 적도 없잖아요\n재검토 조건: 네 첫 번째 유료 기업 고객이 SSO를 계약 조건으로 요구하면 다시 검토하면 될 것 같아요"
+    },
+    {
+      "id": "DEC-2026-1106-DATABASE",
+      "text": "MVP SQLite 유지\n결정: MVP에서는 SQLite 그대로 가죠. 지금 굳이 프로그레스 SQL로 옮기지는 않는 걸로요.\n이유: 어차피 나중에 사용자 늘어나면 옮겨야 할 수도 있으니까요.\n재검토 조건: 네, 그러면 실제 사용자 수가 1,000명을 넘으면 프로그레스 SQL로 전환을 다시 보는 걸로 하죠."
+    },
+    {
+      "id": "DEC-2026-1106-SEARCH",
+      "text": "MVP 레디스 미도입\n결정: 레디스는 당장은 도입하지 않는 걸로 하고 검색 쿼리랑 인덱스를 먼저 개선하죠.\n이유: 레디스부터 붙이면 캐시의 무효화나 운영 문제만 하나 더 생길 수도 있을 것 같아요.\n재검토 조건: 검색 API P95가 800 밀리초를 넘는 상태가 3일 연속 지속되면 레디스 도입을 다시 검토하는 걸로 하죠."
+    },
+    {
+      "id": "DEC-2026-1113-DATABASE",
+      "text": "MVP 스크라이트 사용\n결정: MVP에서는 스크라이트를 사용하겠습니다.\n이유: 지금은 개발 속도가 더 중요하기 때문입니다.\n재검토 조건: 대신 사용자가 천 명을 넘으면 포스트그레스클 전환을 다시 검토하죠."
+    },
+    {
+      "id": "DEC-2026-1113-DEPLOYMENT",
+      "text": "배포 자동화 미확정\n결정: 당분간은 수동 배포 유지하죠.\n이유: 그러면 당분간은 수동 배포 유지하죠 지금은 배포 빈도가 낮아서 자동화하는데 드는 시간이 더 아까운 것 같습니다\n재검토 조건: 프로덕션 배포가 일주일에 5회를 넘으면 기터브 액션 기반 자동 배포를 다시 검토하는 걸로요"
+    },
+    {
+      "id": "DEC-2026-1113-MONITORING",
+      "text": "모니터링 범위 미확정\n결정: 현재는 기본 모니터링만 유지하는 걸로 하죠.\n재검토 조건: 그러면 둘 중 하나만 해당돼도 다시 보는 거 어때요 한 달 안에 원인을 파악하기 어려운 장애가 두 건 이상 발생하거나 장애 분석에 30분 넘게 걸린 사례가 3회 이상 생기면 모니터링 범위를 확대하는 걸 검토하는 걸로요"
+    }
+  ]
+}

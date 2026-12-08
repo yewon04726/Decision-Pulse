@@ -1,0 +1,399 @@
+[
+ {
+  "term": "API",
+  "qid": "Q227704",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "API (동음이의)",
+  "ko_aliases": [],
+  "sitelinks": 29
+ },
+ {
+  "term": "Argo CD",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "Auth0",
+  "qid": "Q56072164",
+  "en_desc": "Identity-as-a-Service company",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "BigQuery",
+  "qid": "Q4904867",
+  "en_desc": "fully managed, scalable data warehouse with built-in machine learning",
+  "ko_label": "빅쿼리",
+  "ko_aliases": [],
+  "sitelinks": 11
+ },
+ {
+  "term": "CI",
+  "qid": "Q219118",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "CI",
+  "ko_aliases": [],
+  "sitelinks": 27
+ },
+ {
+  "term": "Celery",
+  "qid": "Q5057824",
+  "en_desc": "distributed task queue",
+  "ko_label": "셀러리",
+  "ko_aliases": [],
+  "sitelinks": 6
+ },
+ {
+  "term": "ClickHouse",
+  "qid": "Q27825826",
+  "en_desc": "open-source Column-oriented DBMS (columnar database management system) for online analytical processing (OLAP)",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 6
+ },
+ {
+  "term": "CloudFront",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "Cloudflare",
+  "qid": "Q4778915",
+  "en_desc": "American internet infrastructure and website security company",
+  "ko_label": "Cloudflare",
+  "ko_aliases": [
+   "클라우드플레어",
+   "클플"
+  ],
+  "sitelinks": 40
+ },
+ {
+  "term": "Confluence",
+  "qid": "Q941857",
+  "en_desc": "borough of Pennsylvania",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 25
+ },
+ {
+  "term": "Datadog",
+  "qid": "Q16248637",
+  "en_desc": "US IT company",
+  "ko_label": "데이터도그",
+  "ko_aliases": [],
+  "sitelinks": 14
+ },
+ {
+  "term": "Docker",
+  "qid": "Q15206305",
+  "en_desc": "open-source software for deploying and running of containerized applications",
+  "ko_label": "도커",
+  "ko_aliases": [],
+  "sitelinks": 52
+ },
+ {
+  "term": "Docker Compose",
+  "qid": "Q66317867",
+  "en_desc": "software",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "GPU",
+  "qid": "Q228194",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "GPU (동음이의)",
+  "ko_aliases": [],
+  "sitelinks": 21
+ },
+ {
+  "term": "GitHub Actions",
+  "qid": "Q97185096",
+  "en_desc": "software workflow automation from GitHub",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 1
+ },
+ {
+  "term": "Grafana",
+  "qid": "Q43399271",
+  "en_desc": "platform for data analytics and monitoring",
+  "ko_label": "Grafana",
+  "ko_aliases": [],
+  "sitelinks": 18
+ },
+ {
+  "term": "GraphQL",
+  "qid": "Q25104949",
+  "en_desc": "data query language developed by Facebook",
+  "ko_label": "그래프QL",
+  "ko_aliases": [],
+  "sitelinks": 28
+ },
+ {
+  "term": "JWT",
+  "qid": "Q20999400",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "JWT",
+  "ko_aliases": [],
+  "sitelinks": 6
+ },
+ {
+  "term": "Jenkins",
+  "qid": "Q529830",
+  "en_desc": "city in Minnesota",
+  "ko_label": "젱킨스",
+  "ko_aliases": [],
+  "sitelinks": 37
+ },
+ {
+  "term": "Kafka",
+  "qid": "Q510418",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "카프카 (동음이의)",
+  "ko_aliases": [],
+  "sitelinks": 24
+ },
+ {
+  "term": "Keycloak",
+  "qid": "Q42916195",
+  "en_desc": "open-source identity and access management",
+  "ko_label": "키클록",
+  "ko_aliases": [],
+  "sitelinks": 10
+ },
+ {
+  "term": "Kubernetes",
+  "qid": "Q22661306",
+  "en_desc": "software to manage containers on a server-cluster",
+  "ko_label": "쿠버네티스",
+  "ko_aliases": [],
+  "sitelinks": 44
+ },
+ {
+  "term": "LangChain",
+  "qid": "Q117340550",
+  "en_desc": "language model application development framework",
+  "ko_label": "랭체인",
+  "ko_aliases": [],
+  "sitelinks": 15
+ },
+ {
+  "term": "MySQL",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "Nginx",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "Okta",
+  "qid": "Q55627388",
+  "en_desc": "American information technology company",
+  "ko_label": "옥타",
+  "ko_aliases": [],
+  "sitelinks": 14
+ },
+ {
+  "term": "Ollama",
+  "qid": "Q124636097",
+  "en_desc": "software for running large language models (LLMs) on a local computer or in the cloud",
+  "ko_label": "Ollama",
+  "ko_aliases": [],
+  "sitelinks": 15
+ },
+ {
+  "term": "OpenSearch",
+  "qid": "Q1294021",
+  "en_desc": "formats for the sharing of search results suitable for syndication and aggregation",
+  "ko_label": "오픈서치",
+  "ko_aliases": [],
+  "sitelinks": 15
+ },
+ {
+  "term": "OpenTelemetry",
+  "qid": "Q121746046",
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 2
+ },
+ {
+  "term": "PostgreSQL",
+  "qid": "Q192490",
+  "en_desc": "free and open-source relational database management system",
+  "ko_label": "PostgreSQL",
+  "ko_aliases": [],
+  "sitelinks": 58
+ },
+ {
+  "term": "Prometheus",
+  "qid": "Q83160",
+  "en_desc": "Titan, culture hero, and trickster figure in Greek mythology who defied the gods; son of Iapetus",
+  "ko_label": "프로메테우스",
+  "ko_aliases": [],
+  "sitelinks": 100
+ },
+ {
+  "term": "Qdrant",
+  "qid": "Q137839573",
+  "en_desc": "open-source vector similarity search engine",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "REST",
+  "qid": "Q749568",
+  "en_desc": "architectural style for distributed hypermedia systems",
+  "ko_label": "REST",
+  "ko_aliases": [
+   "ReST"
+  ],
+  "sitelinks": 33
+ },
+ {
+  "term": "RabbitMQ",
+  "qid": "Q2081413",
+  "en_desc": "open source message broker, sometimes referred to as \"Rabbit\"",
+  "ko_label": "RabbitMQ",
+  "ko_aliases": [],
+  "sitelinks": 16
+ },
+ {
+  "term": "Redis",
+  "qid": "Q17086822",
+  "en_desc": "American based private computer software company",
+  "ko_label": "레디스",
+  "ko_aliases": [],
+  "sitelinks": 3
+ },
+ {
+  "term": "Redshift",
+  "qid": "Q7306255",
+  "en_desc": "application that adjusts the computer display's color temperature",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 7
+ },
+ {
+  "term": "S3",
+  "qid": "Q245906",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "S3",
+  "ko_aliases": [],
+  "sitelinks": 18
+ },
+ {
+  "term": "SAML",
+  "qid": "Q1630562",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 2
+ },
+ {
+  "term": "SQLite",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "SSO",
+  "qid": "Q236133",
+  "en_desc": "Wikimedia disambiguation page",
+  "ko_label": "SSO",
+  "ko_aliases": [],
+  "sitelinks": 13
+ },
+ {
+  "term": "Sentry",
+  "qid": "Q491609",
+  "en_desc": "fictional character in Marvel Comics",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 14
+ },
+ {
+  "term": "Slack",
+  "qid": "Q17130715",
+  "en_desc": "web-based instant messaging service",
+  "ko_label": "슬랙",
+  "ko_aliases": [],
+  "sitelinks": 36
+ },
+ {
+  "term": "Terraform",
+  "qid": "Q28957072",
+  "en_desc": "software for defining and provisioning a datacenter infrastructure using configuration files",
+  "ko_label": "테라폼",
+  "ko_aliases": [],
+  "sitelinks": 19
+ },
+ {
+  "term": "WebSocket",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "Whisper",
+  "qid": "Q120759195",
+  "en_desc": "machine learning model for speech recognition and transcription",
+  "ko_label": "위스퍼",
+  "ko_aliases": [],
+  "sitelinks": 13
+ },
+ {
+  "term": "gRPC",
+  "qid": "Q26356541",
+  "en_desc": "cross-platform binary RPC protocol",
+  "ko_label": "gRPC",
+  "ko_aliases": [],
+  "sitelinks": 16
+ },
+ {
+  "term": "p95",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "pgvector",
+  "qid": "Q120549692",
+  "en_desc": "Python library",
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ },
+ {
+  "term": "vLLM",
+  "qid": null,
+  "en_desc": null,
+  "ko_label": null,
+  "ko_aliases": [],
+  "sitelinks": 0
+ }
+]

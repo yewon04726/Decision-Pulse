@@ -1,0 +1,394 @@
+{
+  "description": "Code-switch / STT-corrupted technical term mini benchmark (targeted, small). 문서는 이 평가 수행자가 작성 — FINAL blind set 아님.",
+  "documents": {
+    "c01_db_sqlite.md": {
+      "group": "clean",
+      "glossary": [
+        "PostgreSQL",
+        "SQLite",
+        "Redis"
+      ],
+      "discussed_terms": [
+        "PostgreSQL",
+        "SQLite"
+      ],
+      "gold": [
+        {
+          "decision": "이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지하죠",
+          "evidence": "PM 지현: 그럼 이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지하죠.",
+          "canonical_terms": [
+            "PostgreSQL",
+            "SQLite"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "c02_deploy_gha.md": {
+      "group": "clean",
+      "glossary": [
+        "GitHub Actions",
+        "Docker",
+        "Kubernetes"
+      ],
+      "discussed_terms": [
+        "GitHub Actions"
+      ],
+      "gold": [
+        {
+          "decision": "GitHub Actions 배포 자동화는 아직 넣지 않겠습니다",
+          "evidence": "PM 지현: GitHub Actions 배포 자동화는 아직 넣지 않겠습니다.",
+          "canonical_terms": [
+            "GitHub Actions"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "c03_auth_sso.md": {
+      "group": "clean",
+      "glossary": [
+        "SAML",
+        "SSO",
+        "IdP",
+        "OAuth"
+      ],
+      "discussed_terms": [
+        "SAML",
+        "SSO",
+        "IdP"
+      ],
+      "gold": [
+        {
+          "decision": "SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다",
+          "evidence": "PM 지현: 그럼 SAML 기반 SSO와 사내 IdP 연동은 이번 분기에 하지 않습니다.",
+          "canonical_terms": [
+            "SAML",
+            "IdP"
+          ]
+        }
+      ],
+      "tags": [
+        "acronym"
+      ]
+    },
+    "c04_realtime_ws.md": {
+      "group": "clean",
+      "glossary": [
+        "WebSocket",
+        "Kafka",
+        "Redis"
+      ],
+      "discussed_terms": [
+        "WebSocket"
+      ],
+      "gold": [
+        {
+          "decision": "실시간 알림은 WebSocket 도입 없이 polling을 유지하겠습니다",
+          "evidence": "PM 지현: 실시간 알림은 WebSocket 도입 없이 polling을 유지하겠습니다.",
+          "canonical_terms": [
+            "WebSocket"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "c05_monitoring_p95.md": {
+      "group": "clean",
+      "glossary": [
+        "Prometheus",
+        "p95",
+        "Kubernetes"
+      ],
+      "discussed_terms": [
+        "Prometheus",
+        "p95"
+      ],
+      "gold": [
+        {
+          "decision": "Prometheus는 이번엔 도입하지 않고 기존 CloudWatch 대시보드를 계속 쓰죠",
+          "evidence": "PM 지현: Prometheus는 이번엔 도입하지 않고 기존 CloudWatch 대시보드를 계속 쓰죠.",
+          "canonical_terms": [
+            "Prometheus"
+          ],
+          "trigger_terms": [
+            "p95"
+          ]
+        }
+      ],
+      "tags": [
+        "product",
+        "metric"
+      ]
+    },
+    "c06_queue_cache.md": {
+      "group": "clean",
+      "glossary": [
+        "Kafka",
+        "Redis",
+        "PostgreSQL"
+      ],
+      "discussed_terms": [
+        "Kafka",
+        "Redis"
+      ],
+      "gold": [
+        {
+          "decision": "Kafka는 도입하지 않고 DB 테이블 기반 작업 큐로 가죠",
+          "evidence": "PM 지현: Kafka는 도입하지 않고 DB 테이블 기반 작업 큐로 가죠.",
+          "canonical_terms": [
+            "Kafka"
+          ]
+        },
+        {
+          "decision": "세션 캐시는 Redis를 계속 쓰겠습니다",
+          "evidence": "PM 지현: 세션 캐시는 Redis를 계속 쓰겠습니다. 이미 운영 중이고 문제가 없으니까요.",
+          "canonical_terms": [
+            "Redis"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "k01_postgres_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "PostgreSQL",
+        "SQLite"
+      ],
+      "discussed_terms": [
+        "PostgreSQL",
+        "SQLite"
+      ],
+      "gold": [
+        {
+          "decision": "프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠",
+          "evidence": "[00:01:18] PM 지현: 그럼 프로그레스 SQL로 옮기는 건 아직 하지 맙시다. 에스큐엘라이트 그대로 가죠.",
+          "canonical_terms": [
+            "PostgreSQL",
+            "SQLite"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "k02_gha_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "GitHub Actions"
+      ],
+      "discussed_terms": [
+        "GitHub Actions"
+      ],
+      "gold": [
+        {
+          "decision": "기터브 액션 배포 자동화는 다음 분기로 미루고 당분간 수동 배포를 유지합시다",
+          "evidence": "[00:03:09] PM 지현: 기터브 액션 배포 자동화는 다음 분기로 미루고 당분간 수동 배포를 유지합시다.",
+          "canonical_terms": [
+            "GitHub Actions"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "k03_saml_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "SAML",
+        "SSO",
+        "IdP"
+      ],
+      "discussed_terms": [
+        "SAML",
+        "SSO",
+        "IdP"
+      ],
+      "gold": [
+        {
+          "decision": "샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠",
+          "evidence": "[00:05:48] PM 지현: 그러면 샘엘 연동이랑 사내 아이디피 연동은 이번엔 안 하는 걸로 하죠.",
+          "canonical_terms": [
+            "SAML",
+            "IdP"
+          ]
+        }
+      ],
+      "tags": [
+        "acronym"
+      ]
+    },
+    "k04_k8s_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "Kubernetes",
+        "Docker"
+      ],
+      "discussed_terms": [
+        "Kubernetes",
+        "Docker"
+      ],
+      "gold": [
+        {
+          "decision": "쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다",
+          "evidence": "[00:08:20] PM 지현: 쿠버네티스는 도입하지 않고 지금처럼 도커 컴포즈로 운영하겠습니다.",
+          "canonical_terms": [
+            "Kubernetes",
+            "Docker"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "k05_kafka_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "Kafka",
+        "Redis"
+      ],
+      "discussed_terms": [
+        "Kafka",
+        "Redis"
+      ],
+      "gold": [
+        {
+          "decision": "카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠",
+          "evidence": "[00:11:10] PM 지현: 카프카는 이번에 안 쓰고 레디스 스트림으로 알림 큐를 처리하죠.",
+          "canonical_terms": [
+            "Kafka",
+            "Redis"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "k06_apigw_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "API Gateway"
+      ],
+      "discussed_terms": [
+        "API Gateway"
+      ],
+      "gold": [
+        {
+          "decision": "에이피아이 게이트웨이는 아직 붙이지 않고 엔진엑스 설정으로 가겠습니다",
+          "evidence": "[00:14:12] PM 지현: 에이피아이 게이트웨이는 아직 붙이지 않고 엔진엑스 설정으로 가겠습니다.",
+          "canonical_terms": [
+            "API Gateway"
+          ]
+        }
+      ],
+      "tags": [
+        "acronym",
+        "product"
+      ]
+    },
+    "k07_websocket_stt.md": {
+      "group": "corrupted",
+      "glossary": [
+        "WebSocket"
+      ],
+      "discussed_terms": [
+        "WebSocket"
+      ],
+      "gold": [
+        {
+          "decision": "채팅은 웹 소켓으로 바꾸는 걸로 하죠",
+          "evidence": "[00:16:38] PM 지현: 그럼 채팅은 웹 소켓으로 바꾸는 걸로 하죠.",
+          "canonical_terms": [
+            "WebSocket"
+          ]
+        }
+      ],
+      "tags": [
+        "product"
+      ]
+    },
+    "n01_unrelated.md": {
+      "group": "negative",
+      "glossary": [
+        "PostgreSQL",
+        "Redis",
+        "Kafka"
+      ],
+      "discussed_terms": [],
+      "gold": [],
+      "tags": [
+        "negative"
+      ]
+    },
+    "n02_undecided.md": {
+      "group": "negative",
+      "glossary": [
+        "Redis"
+      ],
+      "discussed_terms": [
+        "Redis"
+      ],
+      "gold": [],
+      "tags": [
+        "negative"
+      ]
+    },
+    "n03_idea.md": {
+      "group": "negative",
+      "glossary": [
+        "Kubernetes",
+        "Docker"
+      ],
+      "discussed_terms": [
+        "Kubernetes",
+        "Docker"
+      ],
+      "gold": [],
+      "tags": [
+        "negative"
+      ]
+    },
+    "n04_past_status.md": {
+      "group": "negative",
+      "glossary": [
+        "GitHub Actions",
+        "PostgreSQL"
+      ],
+      "discussed_terms": [
+        "GitHub Actions",
+        "PostgreSQL"
+      ],
+      "gold": [],
+      "tags": [
+        "negative"
+      ]
+    },
+    "n05_reversed.md": {
+      "group": "negative",
+      "glossary": [
+        "Kafka",
+        "WebSocket"
+      ],
+      "discussed_terms": [
+        "Kafka"
+      ],
+      "gold": [],
+      "tags": [
+        "negative"
+      ]
+    }
+  }
+}

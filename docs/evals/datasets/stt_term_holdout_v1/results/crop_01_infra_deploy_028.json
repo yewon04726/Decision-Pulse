@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,960"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1960
+			},
+			"text": " The price is $1.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:00,030",
+						"to": "00:00:00,330"
+					},
+					"offsets": {
+						"from": 30,
+						"to": 330
+					},
+					"id": 440,
+					"p": 0.811857,
+					"t_dtw": -1
+				},
+				{
+					"text": " price",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,870"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 870
+					},
+					"id": 3218,
+					"p": 0.614479,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:01,020",
+						"to": "00:00:01,140"
+					},
+					"offsets": {
+						"from": 1020,
+						"to": 1140
+					},
+					"id": 307,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": " $",
+					"timestamps": {
+						"from": "00:00:01,140",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1140,
+						"to": 1250
+					},
+					"id": 1848,
+					"p": 0.892756,
+					"t_dtw": -1
+				},
+				{
+					"text": "1",
+					"timestamps": {
+						"from": "00:00:01,250",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1250,
+						"to": 1500
+					},
+					"id": 16,
+					"p": 0.880274,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:01,940"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 1940
+					},
+					"id": 13,
+					"p": 0.997995,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_98]",
+					"timestamps": {
+						"from": "00:00:01,960",
+						"to": "00:00:01,960"
+					},
+					"offsets": {
+						"from": 1960,
+						"to": 1960
+					},
+					"id": 50463,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,143 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,940"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 940
+			},
+			"text": " A cup of coffee.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.46211,
+					"t_dtw": -1
+				},
+				{
+					"text": " A",
+					"timestamps": {
+						"from": "00:00:00,030",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 30,
+						"to": 930
+					},
+					"id": 316,
+					"p": 0.0178642,
+					"t_dtw": -1
+				},
+				{
+					"text": " cup",
+					"timestamps": {
+						"from": "00:00:00,930",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 930,
+						"to": 930
+					},
+					"id": 4414,
+					"p": 0.691998,
+					"t_dtw": -1
+				},
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:00,930",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 930,
+						"to": 930
+					},
+					"id": 295,
+					"p": 0.972031,
+					"t_dtw": -1
+				},
+				{
+					"text": " coffee",
+					"timestamps": {
+						"from": "00:00:00,930",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 930,
+						"to": 930
+					},
+					"id": 4982,
+					"p": 0.534677,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,930",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 930,
+						"to": 930
+					},
+					"id": 13,
+					"p": 0.496296,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_47]",
+					"timestamps": {
+						"from": "00:00:00,940",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 940,
+						"to": 940
+					},
+					"id": 50412,
+					"p": 0.973547,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

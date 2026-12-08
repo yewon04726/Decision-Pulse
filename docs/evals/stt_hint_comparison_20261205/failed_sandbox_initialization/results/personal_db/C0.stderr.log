@@ -1,0 +1,12 @@
+src/ggml-backend.cpp:345: GGML_ASSERT(buffer) failed
+WARNING: Using native backtrace. Set GGML_BACKTRACE_LLDB for more info.
+WARNING: GGML_BACKTRACE_LLDB may cause native MacOS Terminal.app to crash.
+See: https://github.com/ggml-org/llama.cpp/pull/17869
+0   libggml-base.0.28.0.dylib           0x0000000100a61804 ggml_print_backtrace + 276
+1   libggml-base.0.28.0.dylib           0x0000000100aa6cf4 ggml_abort + 156
+2   libggml-base.0.28.0.dylib           0x0000000100a7347c ggml_backend_buffer_set_usage + 0
+3   libwhisper.1.9.5.dylib              0x000000010097d1b8 whisper_init_with_params_no_state + 6348
+4   libwhisper.1.9.5.dylib              0x000000010097b738 whisper_init_from_file_with_params_no_state + 216
+5   libwhisper.1.9.5.dylib              0x000000010097d954 whisper_init_from_file_with_params + 40
+6   whisper-cli                         0x000000010086e66c main + 2036
+7   dyld                                0x0000000184ec04e4 start + 6992

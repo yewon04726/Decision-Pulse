@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,900"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1900
+			},
+			"text": " The event is Revit MQ.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.760393,
+					"t_dtw": -1
+				},
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,330"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 330
+					},
+					"id": 440,
+					"p": 0.173361,
+					"t_dtw": -1
+				},
+				{
+					"text": " event",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,880"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 880
+					},
+					"id": 2280,
+					"p": 0.560758,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:01,100"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 1100
+					},
+					"id": 307,
+					"p": 0.353134,
+					"t_dtw": -1
+				},
+				{
+					"text": " Re",
+					"timestamps": {
+						"from": "00:00:01,100",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 1100,
+						"to": 1320
+					},
+					"id": 1300,
+					"p": 0.0947656,
+					"t_dtw": -1
+				},
+				{
+					"text": "vit",
+					"timestamps": {
+						"from": "00:00:01,320",
+						"to": "00:00:01,570"
+					},
+					"offsets": {
+						"from": 1320,
+						"to": 1570
+					},
+					"id": 10398,
+					"p": 0.951351,
+					"t_dtw": -1
+				},
+				{
+					"text": " M",
+					"timestamps": {
+						"from": "00:00:01,680",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1680,
+						"to": 1760
+					},
+					"id": 376,
+					"p": 0.674757,
+					"t_dtw": -1
+				},
+				{
+					"text": "Q",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1890
+					},
+					"id": 48,
+					"p": 0.984495,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,890",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1890,
+						"to": 1890
+					},
+					"id": 13,
+					"p": 0.364027,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_95]",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 1900
+					},
+					"id": 50460,
+					"p": 0.956013,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

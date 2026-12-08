@@ -3,17 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BellRing, Check, Loader2, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { BellRing, Check, Loader2 } from "lucide-react";
 import { acknowledgeReviewEvent, getOpenReviewAlerts } from "@/lib/client-api";
-import { formatNumber, formatReviewTrigger } from "@/lib/metrics";
+import { formatReviewTrigger } from "@/lib/metrics";
 import type { ReviewEvent } from "@/lib/types";
 
 const POLL_MS = 10_000;
-
-function time(iso: string) {
-  return iso.replace("T", " ").slice(0, 19);
-}
 
 /**
  * backend review monitor가 감지한 REVIEW_DUE 알림 (새로고침 없이 10초마다 polling).
@@ -59,55 +54,43 @@ export function ReviewAlerts({ projectId }: { projectId: number }) {
   }
 
   if (events.length === 0) return null;
+  // 가장 최근에 감지된 알림이 왼쪽
+  const sorted = [...events].sort((a, b) => b.detected_at.localeCompare(a.detected_at));
 
   return (
-    <div className="animate-rise mb-12 border-l-2 border-accent bg-surface px-5 py-4 sm:px-6" role="alert">
+    <section className="animate-rise mb-12" role="alert" aria-label="재검토가 필요한 결정">
       <div className="flex items-center gap-2.5 text-sm font-semibold text-ink">
         <BellRing className="size-4 text-accent-ink" />
         재검토가 필요한 결정이 있습니다
-        <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold tabular-nums text-white">{events.length}</span>
+        <span className="rounded-full bg-accent px-2 py-0.5 text-[14.5px] font-semibold tabular-nums text-white">{events.length}</span>
       </div>
-      <ul className="mt-2 divide-y divide-line">
-        {events.map((e) => (
-          <li key={e.id} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0 space-y-1">
-              <Link href={`/decisions/${e.decision_id}`} className="text-[15px] font-medium text-ink underline-offset-4 hover:underline">
+      {/* 제목 너비 정도의 네모를 한 줄로. 네모를 누르면 Review Memo, 오른쪽 아래 체크 = 확인 */}
+      <ul className="-mx-1 mt-3 flex gap-4 overflow-x-auto px-1 pb-3 pt-1 [scrollbar-width:thin]">
+        {sorted.map((e) => (
+          <li key={e.id} className="relative flex w-fit min-w-44 max-w-xs shrink-0 flex-col rounded-xl border border-accent/40 bg-surface transition-colors hover:border-ink">
+            <Link href={`/decisions/${e.decision_id}#review-memo`} className="group block px-5 pb-10 pt-4">
+              <span className="block text-lg font-semibold leading-snug tracking-[-0.02em] text-ink group-hover:underline group-hover:underline-offset-4">
                 {e.decision_title ?? e.decision_id}
-              </Link>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-                {Object.entries(e.observed ?? {}).map(([name, m]) => (
-                  <span key={name}>
-                    현재 <span className="font-mono">{name}</span>:{" "}
-                    <span className="font-semibold text-accent-ink">
-                      {formatNumber(m.value)} {m.unit}
-                    </span>
-                  </span>
-                ))}
-                <span>
-                  재검토 조건: <span className="font-mono">{formatReviewTrigger(e.trigger)}</span>
+              </span>
+              {e.trigger && (
+                <span className="mt-1.5 block truncate font-mono text-xs text-muted" title={formatReviewTrigger(e.trigger)}>
+                  {formatReviewTrigger(e.trigger)}
                 </span>
-                <span className="tabular-nums">감지 시각: {time(e.detected_at)}</span>
-              </div>
-              {e.resolved_at && (
-                <p className="text-xs text-muted">이후 조건이 다시 풀렸습니다 ({time(e.resolved_at)})</p>
               )}
-            </div>
-            <div className="flex shrink-0 gap-2">
-              <Link
-                href={`/decisions/${e.decision_id}#review-memo`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink px-3 text-xs font-medium text-white transition-colors hover:bg-ink-2"
-              >
-                <Sparkles className="size-3.5" />
-                Review Memo
-              </Link>
-              <Button variant="secondary" size="sm" disabled={busy !== null} onClick={() => acknowledge(e.id)} className="shrink-0">
-                {busy === e.id ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}
-                확인
-              </Button>
-            </div>
+            </Link>
+            <button
+              type="button"
+              onClick={() => acknowledge(e.id)}
+              disabled={busy !== null}
+              aria-label={`${e.decision_title ?? e.decision_id} 확인`}
+              title="확인"
+              className="absolute bottom-2.5 right-3 rounded-full p-1 text-muted transition-colors hover:bg-ok/10 hover:text-ok disabled:opacity-50"
+            >
+              {busy === e.id ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
+            </button>
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }

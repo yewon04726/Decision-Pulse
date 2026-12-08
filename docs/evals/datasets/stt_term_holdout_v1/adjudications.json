@@ -1,0 +1,18 @@
+{
+ "note": "녹음·결과 고정 후 발견한 정답/해석 정정. 원본 대본·gold·결과 수치는 바꾸지 않는다.",
+ "items": [
+  {
+   "date": "2026-12-06",
+   "script": "01_infra_deploy",
+   "line": "빌드 시간이 이십 분을 넘는 상태가…",
+   "type": "reader_deviation",
+   "detail": "화자가 '이십 분' 대신 '12분'이라고 읽었다 (사용자 확인). STT '12분'은 발화를 정확히 적은 것이다. RESULTS.md의 '숫자 오인식 관찰'은 철회한다. 용어 지표에는 영향 없음."
+  },
+  {
+   "date": "2026-12-06",
+   "script": "02_data_search, 04_observability_ai, 05_weekly_long",
+   "type": "gold_coverage_gap",
+   "detail": "대본의 'DB'를 gold 용어로 표시하지 않았다. 후보 '디비→DB' 3건은 표기가 맞지만 자동 채점에서 '틀림'으로 집계됨. 자동 수치는 그대로 두고 해석에서만 구분."
+  }
+ ]
+}

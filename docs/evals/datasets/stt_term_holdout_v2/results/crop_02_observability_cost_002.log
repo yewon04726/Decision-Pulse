@@ -1,0 +1,4 @@
+returncode=0
+read_audio_data: reading audio data from '/Users/yewon/Projects/decision-debt/docs/evals/datasets/stt_term_holdout_v2/results/crop_02_observability_cost_002.wav' ...
+read_audio_data: trying to decode with miniaudio
+output_json: saving output to '/Users/yewon/Projects/decision-debt/docs/evals/datasets/stt_term_holdout_v2/results/crop_02_observability_cost_002.json'

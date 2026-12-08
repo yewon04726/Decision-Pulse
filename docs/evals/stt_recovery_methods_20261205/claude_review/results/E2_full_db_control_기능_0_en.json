@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,280"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1280
+			},
+			"text": " I'm going to use the MVP",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,060"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 60
+					},
+					"id": 286,
+					"p": 0.401308,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,060",
+						"to": "00:00:00,190"
+					},
+					"offsets": {
+						"from": 60,
+						"to": 190
+					},
+					"id": 478,
+					"p": 0.940639,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,190",
+						"to": "00:00:00,510"
+					},
+					"offsets": {
+						"from": 190,
+						"to": 510
+					},
+					"id": 516,
+					"p": 0.990554,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,530",
+						"to": "00:00:00,530"
+					},
+					"offsets": {
+						"from": 530,
+						"to": 530
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " use",
+					"timestamps": {
+						"from": "00:00:00,670",
+						"to": "00:00:00,850"
+					},
+					"offsets": {
+						"from": 670,
+						"to": 850
+					},
+					"id": 764,
+					"p": 0.57657,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,850",
+						"to": "00:00:01,050"
+					},
+					"offsets": {
+						"from": 850,
+						"to": 1050
+					},
+					"id": 264,
+					"p": 0.951786,
+					"t_dtw": -1
+				},
+				{
+					"text": " MVP",
+					"timestamps": {
+						"from": "00:00:01,050",
+						"to": "00:00:01,270"
+					},
+					"offsets": {
+						"from": 1050,
+						"to": 1270
+					},
+					"id": 37151,
+					"p": 0.998772,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_64]",
+					"timestamps": {
+						"from": "00:00:01,280",
+						"to": "00:00:01,280"
+					},
+					"offsets": {
+						"from": 1280,
+						"to": 1280
+					},
+					"id": 50429,
+					"p": 0.983937,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

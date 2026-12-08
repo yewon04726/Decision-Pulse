@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1400
+			},
+			"text": " I'll show you how to make a video.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,040"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 40
+					},
+					"id": 286,
+					"p": 0.994187,
+					"t_dtw": -1
+				},
+				{
+					"text": "'ll",
+					"timestamps": {
+						"from": "00:00:00,040",
+						"to": "00:00:00,180"
+					},
+					"offsets": {
+						"from": 40,
+						"to": 180
+					},
+					"id": 603,
+					"p": 0.549672,
+					"t_dtw": -1
+				},
+				{
+					"text": " show",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,300"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 300
+					},
+					"id": 855,
+					"p": 0.918047,
+					"t_dtw": -1
+				},
+				{
+					"text": " you",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,510"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 510
+					},
+					"id": 291,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " how",
+					"timestamps": {
+						"from": "00:00:00,510",
+						"to": "00:00:00,650"
+					},
+					"offsets": {
+						"from": 510,
+						"to": 650
+					},
+					"id": 577,
+					"p": 0.903397,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,650",
+						"to": "00:00:00,740"
+					},
+					"offsets": {
+						"from": 650,
+						"to": 740
+					},
+					"id": 281,
+					"p": 0.999718,
+					"t_dtw": -1
+				},
+				{
+					"text": " make",
+					"timestamps": {
+						"from": "00:00:00,740",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 740,
+						"to": 930
+					},
+					"id": 652,
+					"p": 0.46058,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,930",
+						"to": "00:00:00,970"
+					},
+					"offsets": {
+						"from": 930,
+						"to": 970
+					},
+					"id": 257,
+					"p": 0.520977,
+					"t_dtw": -1
+				},
+				{
+					"text": " video",
+					"timestamps": {
+						"from": "00:00:00,970",
+						"to": "00:00:01,150"
+					},
+					"offsets": {
+						"from": 970,
+						"to": 1150
+					},
+					"id": 960,
+					"p": 0.999989,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,170",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1170,
+						"to": 1390
+					},
+					"id": 13,
+					"p": 0.999474,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_70]",
+					"timestamps": {
+						"from": "00:00:01,400",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1400,
+						"to": 1400
+					},
+					"id": 50435,
+					"p": 0.999998,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

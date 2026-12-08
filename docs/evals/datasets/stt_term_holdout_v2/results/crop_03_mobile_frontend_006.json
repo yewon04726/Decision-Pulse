@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,020"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1020
+			},
+			"text": " It's a very important thing.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,070"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 70
+					},
+					"id": 467,
+					"p": 0.48198,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:00,070",
+						"to": "00:00:00,140"
+					},
+					"offsets": {
+						"from": 70,
+						"to": 140
+					},
+					"id": 311,
+					"p": 0.989674,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,170"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 170
+					},
+					"id": 257,
+					"p": 0.999367,
+					"t_dtw": -1
+				},
+				{
+					"text": " very",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,320"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 320
+					},
+					"id": 588,
+					"p": 0.697277,
+					"t_dtw": -1
+				},
+				{
+					"text": " important",
+					"timestamps": {
+						"from": "00:00:00,320",
+						"to": "00:00:00,610"
+					},
+					"offsets": {
+						"from": 320,
+						"to": 610
+					},
+					"id": 1021,
+					"p": 0.488748,
+					"t_dtw": -1
+				},
+				{
+					"text": " thing",
+					"timestamps": {
+						"from": "00:00:00,830",
+						"to": "00:00:00,860"
+					},
+					"offsets": {
+						"from": 830,
+						"to": 860
+					},
+					"id": 551,
+					"p": 0.999935,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,860",
+						"to": "00:00:01,010"
+					},
+					"offsets": {
+						"from": 860,
+						"to": 1010
+					},
+					"id": 13,
+					"p": 0.982388,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_51]",
+					"timestamps": {
+						"from": "00:00:01,020",
+						"to": "00:00:01,020"
+					},
+					"offsets": {
+						"from": 1020,
+						"to": 1020
+					},
+					"id": 50416,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

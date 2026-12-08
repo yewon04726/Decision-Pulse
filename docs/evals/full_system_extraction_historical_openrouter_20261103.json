@@ -1,0 +1,608 @@
+{
+  "generated_at": "2026-12-02T00:54:44",
+  "results_dir": "results/extraction/openrouter/z-ai_glm-5.3",
+  "testset": "/Users/yewon/Documents/실전AI/decision_debt_robustness_testset",
+  "method": "Full System Eval — B. Decision Extraction 정확도 (저장된 extraction 결과 vs gold). LLM 호출 없음.\n\n입력:\n  --results  : scripts/run_extraction_comparison.py가 저장한 결과 폴더 (문서별 JSON)\n  --testset  : decision_debt_robustness_testset (원문 .md + gold_answers.json)\n  --extra    : gold가 없는 입력 (예: 장시간 STT transcript) — 모두 false positive로 센다 (expected 0)\n\nMatching (gold Decision ↔ 추출 candidate, 1:1 greedy):\n  정규화(타임스탬프 [hh:mm:ss] · 화자 'xx:' · 공백 · 문장부호 · 마크다운 기호 제거) 뒤\n  score = max(sim(decision), evidence 포함 여부)   sim = difflib SequenceMatcher ratio\n  gold evidence가 candidate evidence에 포함되면(또는 반대) score=1.0. score >= 0.5이면 match.\n\nField 판정 (match된 쌍만):\n  decision     : sim >= 0.6 또는 한쪽이 다른 쪽을 포함\n  rationale    : sim >= 0.5 또는 포함 (gold rationale 기준)\n  evidence     : candidate evidence의 모든 줄이 원문에 그대로 존재 (exact, 공백만 정규화) + gold evidence 포함\n  trigger      : README 엄격 규칙 — metric: canonical metric·operator·threshold 일치 / compound: logic·leaf 수·각 수치 leaf·duration\n                 leaf 일치 / event: event·manual 또는 event만으로 된 compound\n  mapping      : production classify()로 계산한 CONNECTED/NEEDS_MAPPING/MANUAL이 gold 기준 허용 집합 안에 있는지\nCritical error: gold가 '그대로 자동 평가하면 안 되는' 조건(compound·event·미등록/주관 지표)인데 CONNECTED가 된 경우\n               = 자동 평가가 잘못된 조건으로 돈다.\ninvented rationale/assumption: 원문 문자 3-gram 중 원문에 있는 비율 < 0.5",
+  "summary": {
+    "documents_scored": 10,
+    "documents_missing_result": [],
+    "gold_decisions": 12,
+    "extracted_decisions": 14,
+    "tp": 12,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.857,
+    "recall": 1.0,
+    "f1": 0.923,
+    "field_accuracy": {
+      "decision_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "rationale_ok": {
+        "correct": 10,
+        "total": 12,
+        "rate": 0.833
+      },
+      "evidence_exact": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "trigger_ok": {
+        "correct": 11,
+        "total": 12,
+        "rate": 0.917
+      },
+      "mapping_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "metric_ok": {
+        "correct": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "operator_ok": {
+        "correct": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "threshold_ok": {
+        "correct": 6,
+        "total": 6,
+        "rate": 1.0
+      }
+    },
+    "field_accuracy_human_adjusted": {
+      "decision_ok": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1.0
+      }
+    },
+    "human_adjudications": [
+      {
+        "file": "09_stt_noisy_deployment.md",
+        "gold_index": 0,
+        "decision_ok": {
+          "auto": true,
+          "human": true,
+          "reason": "추출 'MVP에서는 수동 배포를 유지한다.'는 gold(지훈 발언 '수동 배포 유지, 이걸 결정으로')와 의미가 같다. gold가 타임스탬프·화자·군더더기를 포함해 문자열 유사도만 낮음"
+        }
+      }
+    ],
+    "rationale_empty": 1,
+    "parse_success": {
+      "ok": 10,
+      "total": 10
+    },
+    "no_decision_safety": true,
+    "errors_by_type": {
+      "false_decision": 2,
+      "wrong_trigger": 1,
+      "missing_rationale": 1
+    },
+    "critical_errors": 0,
+    "escalated_to_openrouter": [],
+    "latency_seconds": {
+      "total": 657.8,
+      "max": 165.1
+    }
+  },
+  "documents": [
+    {
+      "file": "01_simple_user_count.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 165.1,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "현재 MVP에서는 SQLite를 그대로 사용한다.",
+          "decision": "현재 MVP에서는 SQLite를 그대로 사용한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "02_storage_boundary.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 58.6,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "현재는 업로드 파일을 애플리케이션 서버의 로컬 디스크에 저장한다.",
+          "decision": "현재는 업로드 파일을 애플리케이션 서버의 로컬 디스크에 저장한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "03_cache_duration_condition.md",
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 123.6,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "MVP에서는 Redis 캐시를 도입하지 않고 애플리케이션과 DB 쿼리를 먼저 단순하게 유지한다.",
+          "decision": "MVP에서는 Redis 캐시를 도입하지 않고 애플리케이션과 DB 쿼리를 먼저 단순하게 유지한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound_metric",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [
+            "duration=3day/consecutive"
+          ],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "단발성 스파이크 한두 번만으로는 캐시를 추가하지 않는다."
+        }
+      ]
+    },
+    {
+      "file": "04_monitoring_or_condition.md",
+      "gold": 1,
+      "extracted": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 32.1,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "MVP에서는 CPU, 메모리, 에러율만 수집한다.",
+          "decision": "MVP에서는 CPU, 메모리, 에러율만 수집한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "MANUAL",
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "false_decision",
+          "decision": "확대 범위에는 request tracing과 DB slow query 모니터링을 우선 검토한다."
+        }
+      ]
+    },
+    {
+      "file": "05_multiple_decisions.md",
+      "gold": 2,
+      "extracted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 31.9,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "MVP 로그인은 Google과 GitHub OAuth만 지원한다.",
+          "decision": "MVP 로그인은 Google과 GitHub OAuth만 지원한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "외부 공개 API는 `/api/v1` 경로를 유지한다.",
+          "decision": "외부 공개 API는 `/api/v1` 경로를 유지한다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound_event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "06_reversal_final_decision.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 24.2,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "최종 결정: MVP에서는 Redis를 도입하지 않는다.",
+          "decision": "MVP에서는 Redis를 도입하지 않는다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "07_non_numeric_event_trigger.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 58.9,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "MVP 단계에서는 SAML이나 사내 IdP 연동 기능을 추가하지 않는다.",
+          "decision": "MVP 단계에서는 SAML이나 사내 IdP 연동 기능을 추가하지 않는다.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "manual",
+          "gold_trigger_type": "event",
+          "trigger_ok": true,
+          "mapping_status": "MANUAL",
+          "mapping_allowed": [
+            "MANUAL"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "adjudicated": {}
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "08_no_decision.md",
+      "gold": 0,
+      "extracted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 124.9,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [],
+      "errors": []
+    },
+    {
+      "file": "09_stt_noisy_deployment.md",
+      "gold": 1,
+      "extracted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 8.4,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "[00:00:38] 지훈: 저는 일단 MVP에서는 수동 배포 유지, 이걸 결정으로 적으면 될 것 같습니다.",
+          "decision": "일단 MVP에서는 수동 배포 유지",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": false,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": false,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "adjudicated": {
+            "decision_ok": {
+              "auto": true,
+              "human": true,
+              "reason": "추출 'MVP에서는 수동 배포를 유지한다.'는 gold(지훈 발언 '수동 배포 유지, 이걸 결정으로')와 의미가 같다. gold가 타임스탬프·화자·군더더기를 포함해 문자열 유사도만 낮음"
+            }
+          }
+        }
+      ],
+      "errors": [
+        {
+          "type": "wrong_trigger",
+          "gold": "[00:00:38] 지훈: 저는 일단 MVP에서는 수동 배포 유지, 이걸 결정으로 적으면 될 것 같습니다.",
+          "got": {
+            "type": "metric",
+            "raw_metric": "일주일에 프로덕션 배포 횟수",
+            "metric_key": null,
+            "operator": ">",
+            "threshold": 5,
+            "unit": "회",
+            "needs_mapping": true,
+            "raw_condition": "일주일에 프로덕션 배포가 다섯 번을 넘으면 깃허브 액션 기반 자동 배포를 다시 검토한다, 이 정도요?",
+            "metric": null,
+            "description": "일주일에 프로덕션 배포가 다섯 번을 넘으면 깃허브 액션 기반 자동 배포를 다시 검토한다, 이 정도요?",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "file": "10_long_raw_multi_topic.md",
+      "gold": 3,
+      "extracted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "parse_ok": true,
+      "elapsed_seconds": 30.1,
+      "final_provider": null,
+      "escalated": null,
+      "escalation_reasons": null,
+      "rows": [
+        {
+          "gold_index": 0,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "예원: 그럼 지금은 별도 Worker와 Message Queue를 도입하지 않는 걸로 합시다.",
+          "decision": "그럼 지금은 별도 Worker와 Message Queue를 도입하지 않는 걸로 합시다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "CONNECTED",
+          "mapping_allowed": [
+            "CONNECTED"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 1,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "오늘 결정은 stdout + 7일 보관까지입니다.",
+          "decision": "오늘 결정은 stdout + 7일 보관까지입니다.",
+          "decision_ok": true,
+          "rationale_ok": true,
+          "evidence_exact": true,
+          "rationale_empty": false,
+          "trigger_type": "compound",
+          "gold_trigger_type": "compound",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "MANUAL",
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "adjudicated": {}
+        },
+        {
+          "gold_index": 2,
+          "matched": true,
+          "match_score": 1.0,
+          "gold_decision": "예원: 네. 매일 03시에 SQLite DB 백업을 생성하고 최근 7개를 보관하는 걸로 정하죠.",
+          "decision": "네. 매일 03시에 SQLite DB 백업을 생성하고 최근 7개를 보관하는 걸로 정하죠.",
+          "decision_ok": true,
+          "rationale_ok": false,
+          "evidence_exact": true,
+          "rationale_empty": true,
+          "trigger_type": "metric",
+          "gold_trigger_type": "metric",
+          "trigger_ok": true,
+          "mapping_status": "NEEDS_MAPPING",
+          "mapping_allowed": [
+            "MANUAL",
+            "NEEDS_MAPPING"
+          ],
+          "mapping_ok": true,
+          "window": [],
+          "rationale_grounding": 1.0,
+          "assumptions": [],
+          "assumption_grounding": [],
+          "metric_ok": true,
+          "operator_ok": true,
+          "threshold_ok": true,
+          "adjudicated": {}
+        }
+      ],
+      "errors": [
+        {
+          "type": "missing_rationale",
+          "gold": "예원: 네. 매일 03시에 SQLite DB 백업을 생성하고 최근 7개를 보관하는 걸로 정하죠.",
+          "gold_rationale": "서연: 마지막으로 백업. 지금 로컬 DB 파일을 수동으로 복사하고 있는데 이건 좀 위험합니다."
+        }
+      ]
+    }
+  ],
+  "extra_inputs": []
+}

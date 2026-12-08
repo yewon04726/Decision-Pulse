@@ -282,6 +282,8 @@ class Decision(BaseModel):
     human_verified: bool  # Decision Candidate를 사람이 검토하고 승인했는지
     evidence: list[Evidence]
     superseded_by: str | None = None
+    supersedes: str | None = None
+    folder_id: str | None = None
     created_at: str | None
     updated_at: str | None
     history: list[Revision]
@@ -422,7 +424,7 @@ class AgentChatResponse(BaseModel):
     answer: str  # Agent 마지막 라운드 출력 (중간 Thought 제외)
     raw_answer: str  # Dify Answer 노드 원문 (중간 Thought 포함될 수 있음)
     # backend가 답변을 표준 응답으로 대체한 이유 (no_evidence: 근거 0건 / non_korean: 재질문 후에도 중국어 답변)
-    guard: Literal["no_evidence", "non_korean"] | None = None
+    guard: Literal["no_evidence", "non_korean", "superseded_evidence"] | None = None
     retrieval: list[RetrievedChunk]
     tool_calls: list[ToolCall]
     conversation_id: str | None
@@ -758,3 +760,31 @@ class DeepReviewRun(BaseModel):
     created_at: str
     started_at: str | None
     completed_at: str | None
+
+
+class ApprovalOptions(BaseModel):
+    model_config = {"extra": "forbid"}
+    folder_id: str | None = None
+    supersedes: str | None = None
+
+
+class FolderCreate(BaseModel):
+    project_id: int
+    name: str = Field(min_length=1, max_length=80)
+
+
+class FolderRename(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+
+
+class FolderMove(BaseModel):
+    model_config = {"extra": "forbid"}
+    project_id: int
+    ids: list[str] = Field(min_length=1, max_length=500)
+    folder_id: str | None = None
+
+
+class FolderUndo(BaseModel):
+    project_id: int
+    expected_folder_id: str | None = None
+    previous: dict[str, str | None] = Field(min_length=1, max_length=500)

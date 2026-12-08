@@ -131,16 +131,21 @@ export function AgentChat({
                 >
                   {m.response.answer}
                   {m.response.guard === "no_evidence" && (
-                    <span className="mt-2 block text-[11px] text-faint">
+                    <span className="mt-2 block text-[14.5px] text-faint">
                       검색된 근거 문서가 없어 모델 생성 답변 대신 표준 응답을 표시합니다.
                     </span>
                   )}
                   {m.response.guard === "non_korean" && (
-                    <span className="mt-2 block text-[11px] text-faint">
+                    <span className="mt-2 block text-[14.5px] text-faint">
                       모델이 두 번 모두 중국어로 답해 답변을 표시하지 않습니다. (Evidence / Tool Activity는 실제 실행 결과)
                     </span>
                   )}
-                  <span className="mt-2 flex gap-3 text-[11px] text-faint">
+                  {m.response.guard === "superseded_evidence" && (
+                    <span className="mt-2 block text-[14.5px] text-faint">
+                      과거 버전의 검색 근거 대신 현재 승인된 결정과 조건을 표시합니다.
+                    </span>
+                  )}
+                  <span className="mt-2 flex gap-3 text-[14.5px] text-faint">
                     <span>근거 {m.response.retrieval.length}건</span>
                     <span>tool call {m.response.tool_calls.length}회</span>
                     <span>{(m.response.latency_ms / 1000).toFixed(1)}s</span>
@@ -197,7 +202,7 @@ export function AgentChat({
                       <div className="flex items-center gap-2">
                         {src && <SourceTypeBadge type={src.type} />}
                         <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink">{r.title}</span>
-                        <span className="font-mono text-[11px] tabular-nums text-muted">{r.score.toFixed(2)}</span>
+                        <span className="font-mono text-[14.5px] tabular-nums text-muted">{r.score.toFixed(2)}</span>
                       </div>
                       <p className="mt-1.5 line-clamp-4 text-xs text-ink-2">{r.snippet}</p>
                     </li>
@@ -223,7 +228,7 @@ export function AgentChat({
                     <span className="font-semibold text-ink">CALL {t.name}</span>
                     <span
                       className={cn(
-                        "ml-auto rounded px-1.5 py-0.5 text-[10px] font-semibold",
+                        "ml-auto rounded px-1.5 py-0.5 text-[14px] font-semibold",
                         t.status === "success" ? "bg-surface text-ink-2" : "bg-danger-soft text-danger",
                       )}
                     >
@@ -232,17 +237,17 @@ export function AgentChat({
                   </div>
                   <div className="space-y-2 px-3 py-2.5">
                     <div>
-                      <div className="text-[10px] uppercase text-faint">input</div>
+                      <div className="text-[14px] uppercase text-faint">input</div>
                       <pre className="mt-0.5 whitespace-pre-wrap text-ink-2">{JSON.stringify(t.arguments, null, 2)}</pre>
                     </div>
                     <div>
-                      <div className="text-[10px] uppercase text-faint">output</div>
+                      <div className="text-[14px] uppercase text-faint">output</div>
                       <pre className="mt-0.5 whitespace-pre-wrap text-ink-2">{JSON.stringify(t.result, null, 2)}</pre>
                     </div>
                   </div>
                 </li>
               ))}
-              <li className="px-1 text-[11px] text-faint">
+              <li className="px-1 text-[14.5px] text-faint">
                 ROUND {Math.max(...response.tool_calls.map((t) => t.round)) + 1} → RAG 근거 + 도구 결과로 최종 답변 생성
               </li>
             </ol>

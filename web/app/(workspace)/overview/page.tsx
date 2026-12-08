@@ -6,11 +6,13 @@ import { MetricToolAlert } from "@/components/layout/service-alert";
 import { ArrowLink, ButtonLink } from "@/components/ui/button";
 import { EmptyState, Section, Skeleton } from "@/components/ui/card";
 import { AttentionRow } from "@/components/decision/attention-row";
+import { CurrentReviewAlerts } from "@/components/project/current-project";
+import { ProjectTitleEditor } from "@/components/project/project-title-editor";
 import { StatusBadge, TopicTag } from "@/components/decision/status-badge";
 import { TriggerGauge } from "@/components/decision/trigger-gauge";
-import { getCandidates, getDecisions, getMetrics, getReviewMemos, getSources } from "@/lib/api";
+import { getCandidates, getDecisions, getMetrics, getReviewMemos } from "@/lib/api";
 import { getCurrentProject } from "@/lib/project";
-import { formatMetricValue, formatReviewTrigger, METRIC_LABELS, reviewBucket, type ReviewBucket } from "@/lib/metrics";
+import { formatReviewTrigger, reviewBucket, type ReviewBucket } from "@/lib/metrics";
 import { cn } from "@/lib/utils";
 import type { DecisionView, ReviewMemo } from "@/lib/types";
 
@@ -37,10 +39,9 @@ const time = (iso: string | null) => (iso ? iso.replace("T", " ").slice(0, 16) :
 
 async function OverviewContent() {
   const { project } = await getCurrentProject();
-  const [decisions, metricsRes, sources, candidates] = await Promise.all([
+  const [decisions, metricsRes, candidates] = await Promise.all([
     getDecisions(project.id),
     getMetrics(project.id),
-    getSources(project.id),
     getCandidates(project.id, "pending"),
   ]);
 
@@ -71,8 +72,7 @@ async function OverviewContent() {
     <>
       <PageHeader
         eyebrow="Overview"
-        title={project.name}
-        description={project.description || undefined}
+        heading={<ProjectTitleEditor project={project} />}
         actions={
           <>
             <ButtonLink href="/sources?add=1" variant="secondary">
@@ -86,6 +86,10 @@ async function OverviewContent() {
           </>
         }
       />
+      {/* 재검토 알림은 Overview에서만 보여 준다 */}
+      <Suspense fallback={null}>
+        <CurrentReviewAlerts />
+      </Suspense>
       {metricsRes.connected && metricsRes.metric_tool_url && (
         <MetricToolAlert errors={metricsRes.errors} url={metricsRes.metric_tool_url} />
       )}
@@ -113,7 +117,7 @@ async function OverviewContent() {
           </EmptyState>
         ) : (
           Object.keys(metricsRes.errors).length === 0 && (
-            <p className="flex items-center gap-2.5 border-b border-line pb-8 text-[15px] text-ink-2">
+            <p className="flex items-center gap-2.5 border-b border-line pb-8 text-[18.5px] text-ink-2">
               <span className="size-1.5 rounded-full bg-ok" aria-hidden />
               재검토 조건을 충족한 결정이 없습니다.
             </p>
@@ -137,7 +141,7 @@ async function OverviewContent() {
                 <li key={c.id}>
                   <Link href="/review" className="group flex items-start gap-4 py-4 transition-colors hover:bg-surface/70">
                     <span className="min-w-0 flex-1">
-                      <span className="line-clamp-2 text-[15px] font-medium text-ink">{c.decision}</span>
+                      <span className="line-clamp-2 text-[18.5px] font-medium text-ink">{c.decision}</span>
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-muted">
                         <TopicTag topic={c.topic} />
                         <span className="truncate font-mono">{c.source_title}</span>
@@ -171,7 +175,7 @@ async function OverviewContent() {
                     className="group flex items-start gap-4 py-4 transition-colors hover:bg-surface/70"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-medium text-ink">{decision.title}</span>
+                      <span className="block truncate text-[16.5px] font-medium text-ink">{decision.title}</span>
                       <span className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted">
                         <span className={cn(memo.status === "failed" && "text-danger")}>
                           memo #{memo.id} · {memo.status}
@@ -287,68 +291,6 @@ async function OverviewContent() {
         </div>
       </Section>
 
-      {/* 5. Knowledge / Integration */}
-      <Section eyebrow="05 — Integrations" title="Knowledge & metrics" className="mt-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <dl className="divide-y divide-line border-y border-line text-sm">
-            {[
-              { label: "Metric source", on: project.metrics_connected, value: project.metric_source },
-              { label: "Knowledge / Agent", on: project.agent_connected, value: project.agent_source },
-            ].map((c) => (
-              <div key={c.label} className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="text-ink-2">{c.label}</dt>
-                <dd className="flex items-center gap-2 text-right">
-                  <span className={cn("size-1.5 rounded-full", c.on ? "bg-ok" : "bg-line-strong")} aria-hidden />
-                  <span className={c.on ? "text-ink" : "text-muted"}>{c.on ? "Connected" : "Not connected"}</span>
-                  {c.on && c.value && <span className="hidden font-mono text-[11px] text-faint sm:inline">{c.value}</span>}
-                </dd>
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-4 py-3.5">
-              <dt className="text-ink-2">Sources</dt>
-              <dd>
-                <ArrowLink href="/sources" className="tabular-nums">
-                  {sources.length}
-                </ArrowLink>
-              </dd>
-            </div>
-          </dl>
-
-          <div>
-            <h3 className="eyebrow">Current metrics</h3>
-            <p className="mt-1 text-xs text-faint">
-              {metricsRes.connected ? `check_metric 실시간 조회 · ${metricsRes.metric_tool_url ?? ""}` : "Metric not connected"}
-            </p>
-            {metricsRes.connected ? (
-              <ul className="mt-3 divide-y divide-line border-y border-line">
-                {Object.keys(metricsRes.errors).map((name) => (
-                  <li key={name} className="flex items-center justify-between py-3.5">
-                    <span>
-                      <span className="block text-sm text-ink">{METRIC_LABELS[name as keyof typeof METRIC_LABELS] ?? name}</span>
-                      <span className="font-mono text-[11px] text-faint">{name}</span>
-                    </span>
-                    <span className="text-sm font-semibold text-danger">조회 실패</span>
-                  </li>
-                ))}
-                {metricsRes.metrics.map((m) => (
-                  <li key={m.metric_name} className="flex items-center justify-between py-3.5">
-                    <span>
-                      <span className="block text-sm text-ink">{METRIC_LABELS[m.metric_name]}</span>
-                      <span className="font-mono text-[11px] text-faint">{m.metric_name}</span>
-                    </span>
-                    <span className="text-xl font-semibold tracking-[-0.02em] tabular-nums">{formatMetricValue(m.value, m.unit)}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                이 프로젝트에는 metric source가 연결되지 않았습니다. 현재 check_metric은 Decision Debt MVP 프로젝트의 지표만 제공하므로, 다른
-                프로젝트 값으로 표시하지 않습니다.
-              </p>
-            )}
-          </div>
-        </div>
-      </Section>
     </>
   );
 }

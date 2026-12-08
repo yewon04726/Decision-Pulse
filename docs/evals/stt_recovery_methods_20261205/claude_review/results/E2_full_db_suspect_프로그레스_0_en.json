@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1640
+			},
+			"text": " I'm not going to be a progress-key",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.999997,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,110"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 110
+					},
+					"id": 286,
+					"p": 0.443332,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,220",
+						"to": "00:00:00,320"
+					},
+					"offsets": {
+						"from": 220,
+						"to": 320
+					},
+					"id": 478,
+					"p": 0.977137,
+					"t_dtw": -1
+				},
+				{
+					"text": " not",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,620"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 620
+					},
+					"id": 406,
+					"p": 0.999878,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,690",
+						"to": "00:00:01,180"
+					},
+					"offsets": {
+						"from": 690,
+						"to": 1180
+					},
+					"id": 516,
+					"p": 0.39653,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:01,180",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1180,
+						"to": 1390
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " be",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,620"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1620
+					},
+					"id": 312,
+					"p": 0.868407,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:01,620",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1620,
+						"to": 1630
+					},
+					"id": 257,
+					"p": 0.814857,
+					"t_dtw": -1
+				},
+				{
+					"text": " progress",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 4205,
+					"p": 0.988979,
+					"t_dtw": -1
+				},
+				{
+					"text": "-",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 12,
+					"p": 0.367139,
+					"t_dtw": -1
+				},
+				{
+					"text": "key",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1630
+					},
+					"id": 4119,
+					"p": 0.697995,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_82]",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 50447,
+					"p": 0.769258,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

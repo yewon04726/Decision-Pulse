@@ -1,0 +1,5 @@
+whisper-cli -m /Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin -f /Users/yewon/Projects/decision-debt/docs/evals/stt_recovery_methods_20261205/claude_review/results/E2_full_db_suspect_일라스틱_1.wav -l en -ojf -of /Users/yewon/Projects/decision-debt/docs/evals/stt_recovery_methods_20261205/claude_review/results/E2_full_db_suspect_일라스틱_1_en -np
+returncode=0
+read_audio_data: reading audio data from '/Users/yewon/Projects/decision-debt/docs/evals/stt_recovery_methods_20261205/claude_review/results/E2_full_db_suspect_일라스틱_1.wav' ...
+read_audio_data: trying to decode with miniaudio
+output_json: saving output to '/Users/yewon/Projects/decision-debt/docs/evals/stt_recovery_methods_20261205/claude_review/results/E2_full_db_suspect_일라스틱_1_en.json'

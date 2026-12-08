@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,140"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1140
+			},
+			"text": " wap하고 공유하는 데",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.928686,
+					"t_dtw": -1
+				},
+				{
+					"text": " w",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,080"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 80
+					},
+					"id": 261,
+					"p": 0.0124047,
+					"t_dtw": -1
+				},
+				{
+					"text": "ap",
+					"timestamps": {
+						"from": "00:00:00,080",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 80,
+						"to": 230
+					},
+					"id": 569,
+					"p": 0.35967,
+					"t_dtw": -1
+				},
+				{
+					"text": "하고",
+					"timestamps": {
+						"from": "00:00:00,250",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 250,
+						"to": 440
+					},
+					"id": 7040,
+					"p": 0.582478,
+					"t_dtw": -1
+				},
+				{
+					"text": " 공",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 460
+					},
+					"id": 9273,
+					"p": 0.887437,
+					"t_dtw": -1
+				},
+				{
+					"text": "유",
+					"timestamps": {
+						"from": "00:00:00,590",
+						"to": "00:00:00,710"
+					},
+					"offsets": {
+						"from": 590,
+						"to": 710
+					},
+					"id": 19062,
+					"p": 0.993597,
+					"t_dtw": -1
+				},
+				{
+					"text": "하는",
+					"timestamps": {
+						"from": "00:00:00,710",
+						"to": "00:00:00,980"
+					},
+					"offsets": {
+						"from": 710,
+						"to": 980
+					},
+					"id": 7116,
+					"p": 0.319655,
+					"t_dtw": -1
+				},
+				{
+					"text": " 데",
+					"timestamps": {
+						"from": "00:00:00,980",
+						"to": "00:00:01,130"
+					},
+					"offsets": {
+						"from": 980,
+						"to": 1130
+					},
+					"id": 20883,
+					"p": 0.969793,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_57]",
+					"timestamps": {
+						"from": "00:00:01,140",
+						"to": "00:00:01,140"
+					},
+					"offsets": {
+						"from": 1140,
+						"to": 1140
+					},
+					"id": 50422,
+					"p": 0.949876,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

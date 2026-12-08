@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,040"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1040
+			},
+			"text": " I can't believe it.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,010",
+						"to": "00:00:00,050"
+					},
+					"offsets": {
+						"from": 10,
+						"to": 50
+					},
+					"id": 286,
+					"p": 0.997725,
+					"t_dtw": -1
+				},
+				{
+					"text": " can",
+					"timestamps": {
+						"from": "00:00:00,050",
+						"to": "00:00:00,160"
+					},
+					"offsets": {
+						"from": 50,
+						"to": 160
+					},
+					"id": 393,
+					"p": 0.621445,
+					"t_dtw": -1
+				},
+				{
+					"text": "'t",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,330"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 330
+					},
+					"id": 380,
+					"p": 0.954232,
+					"t_dtw": -1
+				},
+				{
+					"text": " believe",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,730"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 730
+					},
+					"id": 1697,
+					"p": 0.675734,
+					"t_dtw": -1
+				},
+				{
+					"text": " it",
+					"timestamps": {
+						"from": "00:00:00,730",
+						"to": "00:00:00,800"
+					},
+					"offsets": {
+						"from": 730,
+						"to": 800
+					},
+					"id": 309,
+					"p": 0.951473,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:00,900"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 900
+					},
+					"id": 13,
+					"p": 0.996816,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_52]",
+					"timestamps": {
+						"from": "00:00:01,040",
+						"to": "00:00:01,040"
+					},
+					"offsets": {
+						"from": 1040,
+						"to": 1040
+					},
+					"id": 50417,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

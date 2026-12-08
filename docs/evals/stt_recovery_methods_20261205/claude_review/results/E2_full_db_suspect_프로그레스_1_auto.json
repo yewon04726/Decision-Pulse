@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "auto",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,660"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1660
+			},
+			"text": " 시점을 넘으면 프로스그레스 퀴즈",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.928574,
+					"t_dtw": -1
+				},
+				{
+					"text": " 시",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,270"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 270
+					},
+					"id": 5710,
+					"p": 0.0140866,
+					"t_dtw": -1
+				},
+				{
+					"text": "점",
+					"timestamps": {
+						"from": "00:00:00,270",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 270,
+						"to": 540
+					},
+					"id": 15046,
+					"p": 0.636824,
+					"t_dtw": -1
+				},
+				{
+					"text": "을",
+					"timestamps": {
+						"from": "00:00:00,540",
+						"to": "00:00:00,680"
+					},
+					"offsets": {
+						"from": 540,
+						"to": 680
+					},
+					"id": 1638,
+					"p": 0.967815,
+					"t_dtw": -1
+				},
+				{
+					"text": " 넘",
+					"timestamps": {
+						"from": "00:00:00,810",
+						"to": "00:00:01,080"
+					},
+					"offsets": {
+						"from": 810,
+						"to": 1080
+					},
+					"id": 20237,
+					"p": 0.992941,
+					"t_dtw": -1
+				},
+				{
+					"text": "으면",
+					"timestamps": {
+						"from": "00:00:01,080",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1080,
+						"to": 1640
+					},
+					"id": 10819,
+					"p": 0.995944,
+					"t_dtw": -1
+				},
+				{
+					"text": " 프로",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 27758,
+					"p": 0.432562,
+					"t_dtw": -1
+				},
+				{
+					"text": "스",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 7785,
+					"p": 0.578842,
+					"t_dtw": -1
+				},
+				{
+					"text": "그레",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 10557,
+					"p": 0.326376,
+					"t_dtw": -1
+				},
+				{
+					"text": "스",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 7785,
+					"p": 0.867888,
+					"t_dtw": -1
+				},
+				{
+					"text": " 퀴즈",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1640
+					},
+					"id": 1175,
+					"p": 0.355329,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_83]",
+					"timestamps": {
+						"from": "00:00:01,660",
+						"to": "00:00:01,660"
+					},
+					"offsets": {
+						"from": 1660,
+						"to": 1660
+					},
+					"id": 50448,
+					"p": 0.528578,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

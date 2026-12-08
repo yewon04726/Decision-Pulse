@@ -73,6 +73,10 @@ OPENROUTER_REQUIRE_PARAMETERS = os.environ.get("OPENROUTER_REQUIRE_PARAMETERS", 
 OPENROUTER_STAGE1_MAX_TOKENS = int(os.environ.get("OPENROUTER_STAGE1_MAX_TOKENS") or 0) or None
 OPENROUTER_STAGE2_MAX_TOKENS = int(os.environ.get("OPENROUTER_STAGE2_MAX_TOKENS") or 0) or None
 
+# 노션 회의록 가져오기 (내부 통합 토큰). 비우면 노션 가져오기만 비활성 — 다른 기능에는 영향 없음
+NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "").strip()
+NOTION_VERSION = os.environ.get("NOTION_VERSION", "2022-06-28").strip()
+
 # 기존 데이터(seed, Dify Knowledge v4, check_metric)가 속하는 기본 프로젝트
 DEFAULT_PROJECT = {
     "name": "Decision Debt MVP",

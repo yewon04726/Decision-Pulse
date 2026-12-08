@@ -16,7 +16,7 @@ export async function DemoNavLink({ active = false, variant }: { active?: boolea
       )}
     >
       Demo
-      <span className="rounded border border-line-strong px-1 py-px text-[9px] font-semibold tracking-[0.08em] text-muted">DEV</span>
+      <span className="rounded border border-line-strong px-1 py-px text-[13px] font-semibold tracking-[0.08em] text-muted">DEV</span>
     </Link>
   );
 }

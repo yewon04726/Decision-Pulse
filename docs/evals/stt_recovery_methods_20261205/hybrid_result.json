@@ -1,0 +1,39 @@
+{
+  "note": "Post-hoc prototype with reviewed experiment outputs, not holdout evaluation; same-model agreement not truth.",
+  "additional_supported_mentions": [
+    {
+      "surface": "기터브 액션",
+      "start": 577,
+      "canonical": "GitHub Actions",
+      "support": {
+        "clip": "gha2",
+        "method": "C_no_hint",
+        "text": " GitHub Action 기반 자동 배포를 다시 검토하는 걸로요.",
+        "original_start_ms": 70000,
+        "original_end_ms": 74000
+      }
+    }
+  ],
+  "still_unresolved": [
+    {
+      "start": 133,
+      "end": 139,
+      "surface": "기터브 액션",
+      "canonical_candidate": null,
+      "reason": "corrupt_alias_without_canonical_anchor",
+      "approved": false,
+      "status": "unresolved"
+    },
+    {
+      "start": 1467,
+      "end": 1470,
+      "surface": "기터브",
+      "canonical_candidate": null,
+      "reason": "corrupt_alias_without_canonical_anchor",
+      "approved": false,
+      "status": "unresolved"
+    }
+  ],
+  "untouched_text_preserved": true,
+  "all_unapproved": true
+}

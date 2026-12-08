@@ -1,0 +1,143 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,220"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1220
+			},
+			"text": " API server 2되고",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.794974,
+					"t_dtw": -1
+				},
+				{
+					"text": " API",
+					"timestamps": {
+						"from": "00:00:00,030",
+						"to": "00:00:00,300"
+					},
+					"offsets": {
+						"from": 30,
+						"to": 300
+					},
+					"id": 9362,
+					"p": 0.227676,
+					"t_dtw": -1
+				},
+				{
+					"text": " server",
+					"timestamps": {
+						"from": "00:00:00,300",
+						"to": "00:00:00,900"
+					},
+					"offsets": {
+						"from": 300,
+						"to": 900
+					},
+					"id": 7154,
+					"p": 0.672783,
+					"t_dtw": -1
+				},
+				{
+					"text": " 2",
+					"timestamps": {
+						"from": "00:00:00,900",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 900,
+						"to": 1200
+					},
+					"id": 568,
+					"p": 0.535584,
+					"t_dtw": -1
+				},
+				{
+					"text": "되",
+					"timestamps": {
+						"from": "00:00:01,210",
+						"to": "00:00:01,210"
+					},
+					"offsets": {
+						"from": 1210,
+						"to": 1210
+					},
+					"id": 22826,
+					"p": 0.0696971,
+					"t_dtw": -1
+				},
+				{
+					"text": "고",
+					"timestamps": {
+						"from": "00:00:01,210",
+						"to": "00:00:01,210"
+					},
+					"offsets": {
+						"from": 1210,
+						"to": 1210
+					},
+					"id": 1313,
+					"p": 0.951186,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_61]",
+					"timestamps": {
+						"from": "00:00:01,220",
+						"to": "00:00:01,220"
+					},
+					"offsets": {
+						"from": 1220,
+						"to": 1220
+					},
+					"id": 50426,
+					"p": 0.773369,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

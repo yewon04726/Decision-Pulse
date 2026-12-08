@@ -112,6 +112,11 @@ def decision_to_rag_text(decision: Any, sources: Mapping[str, Any] | None = None
         add("Evidence", "\n".join(quotes) if len(quotes) == 1 else "\n".join(f"- {q}" for q in quotes))
 
     add("Status", _text(_get(decision, "status")) or NONE_TEXT)
+    if _get(decision, "superseded_by"):
+        add("Superseded By", _text(_get(decision, "superseded_by")))
+        add("Version notice", "과거 버전입니다. 현재 기준으로 사용하지 말고 대체한 결정을 확인하세요.")
+    if _get(decision, "supersedes"):
+        add("Replaces", _text(_get(decision, "supersedes")))
     human_verified = _get(decision, "human_verified")
     add("Human Verified", NONE_TEXT if human_verified is None else str(bool(human_verified)).lower())
 
@@ -206,7 +211,7 @@ async def _request(client: httpx.AsyncClient, method: str, url: str, action: str
 
 
 async def sync_decision_to_dify(
-    decision: Any, sources: Mapping[str, Any] | None = None, target: Mapping[str, str] | None = None
+    decision: Any, sources: Mapping[str, Any] | None = None, target: Mapping[str, str] | None = None, refresh_existing: bool = False
 ) -> KnowledgeSyncResult:
     """승인된 Decision 1건을 Dify Knowledge 문서로 생성한다.
 
@@ -229,6 +234,9 @@ async def sync_decision_to_dify(
         found = await _request(client, "GET", f"{dataset_url}/documents", "문서 조회", params={"keyword": name, "limit": 100})
         for doc in found.get("data") or []:
             if doc.get("name") == name:
+                if refresh_existing:
+                    updated = await _request(client, "POST", f"{dataset_url}/documents/{doc['id']}/update-by-text", "이전 버전 갱신", json={"name": name, "text": text, "process_rule": _PROCESS_RULE})
+                    return KnowledgeSyncResult(success=True, document_name=name, document_id=doc['id'], batch=updated.get('batch'), created=True)
                 return KnowledgeSyncResult(
                     success=True,
                     document_name=name,
@@ -280,7 +288,7 @@ def _safe_message(message: str, target: Mapping[str, str] | None) -> str:
     return message[:300]
 
 
-async def sync_after_approve(decision: Any, project: Any, sources: Mapping[str, Any] | None = None) -> KnowledgeSyncStatus:
+async def sync_after_approve(decision: Any, project: Any, sources: Mapping[str, Any] | None = None, refresh_existing: bool = False) -> KnowledgeSyncStatus:
     """Approve(SQLite 저장) 성공 후 호출한다. 어떤 경우에도 예외를 내지 않는다 → 승인은 그대로 유지된다.
 
     Knowledge 대상은 프로젝트의 agent_source로 찾는다. 그 프로젝트의 Agent가 읽는 Knowledge에만 들어가므로,
@@ -296,7 +304,7 @@ async def sync_after_approve(decision: Any, project: Any, sources: Mapping[str, 
     if _text(_get(decision, "project_id")) != _text(_get(project, "id")):
         return KnowledgeSyncStatus(status="failed", message="Decision과 프로젝트가 일치하지 않아 동기화하지 않았습니다.")
     try:
-        result = await sync_decision_to_dify(decision, sources, target)
+        result = await sync_decision_to_dify(decision, sources, target, refresh_existing=refresh_existing)
     except KnowledgeSyncError as e:
         log.warning("knowledge sync failed for %s: %s", _get(decision, "id"), _safe_message(str(e), target))
         return KnowledgeSyncStatus(status="failed", message=_safe_message(str(e), target), document_name=f"decision_{_get(decision, 'id')}")

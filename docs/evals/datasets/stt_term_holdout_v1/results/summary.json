@@ -1,0 +1,309 @@
+{
+ "recall_by_group": {
+  "all": {
+   "M0": {
+    "hit": 23,
+    "n": 116,
+    "rate": 0.198
+   },
+   "M1": {
+    "hit": 25,
+    "n": 116,
+    "rate": 0.216
+   },
+   "M2-dev": {
+    "hit": 27,
+    "n": 116,
+    "rate": 0.233
+   },
+   "M2-meeting": {
+    "hit": 35,
+    "n": 116,
+    "rate": 0.302
+   },
+   "M3": {
+    "hit": 37,
+    "n": 116,
+    "rate": 0.319
+   }
+  },
+  "spoken_english": {
+   "M0": {
+    "hit": 1,
+    "n": 16,
+    "rate": 0.062
+   },
+   "M1": {
+    "hit": 2,
+    "n": 16,
+    "rate": 0.125
+   },
+   "M2-dev": {
+    "hit": 3,
+    "n": 16,
+    "rate": 0.188
+   },
+   "M2-meeting": {
+    "hit": 4,
+    "n": 16,
+    "rate": 0.25
+   },
+   "M3": {
+    "hit": 5,
+    "n": 16,
+    "rate": 0.312
+   }
+  },
+  "spoken_korean_form": {
+   "M0": {
+    "hit": 22,
+    "n": 100,
+    "rate": 0.22
+   },
+   "M1": {
+    "hit": 23,
+    "n": 100,
+    "rate": 0.23
+   },
+   "M2-dev": {
+    "hit": 24,
+    "n": 100,
+    "rate": 0.24
+   },
+   "M2-meeting": {
+    "hit": 31,
+    "n": 100,
+    "rate": 0.31
+   },
+   "M3": {
+    "hit": 32,
+    "n": 100,
+    "rate": 0.32
+   }
+  },
+  "korean_with_anchor": {
+   "M0": {
+    "hit": 0,
+    "n": 15,
+    "rate": 0.0
+   },
+   "M1": {
+    "hit": 0,
+    "n": 15,
+    "rate": 0.0
+   },
+   "M2-dev": {
+    "hit": 0,
+    "n": 15,
+    "rate": 0.0
+   },
+   "M2-meeting": {
+    "hit": 0,
+    "n": 15,
+    "rate": 0.0
+   },
+   "M3": {
+    "hit": 0,
+    "n": 15,
+    "rate": 0.0
+   }
+  },
+  "korean_no_anchor": {
+   "M0": {
+    "hit": 22,
+    "n": 85,
+    "rate": 0.259
+   },
+   "M1": {
+    "hit": 23,
+    "n": 85,
+    "rate": 0.271
+   },
+   "M2-dev": {
+    "hit": 24,
+    "n": 85,
+    "rate": 0.282
+   },
+   "M2-meeting": {
+    "hit": 31,
+    "n": 85,
+    "rate": 0.365
+   },
+   "M3": {
+    "hit": 32,
+    "n": 85,
+    "rate": 0.376
+   }
+  },
+  "seen_in_dev": {
+   "M0": {
+    "hit": 5,
+    "n": 20,
+    "rate": 0.25
+   },
+   "M1": {
+    "hit": 7,
+    "n": 20,
+    "rate": 0.35
+   },
+   "M2-dev": {
+    "hit": 9,
+    "n": 20,
+    "rate": 0.45
+   },
+   "M2-meeting": {
+    "hit": 9,
+    "n": 20,
+    "rate": 0.45
+   },
+   "M3": {
+    "hit": 11,
+    "n": 20,
+    "rate": 0.55
+   }
+  },
+  "new_terms": {
+   "M0": {
+    "hit": 18,
+    "n": 96,
+    "rate": 0.188
+   },
+   "M1": {
+    "hit": 18,
+    "n": 96,
+    "rate": 0.188
+   },
+   "M2-dev": {
+    "hit": 18,
+    "n": 96,
+    "rate": 0.188
+   },
+   "M2-meeting": {
+    "hit": 26,
+    "n": 96,
+    "rate": 0.271
+   },
+   "M3": {
+    "hit": 26,
+    "n": 96,
+    "rate": 0.271
+   }
+  },
+  "product": {
+   "M0": {
+    "hit": 4,
+    "n": 91,
+    "rate": 0.044
+   },
+   "M1": {
+    "hit": 6,
+    "n": 91,
+    "rate": 0.066
+   },
+   "M2-dev": {
+    "hit": 8,
+    "n": 91,
+    "rate": 0.088
+   },
+   "M2-meeting": {
+    "hit": 15,
+    "n": 91,
+    "rate": 0.165
+   },
+   "M3": {
+    "hit": 17,
+    "n": 91,
+    "rate": 0.187
+   }
+  },
+  "acronym": {
+   "M0": {
+    "hit": 19,
+    "n": 23,
+    "rate": 0.826
+   },
+   "M1": {
+    "hit": 19,
+    "n": 23,
+    "rate": 0.826
+   },
+   "M2-dev": {
+    "hit": 19,
+    "n": 23,
+    "rate": 0.826
+   },
+   "M2-meeting": {
+    "hit": 20,
+    "n": 23,
+    "rate": 0.87
+   },
+   "M3": {
+    "hit": 20,
+    "n": 23,
+    "rate": 0.87
+   }
+  },
+  "concept": {
+   "M0": {
+    "hit": 0,
+    "n": 2,
+    "rate": 0.0
+   },
+   "M1": {
+    "hit": 0,
+    "n": 2,
+    "rate": 0.0
+   },
+   "M2-dev": {
+    "hit": 0,
+    "n": 2,
+    "rate": 0.0
+   },
+   "M2-meeting": {
+    "hit": 0,
+    "n": 2,
+    "rate": 0.0
+   },
+   "M3": {
+    "hit": 0,
+    "n": 2,
+    "rate": 0.0
+   }
+  }
+ },
+ "candidates": {
+  "M1": {
+   "candidates": 7,
+   "correct": 4,
+   "wrong": 3,
+   "distractor_hits": 0,
+   "precision": 0.571
+  },
+  "M2-dev": {
+   "candidates": 8,
+   "correct": 4,
+   "wrong": 4,
+   "distractor_hits": 0,
+   "precision": 0.5
+  },
+  "M2-meeting": {
+   "candidates": 16,
+   "correct": 12,
+   "wrong": 4,
+   "distractor_hits": 0,
+   "precision": 0.75
+  },
+  "M3": {
+   "candidates": 23,
+   "correct": 16,
+   "wrong": 7,
+   "distractor_hits": 0,
+   "precision": 0.696
+  }
+ },
+ "unaligned_occurrences": 0,
+ "crops": {
+  "targets": 171,
+  "run": 150
+ }
+}

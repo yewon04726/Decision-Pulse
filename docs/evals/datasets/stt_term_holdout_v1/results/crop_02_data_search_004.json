@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,760"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1760
+			},
+			"text": " And the other one is \"Divier\"",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " And",
+					"timestamps": {
+						"from": "00:00:00,040",
+						"to": "00:00:00,210"
+					},
+					"offsets": {
+						"from": 40,
+						"to": 210
+					},
+					"id": 400,
+					"p": 0.985511,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,310",
+						"to": "00:00:00,420"
+					},
+					"offsets": {
+						"from": 310,
+						"to": 420
+					},
+					"id": 264,
+					"p": 0.637421,
+					"t_dtw": -1
+				},
+				{
+					"text": " other",
+					"timestamps": {
+						"from": "00:00:00,470",
+						"to": "00:00:00,800"
+					},
+					"offsets": {
+						"from": 470,
+						"to": 800
+					},
+					"id": 661,
+					"p": 0.65294,
+					"t_dtw": -1
+				},
+				{
+					"text": " one",
+					"timestamps": {
+						"from": "00:00:00,800",
+						"to": "00:00:01,020"
+					},
+					"offsets": {
+						"from": 800,
+						"to": 1020
+					},
+					"id": 472,
+					"p": 0.970177,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:01,020",
+						"to": "00:00:01,160"
+					},
+					"offsets": {
+						"from": 1020,
+						"to": 1160
+					},
+					"id": 307,
+					"p": 0.999687,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:01,160",
+						"to": "00:00:01,230"
+					},
+					"offsets": {
+						"from": 1160,
+						"to": 1230
+					},
+					"id": 503,
+					"p": 0.333709,
+					"t_dtw": -1
+				},
+				{
+					"text": "D",
+					"timestamps": {
+						"from": "00:00:01,230",
+						"to": "00:00:01,290"
+					},
+					"offsets": {
+						"from": 1230,
+						"to": 1290
+					},
+					"id": 35,
+					"p": 0.99763,
+					"t_dtw": -1
+				},
+				{
+					"text": "iv",
+					"timestamps": {
+						"from": "00:00:01,290",
+						"to": "00:00:01,440"
+					},
+					"offsets": {
+						"from": 1290,
+						"to": 1440
+					},
+					"id": 592,
+					"p": 0.537244,
+					"t_dtw": -1
+				},
+				{
+					"text": "ier",
+					"timestamps": {
+						"from": "00:00:01,440",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1440,
+						"to": 1640
+					},
+					"id": 811,
+					"p": 0.948498,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,740"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1740
+					},
+					"id": 1,
+					"p": 0.954709,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_88]",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1760
+					},
+					"id": 50453,
+					"p": 0.997272,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

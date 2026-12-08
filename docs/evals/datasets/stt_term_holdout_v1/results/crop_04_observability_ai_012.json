@@ -1,0 +1,129 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,100"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2100
+			},
+			"text": " Open Telemetry",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.816616,
+					"t_dtw": -1
+				},
+				{
+					"text": " Open",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,640"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 640
+					},
+					"id": 7238,
+					"p": 0.704482,
+					"t_dtw": -1
+				},
+				{
+					"text": " Tele",
+					"timestamps": {
+						"from": "00:00:00,640",
+						"to": "00:00:01,280"
+					},
+					"offsets": {
+						"from": 640,
+						"to": 1280
+					},
+					"id": 14889,
+					"p": 0.51553,
+					"t_dtw": -1
+				},
+				{
+					"text": "met",
+					"timestamps": {
+						"from": "00:00:01,280",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1280,
+						"to": 1760
+					},
+					"id": 5537,
+					"p": 0.908395,
+					"t_dtw": -1
+				},
+				{
+					"text": "ry",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:02,020"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 2020
+					},
+					"id": 627,
+					"p": 0.71939,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_105]",
+					"timestamps": {
+						"from": "00:00:02,100",
+						"to": "00:00:02,100"
+					},
+					"offsets": {
+						"from": 2100,
+						"to": 2100
+					},
+					"id": 50470,
+					"p": 0.376166,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

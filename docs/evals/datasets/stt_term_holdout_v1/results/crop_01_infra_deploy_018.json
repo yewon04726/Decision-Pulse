@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,420"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1420
+			},
+			"text": " I'm going to make a lot of fun.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,060",
+						"to": "00:00:00,060"
+					},
+					"offsets": {
+						"from": 60,
+						"to": 60
+					},
+					"id": 286,
+					"p": 0.813385,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,070",
+						"to": "00:00:00,180"
+					},
+					"offsets": {
+						"from": 70,
+						"to": 180
+					},
+					"id": 478,
+					"p": 0.333334,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,360"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 360
+					},
+					"id": 516,
+					"p": 0.99987,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 600
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " make",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:00,840"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 840
+					},
+					"id": 652,
+					"p": 0.70961,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:00,900"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 900
+					},
+					"id": 257,
+					"p": 0.714946,
+					"t_dtw": -1
+				},
+				{
+					"text": " lot",
+					"timestamps": {
+						"from": "00:00:00,900",
+						"to": "00:00:01,080"
+					},
+					"offsets": {
+						"from": 900,
+						"to": 1080
+					},
+					"id": 688,
+					"p": 0.985451,
+					"t_dtw": -1
+				},
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:01,080",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 1080,
+						"to": 1200
+					},
+					"id": 295,
+					"p": 0.994533,
+					"t_dtw": -1
+				},
+				{
+					"text": " fun",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,410"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1410
+					},
+					"id": 1019,
+					"p": 0.992968,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,410",
+						"to": "00:00:01,410"
+					},
+					"offsets": {
+						"from": 1410,
+						"to": 1410
+					},
+					"id": 13,
+					"p": 0.976306,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_71]",
+					"timestamps": {
+						"from": "00:00:01,420",
+						"to": "00:00:01,420"
+					},
+					"offsets": {
+						"from": 1420,
+						"to": 1420
+					},
+					"id": 50436,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

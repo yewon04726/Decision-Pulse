@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2680
+			},
+			"text": " It's MySQL Light Query",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.925262,
+					"t_dtw": -1
+				},
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:00,090",
+						"to": "00:00:00,280"
+					},
+					"offsets": {
+						"from": 90,
+						"to": 280
+					},
+					"id": 467,
+					"p": 0.253677,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:00,280",
+						"to": "00:00:00,560"
+					},
+					"offsets": {
+						"from": 280,
+						"to": 560
+					},
+					"id": 311,
+					"p": 0.750786,
+					"t_dtw": -1
+				},
+				{
+					"text": " My",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,710"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 710
+					},
+					"id": 1222,
+					"p": 0.269883,
+					"t_dtw": -1
+				},
+				{
+					"text": "SQL",
+					"timestamps": {
+						"from": "00:00:00,960",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 960,
+						"to": 1260
+					},
+					"id": 39934,
+					"p": 0.946962,
+					"t_dtw": -1
+				},
+				{
+					"text": " Light",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,960"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1960
+					},
+					"id": 8279,
+					"p": 0.305744,
+					"t_dtw": -1
+				},
+				{
+					"text": " Qu",
+					"timestamps": {
+						"from": "00:00:01,960",
+						"to": "00:00:02,240"
+					},
+					"offsets": {
+						"from": 1960,
+						"to": 2240
+					},
+					"id": 2326,
+					"p": 0.665378,
+					"t_dtw": -1
+				},
+				{
+					"text": "ery",
+					"timestamps": {
+						"from": "00:00:02,240",
+						"to": "00:00:02,320"
+					},
+					"offsets": {
+						"from": 2240,
+						"to": 2320
+					},
+					"id": 2109,
+					"p": 0.9126,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_134]",
+					"timestamps": {
+						"from": "00:00:02,680",
+						"to": "00:00:02,680"
+					},
+					"offsets": {
+						"from": 2680,
+						"to": 2680
+					},
+					"id": 50499,
+					"p": 0.391292,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

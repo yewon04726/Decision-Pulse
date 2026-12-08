@@ -1,0 +1,143 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1680
+			},
+			"text": " and the front front front",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " and",
+					"timestamps": {
+						"from": "00:00:00,060",
+						"to": "00:00:00,310"
+					},
+					"offsets": {
+						"from": 60,
+						"to": 310
+					},
+					"id": 293,
+					"p": 0.748047,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,310",
+						"to": "00:00:00,620"
+					},
+					"offsets": {
+						"from": 310,
+						"to": 620
+					},
+					"id": 264,
+					"p": 0.999119,
+					"t_dtw": -1
+				},
+				{
+					"text": " front",
+					"timestamps": {
+						"from": "00:00:00,620",
+						"to": "00:00:01,130"
+					},
+					"offsets": {
+						"from": 620,
+						"to": 1130
+					},
+					"id": 1868,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": " front",
+					"timestamps": {
+						"from": "00:00:01,160",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1160,
+						"to": 1600
+					},
+					"id": 1868,
+					"p": 0.707445,
+					"t_dtw": -1
+				},
+				{
+					"text": " front",
+					"timestamps": {
+						"from": "00:00:01,670",
+						"to": "00:00:01,670"
+					},
+					"offsets": {
+						"from": 1670,
+						"to": 1670
+					},
+					"id": 1868,
+					"p": 0.817819,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_84]",
+					"timestamps": {
+						"from": "00:00:01,680",
+						"to": "00:00:01,680"
+					},
+					"offsets": {
+						"from": 1680,
+						"to": 1680
+					},
+					"id": 50449,
+					"p": 0.998494,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

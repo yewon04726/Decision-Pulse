@@ -15,8 +15,33 @@ const SIMULATOR_LABEL = {
   metrics_store: "metrics table 값 (set_metric.py)",
 } as const;
 
+/** 슬라이더 범위: 0 ~ (가장 큰 임계값·현재값·baseline의 1.25배를 보기 좋은 수로 올림). 눈금 = 결정들의 trigger 임계값 */
+function sliderRange(metric: DemoMetricState) {
+  const ticks = new Map<number, string>();
+  for (const d of metric.decisions) {
+    const m = d.trigger.match(/(>=|<=|>|<)\s*(-?\d+(?:\.\d+)?)/);
+    if (m) ticks.set(Number(m[2]), ticks.has(Number(m[2])) ? `${ticks.get(Number(m[2]))}, ${d.trigger}` : d.trigger);
+  }
+  const top = Math.max(1, metric.value ?? 0, metric.baseline ?? 0, ...ticks.keys(), ...metric.presets.map((p) => p.value)) * 1.25;
+  const mag = 10 ** Math.floor(Math.log10(top));
+  const max = Math.ceil(top / (mag / 2)) * (mag / 2);
+  const step = metric.integer ? 1 : max > 100 ? 1 : 0.1;
+  return {
+    max,
+    step,
+    // 모든 눈금은 한 줄. 앞에서 숫자를 보여 준 눈금과 8% 이내로 붙으면 눈금선만 두고 숫자는 숨긴다(hover로 확인)
+    ticks: [...ticks.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .reduce<{ value: number; label: string; shown: boolean }[]>((acc, [value, label]) => {
+        const lastShown = acc.findLast((t) => t.shown);
+        const shown = !lastShown || (value - lastShown.value) / max >= 0.08;
+        return [...acc, { value, label, shown }];
+      }, []),
+  };
+}
+
 /**
- * 외부 상태값 1개: 현재값 + preset + 직접 입력 → 미리보기(backend 판정 함수) → Apply.
+ * 외부 상태값 1개: 현재값 + 슬라이더(trigger 임계값 눈금) + 직접 입력 → 미리보기(backend 판정 함수) → Apply.
  * Apply는 값만 바꾼다. 결정 상태는 Review Monitor가 다음 확인 때 바꾼다.
  */
 export function MetricControl({
@@ -30,13 +55,13 @@ export function MetricControl({
   busy: boolean;
   onApply: (metric: string, value: number) => Promise<boolean>;
 }) {
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState<string | null>(null); // null = 아직 안 건드림(현재값)
   const [preview, setPreview] = useState<DemoPreview | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [inputError, setInputError] = useState<string | null>(null);
 
   const decisions = metric.decisions.filter((d) => projectFilter === "all" || d.project_id === projectFilter);
-  const value = draft.trim() === "" ? null : Number(draft);
+  const value = draft === null ? metric.value : draft.trim() === "" ? null : Number(draft);
   const valid = value !== null && Number.isFinite(value) && value >= 0 && (!metric.integer || Number.isInteger(value));
   const changed = valid && value !== metric.value;
 
@@ -68,18 +93,14 @@ export function MetricControl({
     }
     setInputError(null);
     if (await onApply(metric.name, value)) {
-      setDraft("");
+      setDraft(null);
       setPreview(null);
     }
   }
 
   const shownPreview = changed && preview && preview.value === value ? preview : null;
-  const chips = [
-    ...(metric.baseline !== null ? [{ value: metric.baseline, label: "baseline", review_due: null as number | null }] : []),
-    ...metric.presets,
-  ]
-    .filter((p, i, all) => all.findIndex((q) => q.value === p.value) === i)
-    .sort((a, b) => a.value - b.value);
+  const range = sliderRange(metric);
+  const sliderValue = valid && value !== null ? Math.min(value, range.max) : (metric.value ?? 0);
 
   return (
     <article className="grid gap-10 border-b border-line py-10 first:pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
@@ -104,58 +125,76 @@ export function MetricControl({
 
         {metric.simulator ? (
           <div className="mt-7">
-            <div className="eyebrow text-[10px]">Presets · trigger 경계</div>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {chips.map((p) => {
-                const current = p.value === metric.value;
-                const selected = value === p.value;
-                return (
-                  <button
-                    key={p.value}
-                    type="button"
-                    disabled={busy}
-                    onClick={() => setDraft(String(p.value))}
-                    title={p.label}
-                    className={cn(
-                      "flex flex-col items-start rounded-lg border px-3 py-2 text-left transition-colors disabled:opacity-50",
-                      selected ? "border-ink bg-ink text-white" : current ? "border-ink bg-surface" : "border-line-strong bg-surface hover:border-ink",
-                    )}
-                  >
-                    <span className="text-sm font-semibold tabular-nums">{formatDemoValue(p.value)}</span>
-                    <span className={cn("text-[10.5px]", selected ? "text-white/70" : "text-muted")}>
-                      {p.review_due === null ? "baseline" : `${p.review_due} due`}
-                      {current && " · now"}
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="flex items-baseline justify-between gap-3">
+              <div className="eyebrow text-[14px]">Adjust · trigger 경계 표시</div>
+              {changed && (
+                <button type="button" onClick={() => setDraft(null)} className="text-[14.5px] text-muted hover:text-ink">
+                  되돌리기
+                </button>
+              )}
             </div>
 
             <form
-              className="mt-4 flex gap-2"
+              className="mt-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 apply();
               }}
             >
-              <input
-                inputMode={metric.integer ? "numeric" : "decimal"}
-                value={draft}
-                onChange={(e) => {
-                  setDraft(e.target.value);
-                  setInputError(null);
-                }}
-                placeholder="직접 입력"
-                aria-label={`${metric.name} 값 직접 입력`}
-                className="h-10 min-w-0 flex-1 rounded-lg border border-line-strong bg-surface px-3 text-sm tabular-nums outline-none transition-colors placeholder:text-faint focus:border-ink"
-              />
-              <Button type="submit" disabled={busy || !changed}>
-                {busy && <Loader2 className="size-4 animate-spin" />}
-                Apply
-              </Button>
+              <div className="relative pb-7">
+                <input
+                  type="range"
+                  min={0}
+                  max={range.max}
+                  step={range.step}
+                  value={sliderValue}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setDraft(e.target.value);
+                    setInputError(null);
+                  }}
+                  aria-label={`${metric.name} 값 조절`}
+                  className="block w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                  style={{ accentColor: "var(--color-ink)" }}
+                />
+                {/* trigger 임계값 눈금: 이 값을 넘기면 조건 충족 */}
+                {range.ticks.map((t) => (
+                  <button
+                    key={t.value}
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setDraft(String(t.value))}
+                    title={`${t.label} — 클릭하면 이 값으로`}
+                    className="absolute top-6 -translate-x-1/2 text-[14px] tabular-nums text-muted hover:text-ink"
+                    style={{ left: `${(t.value / range.max) * 100}%` }}
+                  >
+                    <span className="mx-auto mb-0.5 block h-1.5 w-px bg-line-strong" />
+                    {t.shown ? formatDemoValue(t.value) : <span className="invisible">0</span>}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-2 flex gap-2">
+                <input
+                  inputMode={metric.integer ? "numeric" : "decimal"}
+                  value={draft ?? (metric.value === null ? "" : String(metric.value))}
+                  onChange={(e) => {
+                    setDraft(e.target.value);
+                    setInputError(null);
+                  }}
+                  aria-label={`${metric.name} 값 직접 입력`}
+                  className="h-10 w-32 min-w-0 rounded-lg border border-line-strong bg-surface px-3 text-sm tabular-nums outline-none transition-colors focus:border-ink"
+                />
+                <span className="self-center text-sm text-muted">{metric.unit}</span>
+                <span className="flex-1" />
+                <Button type="submit" disabled={busy || !changed}>
+                  {busy && <Loader2 className="size-4 animate-spin" />}
+                  Apply
+                </Button>
+              </div>
             </form>
             {inputError && <p className="mt-2 text-xs text-danger">{inputError}</p>}
-            {draft.trim() !== "" && !valid && !inputError && (
+            {draft !== null && !valid && !inputError && (
               <p className="mt-2 text-xs text-danger">{metric.integer ? "0 이상의 정수만 가능합니다." : "0 이상의 숫자만 가능합니다."}</p>
             )}
 
@@ -176,7 +215,7 @@ export function MetricControl({
                     ))}
                   {shownPreview.affected === 0 && <li className="text-muted">상태가 바뀌는 결정이 없습니다.</li>}
                 </ul>
-                <p className="mt-2 text-[11px] text-faint">backend 판정 함수로 계산한 예상입니다. 실제 변경은 Review Monitor가 다음 확인 때 합니다.</p>
+                <p className="mt-2 text-[14.5px] text-faint">backend 판정 함수로 계산한 예상입니다. 실제 변경은 Review Monitor가 다음 확인 때 합니다.</p>
               </div>
             )}
             {previewError && <p className="mt-2 text-xs text-danger">{previewError}</p>}
@@ -210,10 +249,10 @@ export function MetricControl({
                     {d.title}
                   </Link>
                   <StatusBadge status={d.monitor_status === "REVIEW_DUE" ? "REVIEW_DUE" : d.monitor_status === "UNKNOWN" ? "UNKNOWN" : "ACTIVE"} />
-                  <span className="truncate font-mono text-[11.5px] text-muted">
+                  <span className="truncate font-mono text-[15px] text-muted">
                     {d.trigger} · {d.decision_id}
                   </span>
-                  <span className={cn("text-right text-[11px]", waiting ? "text-accent-ink" : "text-faint")}>
+                  <span className={cn("text-right text-[14.5px]", waiting ? "text-accent-ink" : "text-faint")}>
                     {waiting ? `→ ${d.status} · waiting for monitor` : d.monitor_checked_at ? `checked ${clock(d.monitor_checked_at)}` : "not checked yet"}
                   </span>
                 </li>

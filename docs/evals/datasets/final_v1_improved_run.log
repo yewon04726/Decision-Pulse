@@ -1,0 +1,1270 @@
+extraction: review condition not linked to an extracted decision: SRE 지민: 네, 대신 가입자가 천오백 명 이상 되면 그때 복제본 추가를 다시 검토하죠.
+extraction: evidence not found in source (dropped) [결제 화면 10% 배포 결정]: QA 현황을 고려해서 10% 비율로 시작하기로 했습니다.
+extraction: rationale not found in source (dropped) [결제 화면 10% 배포 결정]: QA 현황을 고려해서 10% 비율로 시작하기로 했습니다.
+extraction: review condition not linked to an extracted decision: SRE 지원: 네, 검색 API p95가 1.2초를 넘으면 그때 캐시 다시 검토합시다.
+extraction: review condition has multiple candidate decisions (not linked): SRE 지원: 운영 서버가 2대 이하로 줄어들면 그때 ALB 구성 다시 검토하죠.
+extraction: 검색 API 캐시 미사용: 재검토 조건 구조화 실패 → manual로 보존 (metric threshold 1.2가 원문 조건에 없다. 원문의 숫자를 그대로 써라; 원문의 숫자 비교 '2대 이하'가 빠졌다. metric으로 넣어라)
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage2_manual_fallback_after_validation_failure)
+extraction: rationale not found in source (dropped) [노트 DB 단일 primary 유지]: 현재 가입자 1만 8천 명 수준에선 인덱스만 잘 잡아도 충분하다고 봅니다.
+extraction: title validation failed; fell back to decision text (polarity): '노트 DB 단일 primary 유지' → '파티셔닝은 하지 않고 지금 단일 primary 구조를 유지하는 걸로 정하겠습니다'
+extraction: title validation failed; fell back to decision text (polarity): 'Prometheus+Grafana 구성 유지' → 'Datadog으로 옮기지 않고 지금 Prometheus+Grafana 구성 유지하면서 알림 규칙만 정리하는 '
+extraction: review condition not linked to an extracted decision: PM 가은: 네, 둘 중 하나라도 걸리면 다시 보는 걸로요.
+extraction: 프로덕션 수동 sync 유지: 재검토 조건 구조화 실패 → manual로 보존 (원문의 숫자 비교 '열 번을 넘'가 빠졌다. metric으로 넣어라)
+extraction: 충돌 로그 PostgreSQL 테이블 저장: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage2_manual_fallback_after_validation_failure)
+extraction: review condition not linked to an extracted decision: PM 가은: 네, 둘 중 하나라도 걸리면 다시 보는 걸로요.
+
+##### [auto / None] 001_simple_signup_db.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 15.3s calls={'decision_sources': 1, 'decision_line': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 15.3s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  warning: review condition not linked to an extracted decision: SRE 지민: 네, 대신 가입자가 천오백 명 이상 되면 그때 복제본 추가를 다시 검토하죠.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/001_simple_signup_db.json
+
+##### [auto / None] 002_simple_cdn_transfer.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 22.5s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 22.5s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [cdn] CDN 도입 확정
+    decision : 이미지 전송은 CloudFront를 앞에 두는 걸로 확정할게요.
+    rationale: 'CloudFront 붙이면 전송 단가가 확 내려가니까 CDN을 앞단에 두는 게 맞을 것 같아요.'
+    trigger  : 월간 데이터 전송량 > 3000 GB / 30일
+    evidence OK : Infra 경민: 이미지 원본을 S3에서 바로 내려주고 있어서 그래요. 지난달 전송량이 1.2TB 정도였습니다.
+    evidence OK : Backend 준서: CloudFront 붙이면 전송 단가가 확 내려가니까 CDN을 앞단에 두는 게 맞을 것 같아요.
+    evidence OK : PM 하린: 그럼 이미지 전송은 CloudFront를 앞에 두는 걸로 확정할게요.
+    evidence OK : Infra 경민: 네, 월간 데이터 전송량이 3,000GB를 넘으면 그때 다른 CDN 요금제도 다시 비교해 보죠.
+  - [cdn] 썸네일 리사이즈 방식 유지
+    decision : 3개월 후에 다시 보고 재검토하는 걸로 해요.
+    rationale: '업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠.'
+    trigger  : 없음
+    evidence OK : Backend 준서: 썸네일 리사이즈를 Lambda로 할지 서버에서 할지도 얘기 나왔었는데요.
+    evidence OK : PM 하린: 그건 지금처럼 업로드 시점에 서버에서 미리 만들어 두는 방식 유지하죠.
+    evidence OK : Infra 경민: 그 방식은 3개월 후에 다시 보고 재검토하는 걸로 해요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/002_simple_cdn_transfer.json
+
+##### [auto / None] 003_simple_flag_rollout.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 14.9s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None)]
+  elapsed 14.9s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment] 결제 화면 10% 배포 결정
+    decision : checkout_v2는 플래그로 전체 사용자 중 10%에게만 먼저 열고, 나머지는 기존 화면 유지하는 걸로 하죠.
+    rationale: '저는 비율은 어느 쪽이든 괜찮아요.'
+    trigger  : 결제 관련 고객 문의가 눈에 띄게 늘었다
+    evidence OK : PM 은비: 그럼 checkout_v2는 플래그로 전체 사용자 중 10%에게만 먼저 열고, 나머지는 기존 화면 유지하는 걸로 하죠.
+    evidence OK : PM 은비: 그리고 결제 관련 고객 문의가 눈에 띄게 늘었다 싶으면 그때 비율이랑 롤아웃 방식 다시 논의하죠.
+    evidence OK : Designer 채원: 저는 비율은 어느 쪽이든 괜찮아요.
+  warning: evidence not found in source (dropped) [결제 화면 10% 배포 결정]: QA 현황을 고려해서 10% 비율로 시작하기로 했습니다.
+  warning: rationale not found in source (dropped) [결제 화면 10% 배포 결정]: QA 현황을 고려해서 10% 비율로 시작하기로 했습니다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/003_simple_flag_rollout.json
+
+##### [auto / None] 004_simple_search_timeout.md
+  auto: final=openrouter escalated=True reasons=['stage2_manual_fallback_after_validation_failure'] extractor=openrouter:z-ai/glm-5.3
+    local: 28.7s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=None stage2=[('manual_fallback', 'manual', 'validation_failed'), ('ok', 'metric', None)]
+    openrouter: 7.1s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=0.0018443915 stage2=[('ok', 'metric', None), ('ok', 'metric', None)]
+  elapsed 35.9s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [cache] 검색 결과 캐시 미도입
+    decision : 검색 결과 캐시는 지금 안 붙이는 걸로 하죠.
+    rationale: '지금 검색 p95가 0.6초 수준이라 캐시 붙일 이유가 없으니'
+    trigger  : 검색 API p95 > 1.2 초
+    evidence OK : PM 유리: 지금 검색 p95가 0.6초 수준이라 캐시 붙일 이유가 없으니, 검색 결과 캐시는 지금 안 붙이는 걸로 하죠.
+    evidence OK : SRE 지원: 네, 검색 API p95가 1.2초를 넘으면 그때 캐시 다시 검토합시다.
+    evidence OK : SRE 지원: 대시보드 기준으로 검색 API p95는 지난 2주간 0.6초 안팎이에요. 피크 시간에도 0.7초를 안 넘었고요.
+  - [deployment] ALB 유지
+    decision : 로드밸런서는 ALB 그대로 유지하는 걸로 하겠습니다.
+    rationale: 'ALB 빼면 배포할 때 무중단이 깨지거든요. 롤링으로 한 대씩 내렸다 올리는 게 ALB 있어야 되니까요.'
+    trigger  : server_count <= 2
+    evidence OK : SRE 지원: ALB는 그대로 둬야 해요.
+    evidence OK : PM 유리: 그럼 로드밸런서는 ALB 그대로 유지하는 걸로 하겠습니다.
+    evidence OK : SRE 지원: ALB 빼면 배포할 때 무중단이 깨지거든요. 롤링으로 한 대씩 내렸다 올리는 게 ALB 있어야 되니까요.
+    evidence OK : SRE 지원: 운영 서버가 2대 이하로 줄어들면 그때 ALB 구성 다시 검토하죠.
+  warning: escalated to OpenRouter (stage2_manual_fallback_after_validation_failure)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/004_simple_search_timeout.json
+
+##### [auto / None] 005_multi_platform_sync.md
+  auto: final=openrouter escalated=True reasons=['stage2_manual_fallback_after_validation_failure'] extractor=openrouter:z-ai/glm-5.3
+    local: 61.5s calls={'decision_sources': 1, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 1} title_fallbacks=2 cost=None stage2=[('manual_fallback', 'manual', 'validation_failed'), ('ok', 'manual', None), ('ok', 'manual', None), ('ok', 'compound', None)]
+    openrouter: 20.3s calls={'decision_sources': 1, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=0.010959157 stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'event', None), ('ok', 'manual', None), ('ok', 'compound', None)]
+  elapsed 81.8s | candidates 5 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [database] DB 파티셔닝 미도입
+    decision : 그럼 파티셔닝은 하지 않고 지금 단일 primary 구조를 유지하는 걸로 정하겠습니다.
+    rationale: '지금 가입자 1만 8천 명 수준에선 인덱스만 잘 잡아도 충분하다고 봅니다.'
+    trigger  : user_count > 50000
+    evidence OK : Backend 우진: 저는 지금 당장 user_id 기준 해시 파티셔닝을 하자는 쪽이었는데, 마이그레이션 중에 쓰기 락이 길게 걸릴 수 있다는 걸 어제 테스트에서 확인했어요.
+    evidence OK : SRE 동하: 맞아요. 스테이징에서 40분 넘게 걸렸어요. 지금 가입자 1만 8천 명 수준에선 인덱스만 잘 잡아도 충분하다고 봅니다.
+    evidence OK : Backend 세라: 실제로 지난주에 updated_at 복합 인덱스 하나 추가하고 나서 동기화 조회 쿼리가 절반 가까이 빨라졌어요.extraction: 수집 API 단일 리전 유지: operator 교정: 한 달에 장애 횟수 > → >= (원문 표현 기준)
+
+    evidence OK : PM 가은: 그럼 파티셔닝은 하지 않고 지금 단일 primary 구조를 유지하는 걸로 정하겠습니다.
+    evidence OK : Backend 세라: 대신 가입자가 5만 명을 넘으면 파티셔닝 다시 꺼내죠.
+    evidence OK : PM 가은: 네, 5만 명 기준으로 기록해 둘게요.
+  - [deployment] 프로덕션 수동 sync 유지
+    decision : 프로덕션은 수동 sync를 계속 유지하죠.
+    rationale: '사람이 마지막에 한 번 눌러서 확인하는 단계가 있어야 롤백 부담이 줄어드니까요.'
+    trigger  : 프로덕션 배포 횟수 > 10 회 / 7일
+    evidence OK : SRE 동하: 지금 ArgoCD에서 프로덕션은 수동 sync로 돌리고 있어요. 지난달 프로덕션 배포가 주당 평균 4번 정도였습니다.
+    evidence OK : Backend 세라: 자동 sync 켜면 편하긴 한데, 아직 롤백 절차를 다들 손에 익히진 못한 것 같아요.
+    evidence OK : SRE 동하: 리뷰는 코드만 보지 매니페스트 diff까지 꼼꼼히 보진 않잖아요. 저는 아직 이르다고 봐요.
+    evidence OK : PM 가은: 프로덕션은 수동 sync를 계속 유지하죠. 사람이 마지막에 한 번 눌러서 확인하는 단계가 있어야 롤백 부담이 줄어드니까요.
+    evidence OK : SRE 동하: 동의합니다. 프로덕션 배포가 일주일에 열 번을 넘기 시작하면 그때 자동 sync 다시 검토하죠.
+  - [authentication] 로그인 방식 현행 유지
+    decision : 로그인 방식은 지금처럼 이메일+비밀번호와 매직 링크 두 가지만 지원합니다.
+    rationale: '문의라기보단 "나중에 되냐"는 질문 수준이었어요. 아직 정식 요청은 없습니다.'
+    trigger  : 고객사에서 SSO 요청이 공식적으로 들어옴
+    evidence OK : Security 나연: 문의라기보단 "나중에 되냐"는 질문 수준이었어요. 아직 정식 요청은 없습니다.
+    evidence OK : PM 가은: 로그인 방식은 지금처럼 이메일+비밀번호와 매직 링크 두 가지만 지원합니다.
+    evidence OK : Security 나연: 네, 그리고 고객사에서 SSO 요청이 공식적으로 들어오면 그때 다시 검토하는 걸로 하죠.
+  - [monitoring] Datadog 미도입, 알림 규칙 정리
+    decision : 그럼 Datadog으로 옮기지 않고 지금 Prometheus+Grafana 구성 유지하면서 알림 규칙만 정리하는 걸로 하겠습니다.
+    rationale: 'Datadog은 호스트당 과금이라 우리 규모에서 월 200만원 가까이 나올 거예요.'
+    trigger  : 사람 확인 필요: 알림 관리가 팀이 감당하기 어려운 수준이 됨
+    evidence OK : Backend 우진: Datadog으로 갈아타면 알림 그룹핑이 기본으로 되니까 편하지 않을까요?
+    evidence OK : Security 나연: Datadog은 호스트당 과금이라 우리 규모에서 월 200만원 가까이 나올 거예요.
+    evidence OK : SRE 동하: 알림 규칙만 정리해도 절반 이하로 줄일 수 있어요. 임계치가 너무 낮게 잡혀 있는 게 많거든요.
+    evidence OK : PM 가은: 그럼 Datadog으로 옮기지 않고 지금 Prometheus+Grafana 구성 유지하면서 알림 규칙만 정리하는 걸로 하겠습니다.
+    evidence OK : SRE 동하: 네. 알림 관리가 팀이 감당하기 어려운 수준이 되면 그때 유료 도구 다시 보죠.
+  - [storage] 충돌 로그 PostgreSQL 저장 유지
+    decision : 충돌 로그는 당분간 지금처럼 PostgreSQL 테이블에 그대로 저장합니다.
+    rationale: 'CS팀이 특정 사용자 충돌 이력을 바로 찾아야 해서 DB에 있는 게 훨씬 편하거든요.'
+    trigger  : user_count > 30000 OR server_count >= 6
+    evidence OK : Backend 세라: 지금 충돌 로그는 노트 DB의 sync_conflicts 테이블에 JSONB로 쌓고 있어요. 하루 3만 건 정도 들어옵니다.
+    evidence OK : Backend 우진: 이걸 S3에 Parquet로 떨궈서 Athena로 보자는 의견도 있었는데요.
+    evidence OK : PM 가은: 충돌 로그는 당분간 지금처럼 PostgreSQL 테이블에 그대로 저장합니다.
+    evidence OK : Backend 세라: CS팀이 특정 사용자 충돌 이력을 바로 찾아야 해서 DB에 있는 게 훨씬 편하거든요.
+    evidence OK : SRE 동하: 다만 가입자가 3만 명을 넘거나 운영 서버가 6대 이상으로 늘어나면 별도 저장소로 분리하는 걸 다시 검토하죠.
+    evidence OK : PM 가은: 네, 둘 중 하나라도 걸리면 다시 보는 걸로요.
+  warning: escalated to OpenRouter (stage2_manual_fallback_after_validation_failure)
+  warning: review condition not linked to an extracted decision: PM 가은: 네, 둘 중 하나라도 걸리면 다시 보는 걸로요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/005_multi_platform_sync.json
+
+##### [auto / None] 006_multi_data_platform.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 130.0s calls={'decision_sources': 2, 'review_trigger': 8} retries={'stage1': 0, 'stage2': 2} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'manual', None), ('ok', 'manual', None), ('ok', 'metric', None), ('ok', 'compound', None)]
+  elapsed 130.0s | candidates 7 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [logging] 로그 수집 및 보관 기간 결정
+    decision : 로그 수집은 저장 비용이 싸고 우리 조회 패턴에 맞으니까 Loki로 가고, 보관 기간은 14일로 하겠습니다.
+    rationale: 'Loki는 라벨만 인덱싱해서 저장 비용이 훨씬 싸요. 우리처럼 grep 위주로 보는 팀엔 Loki가 맞습니다.'
+    trigger  : 로그 발생량 > 40 GB/day
+    evidence OK : SRE 보람: 지금은 로그를 각 서버 디스크에 남기고 필요할 때 SSH로 들어가서 보고 있잖아요. 이건 진짜 바꿔야 합니다.
+    evidence OK : SRE 보람: Loki는 라벨만 인덱싱해서 저장 비용이 훨씬 싸요. 우리처럼 grep 위주로 보는 팀엔 Loki가 맞습니다.
+    evidence OK : SRE 보람: 네. 로그 발생량이 40GB/day를 넘으면 그때 보관 기간이랑 저장소 다시 보죠.
+    evidence OK : Data Lead 혜원: 로그 수집은 저장 비용이 싸고 우리 조회 패턴에 맞으니까 Loki로 가고, 보관 기간은 14일로 하겠습니다.
+  - [batch] 배치 유지 및 실패 건수 모니터링
+    decision : 배치는 지금처럼 cron과 재시도 래퍼로 유지하겠습니다.
+    rationale: '재시도 래퍼에 실행 시간 기록도 같이 넣어 주시면 좋겠어요. 어떤 배치가 점점 느려지는지도 보고 싶거든요.'
+    trigger  : 실패한 배치 작업 수 > 5 건 / 1일
+    evidence OK : Data 미래: 배치는 지금 cron에 저희가 만든 재시도 래퍼 스크립트로 돌아가요. 실패하면 세 번까지 재시도하고 슬랙으로 알림 보냅니다.
+    evidence OK : SRE 보람: Airflow 올리면 스케줄러, 워커, 메타DB까지 관리 대상이 세 개 늘어요. 지금 SRE가 저 혼자라 솔직히 감당이 안 됩니다.
+    evidence OK : SRE 보람: 그런 경우는 원천 이벤트가 BigQuery에 남아 있으니까 거기서 보는 게 맞아요. 애플리케이션 로그로 한 달 전 걸 재구성하는 건 현실적으로 잘 안 돼요.
+    evidence OK : Data Lead 혜원: 실패한 배치 작업이 하루에 다섯 건을 넘으면 Airflow 도입 다시 검토하죠.
+    evidence OK : Data 미래: 실패 건수는 지금 슬랙 알림으로만 보고 있어서, 대시보드에 집계하는 건 제가 만들어 둘게요.
+    evidence OK : Data 서준: 재시도 래퍼에 실행 시간 기록도 같이 넣어 주시면 좋겠어요. 어떤 배치가 점점 느려지는지도 보고 싶거든요.
+    evidence OK : Data Lead 혜원: 그럼 Airflow 도입은 취소하고, 배치는 지금처럼 cron과 재시도 래퍼로 유지하겠습니다.
+  - [dbt] 분석 쿼리 관리 방식 결정
+    decision : 분석 쿼리는 dbt 도입 없이 지금처럼 BigQuery SQL 뷰로 유지하고, 뷰 정의만 Git 레포에 넣는 걸로 하겠습니다.extraction: evidence not found in source (dropped) [관리자 페이지 2단계 인증 도입]: 보안 위험이 높아졌다면 그때 VPN 다시 검토하죠.
+extraction: rationale not found in source (dropped) [로그인 시도 제한 유지]: 현재 패턴으로 보면 아직 CAPTCHA 도입 단계는 아니에요.
+extraction: evidence not found in source (dropped) [검색 권한 필터 적용 방식 변경]: 검색 API p95가 420ms에서 480ms 정도로 늘어요.
+extraction: title validation failed; fell back to decision text (polarity): '검색 권한 필터 적용 방식 변경' → '검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다'
+extraction: review condition not linked to an extracted decision: Security 유나: 좋습니다. 보안 위험이 높아졌다고 판단되면 그때 VPN 다시 검토하죠.
+extraction: review condition not linked to an extracted decision: Frontend 소희: CAPTCHA 붙이면 전환율 떨어진다는 마케팅팀 의견도 있었어요.
+
+    rationale: '뷰 정의를 Git에 그냥 넣어 두기만 해도 변경 추적은 되지 않을까요?'
+    trigger  : 사람 확인 필요: 팀이 분석 쿼리 관리를 감당하기 어려워졌다고 판단하면
+    evidence OK : Analyst 다인: 네. 지금 대시보드용 집계 쿼리가 BigQuery에 SQL 뷰로 80개 정도 있어요. 누가 언제 바꿨는지 추적이 잘 안 돼서, dbt를 도입하면 어떨까 해서 올렸습니다.
+    evidence OK : Backend 한결: 뷰 정의를 Git에 그냥 넣어 두기만 해도 변경 추적은 되지 않을까요?
+    evidence OK : Data Lead 혜원: 분석 쿼리 관리가 팀이 감당하기 어려워졌다고 판단되면 그때 dbt 다시 꺼내죠.
+    evidence OK : Data Lead 혜원: 분석 쿼리는 dbt 도입 없이 지금처럼 BigQuery SQL 뷰로 유지하고, 뷰 정의만 Git 레포에 넣는 걸로 하겠습니다.
+  - [backup] 백업 방식 확정
+    decision : 백업은 핵심 테이블 12개만 주 1회 스냅샷으로 GCS에 보관하는 걸로 하죠.
+    rationale: '매일 전체 내보내기면 스토리지 비용이 한 달에 지금 비용의 세 배 정도 돼요. 테이블이 큰 게 몇 개 있어서요.'
+    trigger  : 사람 확인 필요: 내년 Q3 종료 후에 복구 훈련 결과랑 같이 다시 검토
+    evidence OK : Data Lead 혜원: 백업은 핵심 테이블 12개만 주 1회 스냅샷으로 GCS에 보관하는 걸로 하죠.
+    evidence OK : SRE 보람: 매일 전체 내보내기면 스토리지 비용이 한 달에 지금 비용의 세 배 정도 돼요. 테이블이 큰 게 몇 개 있어서요.
+    evidence OK : SRE 보람: 이 방식은 내년 Q3 종료 후에 복구 훈련 결과랑 같이 다시 검토하죠.
+  - [feature_store] 피처 스토어 미도입
+    decision : 피처 스토어는 아직 만들지 않겠습니다.
+    rationale: '지금 사용자 규모에선 개인화 효과가 거의 없으니, 피처 스토어는 아직 만들지 않겠습니다.'
+    trigger  : user_count > 10000
+    evidence OK : Data Lead 혜원: 지금 사용자 규모에선 개인화 효과가 거의 없으니, 피처 스토어는 아직 만들지 않겠습니다.
+    evidence OK : Data 서준: 네, 가입자가 만 명을 넘으면 그때 다시 검토하는 걸로 하죠.
+  - [log_backup] 로그 및 배치 유지
+    decision : 로그는 Loki에 14일, 배치는 cron 유지, 분석 쿼리는 SQL 뷰 유지
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 보람: 그럼 정리하면, 로그는 Loki에 14일, 배치는 cron 유지, 분석 쿼리는 SQL 뷰 유지, 백업은 핵심 테이블 주 1회, 피처 스토어는 보류, 수집 API는 단일 리전이네요.
+  - [collection_api] 수집 API 단일 리전 유지
+    decision : 수집 API는 서울 단일 리전으로 유지
+    rationale: '수집 API는 서울 단일 리전으로 유지'
+    trigger  : 수집 API 오류율 > 1 % AND 한 달에 장애 횟수 >= 2 회 / 30일
+    evidence OK : Data Lead 혜원: 그럼 수집 API는 서울 단일 리전으로 유지하겠습니다.
+    evidence OK : Backend 한결: 대신 수집 API 오류율이 1%를 넘고, 한 달에 장애가 두 번 이상 나면 멀티 리전 다시 검토하죠.
+  warning: 수집 API 단일 리전 유지: operator 교정: 한 달에 장애 횟수 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/006_multi_data_platform.json
+
+##### [auto / None] 007_multi_security_auth.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 73.4s calls={'decision_sources': 1, 'review_trigger': 4} retries={'stage1': 0, 'stage2': 0} title_fallbacks=1 cost=None stage2=[('ok', 'manual', None), ('ok', 'event', None), ('ok', 'metric', None), ('ok', 'compound', None)]
+  elapsed 73.4s | candidates 4 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [authentication] 관리자 페이지 2단계 인증 도입
+    decision : 관리자 페이지는 VPN 없이 IP 허용 목록과 2단계 인증으로 가는 걸로 하겠습니다.
+    rationale: '점검 업체 권고 수준의 80%는 맞출 수 있어요.'
+    trigger  : 사람 확인 필요: 보안 위험이 높아졌다면
+    evidence OK : SRE 재원: 지금 관리자 페이지는 사내 IP 허용 목록으로만 막혀 있어요. 재택하는 분들은 사무실 고정 IP를 경유하는 프록시를 쓰고 있고요.
+    evidence OK : Security 유나: 점검 업체는 VPN이랑 기기 인증까지 하라고 권고했어요.
+    evidence OK : Frontend 소희: 2단계 인증 화면은 기존 사용자용 컴포넌트를 재사용하면 이틀이면 됩니다.
+    evidence OK : PM 승우: 그럼 관리자 페이지는 VPN 없이 IP 허용 목록과 2단계 인증으로 가는 걸로 하겠습니다.
+    evidence OK : Security 유나: 허용 목록에 관리자 계정 2단계 인증까지 강제하면 점검 업체 권고 수준의 80%는 맞출 수 있어요.
+  - [authentication] 역할 권한 유지
+    decision : 역할 권한은 지금처럼 admin, editor, viewer 세 가지 역할로 유지합니다.
+    rationale: ''
+    trigger  : 첫 enterprise 고객 계약이 성사됨
+    evidence OK : Backend 예린: 지금 역할은 admin, editor, viewer 세 개로 고정돼 있어요. 점검 업체는 최소 권한 원칙 때문에 커스텀 역할을 만들 수 있게 하라고 했고요.
+    evidence OK : Security 유나: 점검 보고서 회신에는 "고객 요구 발생 시 도입 예정"으로 적어 둘게요.
+    evidence OK : Backend 예린: 네. 첫 enterprise 고객 계약이 성사되면 그때 커스텀 역할 다시 논의하죠.
+  - [authentication] 로그인 시도 제한 유지
+    decision : 로그인 시도 제한은 계정당 1시간에 10회 실패하면 15분 잠금으로 유지하겠습니다.
+    rationale: ''
+    trigger  : 하루 로그인 실패 건수 > 5000
+    evidence OK : Security 유나: 지난주 기준으로 하루 로그인 실패가 평균 1,200건 정도예요. 대부분 비밀번호 오타고 크리덴셜 스터핑 패턴은 거의 없었어요.
+    evidence OK : PM 승우: CAPTCHA는 넣지 않고 지금 계정당 시도 제한만 유지하겠습니다.
+    evidence OK : Security 유나: 하루 로그인 실패 건수가 5,000건을 넘으면 CAPTCHA 도입 다시 검토하죠.
+  - [search] 검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다
+    decision : 검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다.
+    rationale: '재색인 부담이 없고 지연도 60ms 정도라서, 검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다.'
+    trigger  : search_api_p95_ms > 700 AND 3일 연속
+    evidence OK : Backend 정훈: 인덱스 문서마다 ACL 필드를 넣어서 쿼리 단계에서 거르면 근본적으로 해결되긴 하죠.
+    evidence OK : Backend 예린: 그 방식은 권한이 바뀔 때마다 재색인이 필요해서 부담이 커요. 쿼리 시점에 권한 그룹 ID 목록을 terms 필터로 넣는 방법이 있어요.
+    evidence OK : SRE 재원: 검색 API p95가 700ms를 3일 연속으로 넘으면 인덱스 ACL 방식 다시 검토하죠.
+    evidence OK : PM 승우: 재색인 부담이 없고 지연도 60ms 정도라서, 검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다.
+  warning: evidence not found in source (dropped) [관리자 페이지 2단계 인증 도입]: 보안 위험이 높아졌다면 그때 VPN 다시 검토하죠.
+  warning: rationale not found in source (dropped) [로그인 시도 제한 유지]: 현재 패턴으로 보면 아직 CAPTCHA 도입 단계는 아니에요.
+  warning: evidence not found in source (dropped) [검색 권한 필터 적용 방식 변경]: 검색 API p95가 420ms에서 480ms 정도로 늘어요.
+  warning: title validation failed; fell back to decision text (polarity): '검색 권한 필터 적용 방식 변경' → '검색 권한 필터는 인덱스에 ACL을 넣지 않고 쿼리 시점에 terms 필터로 적용하겠습니다'extraction: evidence not found in source (dropped) [문서 검색 답변 방식 확정]: 리랭커는 붙이면 응답 시간이 0.5초 정도 늘어나고, 품질이 나빠졌다고 판단되면 그때 리랭커 다시 검토하죠.
+extraction: rationale not found in source (dropped) [문서 검색 답변 방식 확정]: 리랭커는 붙이면 응답 시간이 0.5초 정도 늘어나고, 품질이 나빠졌다고 판단되면 그때 리랭커 다시 검토하죠.
+extraction: title validation failed; fell back to decision text (polarity): '요약 기능 운영 방식 확정' → '요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다'
+extraction: title validation failed; fell back to decision text (polarity): '문서 검색 답변 방식 확정' → '문서 검색 답변은 리랭커를 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다'
+extraction: 요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다: 단위 환산: 월 LLM API 비용 300만원 → 3,000,000원
+extraction: evidence not found in source (dropped) [ECS 유지, 쿠버네티스 전환 보류]: 운영 서버가 8대 이상이 되면 쿠버네티스 전환 다시 검토하죠.
+extraction: evidence not found in source (dropped) [ECS 유지, 쿠버네티스 전환 보류]: ECS로 운영 서버 5대 규모에서 충분하고, 전환 비용이 더 크기 때문입니다.
+extraction: rationale not found in source (dropped) [ECS 유지, 쿠버네티스 전환 보류]: ECS로 운영 서버 5대 규모에서 충분하고, 전환 비용이 더 크기 때문입니다.
+extraction: evidence not found in source (dropped) [온콜 평일 운영, 야간 자동 복구]: 야간 장애가 가용성에 준 영향은 거의 없고, 월간 가용성이 99.9% 밑으로 떨어지면 야간 온콜 다시 검토하는 걸로 해 주세요.
+extraction: rationale not found in source (dropped) [온콜 평일 운영, 야간 자동 복구]: 야간 장애가 가용성에 준 영향은 거의 없고, 월간 가용성이 99.9% 밑으로 떨어지면 야간 온콜 다시 검토하는 걸로 해 주세요.
+extraction: evidence not found in source (dropped) [AWS 비용 절감 방안]: 월 매출은 3,200만원 정도이고, 매달 8%씩 늘고 있어요.
+extraction: rationale not found in source (dropped) [AWS 비용 절감 방안]: 월 매출이 5천만원을 넘거나, 가입자가 3만 명 이상이 되면 그때 약정 다시 검토하죠. 월 매출은 3,200만원 정도이고, 매달 8%씩 늘고 있어요.
+extraction: evidence not found in source (dropped) [스테이징 환경 내리고 카나리 배포]: 스테이징 환경이 프로덕션의 절반 규모로 상시 떠 있어서 월 150만원 정도 나가요.
+extraction: title validation failed; fell back to decision text (polarity): 'AWS 비용 절감 방안' → 'Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다'
+extraction: title validation failed; fell back to decision text (polarity): '태그 규칙 정리' → '태그 규칙은 태윤님이 초안 만들어서 다음 주에 공유해 주세요'
+extraction: review condition not linked to an extracted decision: SRE 하늘: 네. 운영 서버가 8대 이상이 되면 그때 쿠버네티스 전환 다시 검토하죠.
+extraction: ECS 유지, 쿠버네티스 전환 보류: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+extraction: 온콜 평일 운영, 야간 자동 복구: operator를 원문에서 확인하지 못함 (월간 가용성 < 99.9)
+extraction: Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다: 단위 환산: 월 매출 5000만원 → 50,000,000원
+
+  warning: review condition not linked to an extracted decision: Security 유나: 좋습니다. 보안 위험이 높아졌다고 판단되면 그때 VPN 다시 검토하죠.
+  warning: review condition not linked to an extracted decision: Frontend 소희: CAPTCHA 붙이면 전환율 떨어진다는 마케팅팀 의견도 있었어요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/007_multi_security_auth.json
+
+##### [auto / None] 008_multi_llm_features.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 58.4s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 0} title_fallbacks=2 cost=None stage2=[('ok', 'metric', None), ('ok', 'event', None), ('ok', 'metric', None)]
+  elapsed 58.4s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [summary] 요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다
+    decision : 요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다.
+    rationale: 'LLM API 비용이 월 300만원을 넘으면 그때 자체 호스팅 다시 검토하죠.'
+    trigger  : 월 LLM API 비용 > 3000000 원 / 30일
+    evidence OK : ML 현수: 네. LLM API 비용이 월 300만원을 넘으면 그때 자체 호스팅 다시 검토하죠.
+    evidence OK : PM 다은: 요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다.
+  - [document_search] 문서 검색 답변은 리랭커를 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다
+    decision : 문서 검색 답변은 리랭커를 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다.
+    rationale: '사용자들은 답변 속도에 꽤 민감했어요. 인터뷰에서 "3초 넘으면 그냥 직접 찾는다"는 말이 나왔거든요.'
+    trigger  : 답변 품질이 나빠졌다고 판단하면
+    evidence OK : PM 다은: 리랭커는 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다.
+    evidence OK : Designer 시우: 사용자들은 답변 속도에 꽤 민감했어요. 인터뷰에서 "3초 넘으면 그냥 직접 찾는다"는 말이 나왔거든요.
+    evidence OK : ML 현수: 답변 품질이 나빠졌다고 판단되면 그때 리랭커 다시 검토하죠.
+  - [image_generation] 생성 이미지 보관 정책 확정
+    decision : 생성 이미지는 30일 지나면 자동 삭제하고, 문서에 첨부된 것만 남기는 걸로 하겠습니다.
+    rationale: '문서에 첨부된 이미지는 별도 버킷으로 복사되니까, 생성 버킷 쪽은 지워도 문제없어요.'
+    trigger  : 하루 생성 이미지 수 > 20000 장
+    evidence OK : PM 다은: 생성 이미지는 30일 지나면 자동 삭제하고, 문서에 첨부된 것만 남기는 걸로 하겠습니다.
+    evidence OK : Backend 지안: 문서에 첨부된 이미지는 별도 버킷으로 복사되니까, 생성 버킷 쪽은 지워도 문제없어요.
+    evidence OK : Backend 지안: 하루 생성 이미지가 2만 장을 넘으면 그때 보관 정책 다시 보죠.
+  warning: evidence not found in source (dropped) [문서 검색 답변 방식 확정]: 리랭커는 붙이면 응답 시간이 0.5초 정도 늘어나고, 품질이 나빠졌다고 판단되면 그때 리랭커 다시 검토하죠.
+  warning: rationale not found in source (dropped) [문서 검색 답변 방식 확정]: 리랭커는 붙이면 응답 시간이 0.5초 정도 늘어나고, 품질이 나빠졌다고 판단되면 그때 리랭커 다시 검토하죠.
+  warning: title validation failed; fell back to decision text (polarity): '요약 기능 운영 방식 확정' → '요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다'
+  warning: title validation failed; fell back to decision text (polarity): '문서 검색 답변 방식 확정' → '문서 검색 답변은 리랭커를 붙이지 않고 지금처럼 임베딩 검색 상위 5개만 쓰겠습니다'
+  warning: 요약 기능은 외부 LLM API를 그대로 쓰고, 자체 호스팅은 하지 않겠습니다: 단위 환산: 월 LLM API 비용 300만원 → 3,000,000원
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/008_multi_llm_features.json
+
+##### [auto / None] 009_multi_infra_ops.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 138.2s calls={'decision_sources': 2, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 0} title_fallbacks=2 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'event', None), ('ok', 'compound', None), ('ok', 'event', None)]
+  elapsed 138.2s | candidates 6 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [infrastructure] ECS 유지, 쿠버네티스 전환 보류
+    decision : 컨테이너 오케스트레이션은 ECS를 계속 유지하겠습니다. 운영 서버가 8대 이상이 되면 쿠버네티스 전환 다시 검토하죠.
+    rationale: ''
+    trigger  : server_count >= 8
+    evidence OK : CTO 성민: 지금 규모에서는 ECS로 충분하고 전환 비용이 더 크니까, 컨테이너 오케스트레이션은 ECS를 계속 유지하겠습니다.
+  - [oncall] 온콜 평일 운영, 야간 자동 복구
+    decision : 온콜은 평일 업무시간만 운영하고, 야간과 주말은 자동 복구와 다음 날 대응으로 가겠습니다.
+    rationale: '지난 6개월 월간 가용성은 가장 낮은 달이 99.93%였어요. 야간 장애가 가용성에 준 영향은 거의 없었습니다.'
+    trigger  : 월간 가용성 < 99.9 % / 30일
+    evidence OK : CTO 성민: 그럼 온콜은 평일 업무시간만 운영하고, 야간과 주말은 자동 복구와 다음 날 대응으로 가겠습니다.
+    evidence OK : SRE 규리: 지난 6개월 월간 가용성은 가장 낮은 달이 99.93%였어요. 야간 장애가 가용성에 준 영향은 거의 없었습니다.
+    evidence OK : SRE 하늘: 대신 월간 가용성이 99.9% 밑으로 떨어지면 야간 온콜 다시 검토하는 걸로 해 주세요.
+  - [ci_runner] CI 러너 유지, SaaS 옮기기 재검토
+    decision : CI 러너는 지금처럼 자체 호스팅 GitLab Runner를 유지하겠습니다.
+    rationale: '러너 관리가 운영 부담이 크다고 느껴지면 그때 SaaS 러너로 옮기는 거 다시 보죠.'
+    trigger  : 러너 관리가 운영 부담이 크다고 느껴짐
+    evidence OK : CTO 성민: CI 러너는 지금처럼 자체 호스팅 GitLab Runner를 유지하겠습니다.
+    evidence OK : SRE 하늘: 러너 관리가 운영 부담이 크다고 느껴지면 그때 SaaS 러너로 옮기는 거 다시 보죠.
+  - [cost] Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다
+    decision : Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다.
+    rationale: '리모컨이 안 보여서요. 문 좀 열어 둘게요.'
+    trigger  : 월 매출 > 50000000 원 OR user_count >= 30000
+    evidence OK : Finance 은재: 네. 지난 6개월 AWS 비용이 월평균 1,050만원이에요. 그중 EC2와 RDS가 70% 정도고요. Savings Plan 1년 약정을 걸면 대략 25~30% 정도 절감된다고 들었습니다.
+    evidence OK : Finance 은재: S3, 데이터 전송, CloudWatch 순서예요. CloudWatch가 생각보다 커서 월 90만원 가까이 나와요.
+    evidence OK : SRE 하늘: CloudWatch는 로그 보관을 무기한으로 둔 로그 그룹이 몇 개 있어서 그래요. 그건 정리하면 바로 줄어요. 제가 이번 주에 확인할게요.
+    evidence OK : Finance 은재: 월 매출이 5천만원을 넘거나, 가입자가 3만 명 이상이 되면 그때 약정 다시 검토하죠.
+    evidence OK : PM 수빈: 리모컨이 안 보여서요. 문 좀 열어 둘게요.
+  - [deployment] 스테이징 환경 내리고 카나리 배포
+    decision : 스테이징 환경은 내리고, 프로덕션 배포는 카나리 방식으로 바꾸겠습니다.extraction: rationale not found in source (dropped) [문서 기반 챗봇 도입]: CS 쪽에서 제일 많이 받는 문의가 '이 설정 어디 있어요?'이고, 챗봇을 통해 이 문제를 해결할 수 있습니다.
+extraction: evidence not found in source (dropped) [4.12.0 배포]: "4.12.0를 2026-11-10에 배포한다."
+extraction: not a confirmed decision (past, dropped): 푸시 알림은 FCM 하나로 통일한다.
+extraction: not a confirmed decision (question, dropped): 다음 스프린트에 다크모드 개선 작업을 넣기로 한다.
+
+    rationale: '지금 스테이징이 프로덕션의 절반 규모로 상시 떠 있어서 월 150만원 정도 나가요. 그런데 데이터가 프로덕션이랑 달라서 스테이징에서 잡히는 버그가 거의 없어요.'
+    trigger  : 카나리 방식에서 배포가 2회 연속 실패함
+    evidence OK : SRE 하늘: 지금 스테이징이 프로덕션의 절반 규모로 상시 떠 있어서 월 150만원 정도 나가요. 그런데 데이터가 프로덕션이랑 달라서 스테이징에서 잡히는 버그가 거의 없어요.
+    evidence OK : SRE 하늘: QA용으로는 PR마다 임시 환경을 띄우는 프리뷰 환경이 이미 있어요. 그걸로 충분하다고 QA팀도 동의했습니다.
+    evidence OK : SRE 하늘: 좋습니다. 카나리 방식에서 배포가 2회 연속 실패하면 스테이징 다시 띄우는 거 검토하죠.
+    evidence OK : CTO 성민: 스테이징 환경은 내리고, 프로덕션 배포는 카나리 방식으로 바꾸겠습니다.
+  - [tag] 태그 규칙은 태윤님이 초안 만들어서 다음 주에 공유해 주세요
+    decision : 태그 규칙은 태윤님이 초안 만들어서 다음 주에 공유해 주세요.
+    rationale: '지금은 어떤 리소스가 어느 서비스 건지 알 수가 없어서요.'
+    trigger  : 없음
+    evidence OK : Finance 은재: 그거 정말 좋아요. 지금은 어떤 리소스가 어느 서비스 건지 알 수가 없어서요.
+    evidence OK : Backend 태윤: 아까 쿠버네티스 얘기 때 생각난 건데, Terraform 모듈 정리하면서 태그 규칙도 같이 맞추면 비용 분석이 쉬워질 것 같아요.
+    evidence OK : CTO 성민: 태그 규칙은 태윤님이 초안 만들어서 다음 주에 공유해 주세요.
+  warning: evidence not found in source (dropped) [ECS 유지, 쿠버네티스 전환 보류]: 운영 서버가 8대 이상이 되면 쿠버네티스 전환 다시 검토하죠.
+  warning: evidence not found in source (dropped) [ECS 유지, 쿠버네티스 전환 보류]: ECS로 운영 서버 5대 규모에서 충분하고, 전환 비용이 더 크기 때문입니다.
+  warning: rationale not found in source (dropped) [ECS 유지, 쿠버네티스 전환 보류]: ECS로 운영 서버 5대 규모에서 충분하고, 전환 비용이 더 크기 때문입니다.
+  warning: evidence not found in source (dropped) [온콜 평일 운영, 야간 자동 복구]: 야간 장애가 가용성에 준 영향은 거의 없고, 월간 가용성이 99.9% 밑으로 떨어지면 야간 온콜 다시 검토하는 걸로 해 주세요.
+  warning: rationale not found in source (dropped) [온콜 평일 운영, 야간 자동 복구]: 야간 장애가 가용성에 준 영향은 거의 없고, 월간 가용성이 99.9% 밑으로 떨어지면 야간 온콜 다시 검토하는 걸로 해 주세요.
+  warning: evidence not found in source (dropped) [AWS 비용 절감 방안]: 월 매출은 3,200만원 정도이고, 매달 8%씩 늘고 있어요.
+  warning: rationale not found in source (dropped) [AWS 비용 절감 방안]: 월 매출이 5천만원을 넘거나, 가입자가 3만 명 이상이 되면 그때 약정 다시 검토하죠. 월 매출은 3,200만원 정도이고, 매달 8%씩 늘고 있어요.
+  warning: evidence not found in source (dropped) [스테이징 환경 내리고 카나리 배포]: 스테이징 환경이 프로덕션의 절반 규모로 상시 떠 있어서 월 150만원 정도 나가요.
+  warning: title validation failed; fell back to decision text (polarity): 'AWS 비용 절감 방안' → 'Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다'
+  warning: title validation failed; fell back to decision text (polarity): '태그 규칙 정리' → '태그 규칙은 태윤님이 초안 만들어서 다음 주에 공유해 주세요'
+  warning: review condition not linked to an extracted decision: SRE 하늘: 네. 운영 서버가 8대 이상이 되면 그때 쿠버네티스 전환 다시 검토하죠.
+  warning: ECS 유지, 쿠버네티스 전환 보류: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+  warning: 온콜 평일 운영, 야간 자동 복구: operator를 원문에서 확인하지 못함 (월간 가용성 < 99.9)
+  warning: Savings Plan 약정은 걸지 않고 온디맨드로 유지하겠습니다: 단위 환산: 월 매출 5000만원 → 50,000,000원
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/009_multi_infra_ops.json
+
+##### [auto / None] 010_nodec_brainstorm_ai.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 52.6s calls={'decision_sources': 1, 'decision_line': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 52.6s | candidates 4 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [chatbot] 문서 기반 챗봇 도입
+    decision : 문서 기반 챗봇을 만듭니다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : CS 예준: CS 쪽에서 제일 많이 받는 문의가 "이 설정 어디 있어요?"예요. 하루에 30건은 넘어요.
+    evidence OK : ML 도경: 그럼 도움말 문서 기반으로 답해 주는 챗봇을 먼저 만들어야 하지 않을까요?
+  - [general] 문의 자동 분류 시작
+    decision : 고객 문의 자동 분류를 시작합니다.
+    rationale: '맞아요. 태그 다는 데만 하루 한 시간 넘게 써요.'
+    trigger  : 없음
+    evidence OK : CS 예준: 맞아요. 태그 다는 데만 하루 한 시간 넘게 써요.
+    evidence OK : ML 도경: 분류는 작은 모델로도 충분해서 비용도 거의 안 들 거예요.
+  - [general] 설정 화면 검색창 추가
+    decision : 설정 화면 안에서 검색창을 추가합니다.
+    rationale: '라온: 챗봇보다 설정 화면 안에서 검색창 하나 잘 만드는 게 나을 수도 있어요. 챗봇은 사용자들이 잘 안 열어 보더라고요.'
+    trigger  : 없음
+    evidence OK : Designer 라온: 챗봇보다 설정 화면 안에서 검색창 하나 잘 만드는 게 나을 수도 있어요. 챗봇은 사용자들이 잘 안 열어 보더라고요.
+    evidence OK : Designer 라온: 챗봇보다 설정 화면 안에서 검색창 하나 잘 만드는 게 나을 수도 있어요. 챗봇은 사용자들이 잘 안 열어 보더라고요.
+  - [general] 엑셀 업로드 후 대시보드 자동 생성
+    decision : 엑셀을 보고 대시보드를 자동으로 만들어 주는 기능을 개발합니다.
+    rationale: '라온: 사용자가 업로드한 엑셀을 보고 대시보드를 자동으로 만들어 주는 기능은 어때요? 경쟁사 데모에서 봤는데 반응이 좋았어요.'
+    trigger  : 없음
+    evidence OK : Designer 라온: 사용자가 업로드한 엑셀을 보고 대시보드를 자동으로 만들어 주는 기능은 어때요? 경쟁사 데모에서 봤는데 반응이 좋았어요.
+    evidence OK : Designer 라온: 사용자가 업로드한 엑셀을 보고 대시보드를 자동으로 만들어 주는 기능은 어때요? 경쟁사 데모에서 봤는데 반응이 좋았어요.
+  warning: rationale not found in source (dropped) [문서 기반 챗봇 도입]: CS 쪽에서 제일 많이 받는 문의가 '이 설정 어디 있어요?'이고, 챗봇을 통해 이 문제를 해결할 수 있습니다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/010_nodec_brainstorm_ai.json
+
+##### [auto / None] 011_nodec_status_update.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 134.7s calls={'decision_sources': 1, 'decision_line': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 134.7s | candidates 13 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment] 4.12.0 배포
+    decision : 4.12.0를 2026-11-10에 배포한다.
+    rationale: ''
+    trigger  : 없음
+    evidence BAD: 
+  - [logging] 태블릿 가로 모드 레이아웃 문제 핫픽스 후보
+    decision : 태블릿 가로 모드 레이아웃 깨짐은 이번 주 핫픽스 후보로 한다.extraction: evidence not found in source (dropped) [워커 메모리 상한 조정 결정]: 메모리 부족으로 알림 워커가 재시작되어 주문 알림이 지연된 문제를 해결하기 위해 워커 메모리 상한을 조정할지 결정해야 합니다.
+extraction: evidence not found in source (dropped) [워커 메모리 상한 조정 결정]: QA팀과 함께 누수 수정이 끝난 후 배포 전에 부하 테스트를 의무화할 수 있는지 논의할 예정입니다.
+extraction: rationale not found in source (dropped) [워커 메모리 상한 조정 결정]: 메모리 부족으로 알림 워커가 재시작되어 주문 알림이 지연된 문제를 해결하기 위해 워커 메모리 상한을 조정할지 결정해야 합니다.
+extraction: not a confirmed decision (dropped): 워커 메모리 상한을 올릴지 말지도 같이 적어둘게요.
+extraction: review condition not linked to an extracted decision: PM 은서: 일단 의견이 갈리니까 시윤 님 PoC 숫자 나오면 그때 다시 이야기해요.
+
+    rationale: ''
+    trigger  : 없음
+    evidence OK : QA 규리: 넘긴 3개는 전부 태블릿 가로 모드 레이아웃 깨짐이라 이번 주 핫픽스 후보예요.
+    evidence OK : Frontend 다은: 가로 모드는 제가 보고 있어요. 수요일까지 PR 올릴게요.
+  - [api] API 게이트웨이 404 대신 410
+    decision : 404 대신 410을 돌려주도록 API 게이트웨이 업데이트한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 준서: 410으로 바뀐 뒤로는 알람 안 울리고 있어요. 구버전 사용자 비율은 아직 4% 정도 남아 있고요.
+    evidence OK : PM 소연: 4%면 강제 업데이트 팝업 얘기는 연말쯤 다시 나올 것 같네요.
+  - [infrastructure] 스테이징 환경 주말 종료
+    decision : 스테이징 환경 주말에도 꺼지게 하기로 한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 준서: 늘어난 건 대부분 스테이징 환경을 주말에 안 꺼서 그런 거라, 자동 종료 스케줄러 다시 켜뒀습니다.
+  - [infrastructure] 스테이징 DB 크기 줄이기
+    decision : 스테이징 DB 크기를 줄이기로 한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : Backend 태호: 스테이징 DB도 사이즈 좀 줄여도 될 것 같은데요.
+    evidence OK : SRE 준서: 마스킹 스크립트는 이번 주까지 개인정보 컬럼 목록만 먼저 뽑아서 보안팀 리뷰 받을 예정이에요.
+  - [infrastructure] 데이터 마스킹 작업 끝나면 스테이징 DB 크기 줄이기
+    decision : 데이터 마스킹 작업 끝나면 스테이징 DB 크기를 줄이기로 한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 준서: 마스킹 스크립트는 이번 주까지 개인정보 컬럼 목록만 먼저 뽑아서 보안팀 리뷰 받을 예정이에요.
+  - [infrastructure] CDN 트래픽 관리
+    decision : CDN 트래픽은 정상적으로 관리한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 준서: 넵, 그리고 CDN 트래픽은 지난달이랑 거의 비슷해요. 특이사항 없습니다.
+  - [infrastructure] 연말 프로모션 배너 작업
+    decision : 연말 프로모션 배너 작업은 하린 님이 시안, 다은 님이 구현 맡아한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : PM 소연: 연말 프로모션 배너 작업은 하린 님이 시안, 다은 님이 구현 맡아주세요.
+  - [infrastructure] 12월 둘째 주 DB 마이너 버전 패치
+    decision : 12월 둘째 주에 DB 마이너 버전 패치를 예정한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 준서: 12월 둘째 주에 DB 마이너 버전 패치가 예정돼 있어요. 새벽 작업이라 서비스 영향은 거의 없을 거예요.
+  - [infrastructure] 4.13.0 코드 프리즈 일정
+    decision : 4.13.0 코드 프리즈는 12월 4일로 한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : PM 소연: 다음 스프린트는 11월 23일 시작이고, 4.13.0 코드 프리즈는 12월 4일이에요.
+  - [infrastructure] 4.13.0 회귀 테스트 일정
+    decision : 4.13.0 회귀 테스트는 12월 5일부터 이틀 잡아둔다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : QA 규리: 4.13.0 회귀 테스트는 12월 5일부터 이틀 잡아둘게요.
+  - [infrastructure] 12월 둘째 주 API 변경 피하기
+    decision : 12월 둘째 주에 큰 API 변경은 피하는 게 좋다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : Backend 태호: 그 주에는 큰 API 변경은 피하는 게 좋겠네요.
+  - [infrastructure] 사내 해커톤 일정
+    decision : 사내 해커톤은 12월 18일로 한다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : PM 소연: 12월 18일이요. 신청은 다음 주 금요일까지예요.
+  warning: evidence not found in source (dropped) [4.12.0 배포]: "4.12.0를 2026-11-10에 배포한다."
+  warning: not a confirmed decision (past, dropped): 푸시 알림은 FCM 하나로 통일한다.
+  warning: not a confirmed decision (question, dropped): 다음 스프린트에 다크모드 개선 작업을 넣기로 한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/011_nodec_status_update.json
+
+##### [auto / None] 012_nodec_tech_explainer.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 17.6s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 17.6s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/012_nodec_tech_explainer.json
+
+##### [auto / None] 013_nodec_incident_report.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 24.9s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 24.9s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  warning: evidence not found in source (dropped) [워커 메모리 상한 조정 결정]: 메모리 부족으로 알림 워커가 재시작되어 주문 알림이 지연된 문제를 해결하기 위해 워커 메모리 상한을 조정할지 결정해야 합니다.
+  warning: evidence not found in source (dropped) [워커 메모리 상한 조정 결정]: QA팀과 함께 누수 수정이 끝난 후 배포 전에 부하 테스트를 의무화할 수 있는지 논의할 예정입니다.
+  warning: rationale not found in source (dropped) [워커 메모리 상한 조정 결정]: 메모리 부족으로 알림 워커가 재시작되어 주문 알림이 지연된 문제를 해결하기 위해 워커 메모리 상한을 조정할지 결정해야 합니다.
+  warning: not a confirmed decision (dropped): 워커 메모리 상한을 올릴지 말지도 같이 적어둘게요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/013_nodec_incident_report.json
+
+##### [auto / None] 014_nodec_agenda_qna.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 88.0s calls={'decision_sources': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 88.0s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  warning: review condition not linked to an extracted decision: PM 은서: 일단 의견이 갈리니까 시윤 님 PoC 숫자 나오면 그때 다시 이야기해요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/014_nodec_agenda_qna.json
+
+##### [auto / None] 015_reversal_queue.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 31.4s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 31.4s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [asynchronousprocessingofsettlementnotifications] 정산 알림 비동기 처리 방식 확정
+    decision : 정산 알림은 PostgreSQL 테이블 기반 작업 큐로 처리하는 걸로 최종 결정할게요.
+    rationale: '새 인프라 없이 기존 DB로 해결되니까, 정산 알림은 PostgreSQL 테이블 기반 작업 큐로 처리하는 걸로 최종 결정할게요.'
+    trigger  : 실패한 작업 건수 > 200 건
+    evidence OK : PM 채린: 새 인프라 없이 기존 DB로 해결되니까, 정산 알림은 PostgreSQL 테이블 기반 작업 큐로 처리하는 걸로 최종 결정할게요.
+    evidence OK : SRE 지원: 대신 기준은 하나 정해두죠. 실패한 작업이 하루 200건을 넘으면 그때 전용 메시지 큐 도입을 다시 검토하는 걸로요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/015_reversal_queue.jsonextraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (compound_trigger_structuring_failed)
+extraction: title validation failed; fell back to decision text (polarity): '감사 로그 콜드 스토리지 이전' → '감사 로그는 오브젝트 스토리지 콜드 계층으로 빼면 1년치라도 월 10만원이 안 돼요'
+extraction: title validation failed; fell back to decision text (polarity): '30일 경과 로그 콜드 보관 미실시' → '감사 로그 말고는 굳이 안 남겨도 될 것 같아요'
+
+
+##### [auto / None] 016_reversal_auth_provider.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 44.9s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None), ('ok', 'metric', None)]
+  elapsed 44.9s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [login] 로그인 방식 유지
+    decision : 로그인은 지금처럼 자체 세션 방식 그대로 유지하겠습니다.
+    rationale: '잠깐만요, 견적 보셨어요? MAU 기준 과금이라 우리 규모면 월 400만원 가까이 나와요.'
+    trigger  : 고객사에서 SSO 요청이 들어오면
+    evidence OK : PM 서준: 로그인은 지금처럼 자체 세션 방식 그대로 유지하겠습니다.
+    evidence OK : Security 태윤: 잠깐만요, 견적 보셨어요? MAU 기준 과금이라 우리 규모면 월 400만원 가까이 나와요.
+    evidence OK : Frontend 로아: 그리고 기존 세션 쿠키 기반 화면들 전부 토큰 방식으로 바꿔야 해요. 화면이 30개 넘어요.
+    evidence OK : PM 서준: 고객사에서 SSO 요청이 들어오면 그때 외부 인증 서비스를 다시 검토하죠.
+  - [password_reset_email] 비밀번호 재설정 메일 방식 유지
+    decision : 비밀번호 재설정 메일은 지금 쓰는 SMTP 릴레이로 계속 보내겠습니다. 대신 가입자가 3만 명을 넘으면 전용 메일 발송 서비스로 옮기는 걸 다시 봅시다.
+    rationale: '하나 더요. 비밀번호 재설정 메일이 스팸함에 간다는 문의가 지난달 열댓 건 있었어요.'
+    trigger  : user_count > 30000
+    evidence OK : PM 서준: 비밀번호 재설정 메일은 지금 쓰는 SMTP 릴레이로 계속 보내겠습니다.
+    evidence OK : PM 서준: 대신 가입자가 3만 명을 넘으면 전용 메일 발송 서비스로 옮기는 걸 다시 봅시다.
+    evidence OK : Backend 다인: 하나 더요. 비밀번호 재설정 메일이 스팸함에 간다는 문의가 지난달 열댓 건 있었어요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/016_reversal_auth_provider.json
+
+##### [auto / None] 017_reversal_logging.md
+  auto: final=openrouter escalated=True reasons=['compound_trigger_structuring_failed'] extractor=openrouter:z-ai/glm-5.3
+    local: 127.9s calls={'decision_sources': 2, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None)]
+    openrouter: 25.0s calls={'decision_sources': 2, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 1} title_fallbacks=2 cost=0.012650545000000001 stage2=[('ok', 'metric', None), ('ok', 'manual', None)]
+  elapsed 152.8s | candidates 9 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [logging] 로그 보관 기간 14일 확정
+    decision : 그럼 보관 기간은 14일로 가겠습니다.
+    rationale: '그래도 비용 생각하면 일단 줄이는 게 우선이에요.'
+    trigger  : 없음
+    evidence OK : PM 유나: 그래도 일단 안전하게 가죠. 로그 보관은 90일로 하겠습니다.
+    evidence OK : PM 유나: 아, 그럼 90일은 취소할게요. 비용 줄이자고 하는 회의인데 의미가 없네요.
+    evidence OK : Backend 이준: 그럼 2주면 충분하다고 봐요. 14일로 하죠.
+    evidence OK : Backend 재희: 2주는 아까 말한 정산 문의 케이스가 안 잡혀요.
+    evidence OK : PM 유나: 그래도 비용 생각하면 일단 줄이는 게 우선이에요. 그럼 보관 기간은 14일로 가겠습니다.
+  - [log_retention] 앱·액세스 로그 30일 보관 확정
+    decision : 애플리케이션 로그와 액세스 로그 보관 기간은 30일로 최종 결정하겠습니다.
+    rationale: '규정을 맞추면서 비용도 절반 이하로 줄어드니까'
+    trigger  : 하루 로그 발생량 > 60 GB
+    evidence OK : PM 유나: 규정을 맞추면서 비용도 절반 이하로 줄어드니까, 애플리케이션 로그와 액세스 로그 보관 기간은 30일로 최종 결정하겠습니다.
+    evidence OK : PM 유나: 네, 30일로 확정이에요.
+    evidence OK : SRE 승연: 그런데 30일도 발생량이 계속 늘면 비용이 다시 올라가요. 블프 같은 날이 잦아지면요.
+    evidence OK : PM 유나: 그럼 하루 로그 발생량이 60GB를 넘으면 그때 보관 기간을 다시 줄일지 검토합시다.
+  - [audit_log_retention] 감사 로그 1년 보관 규정 준수
+    decision : 감사 로그 1년 보관은 우리가 고를 수 있는 게 아니라 규정이니까, 그건 하나 님 안내대로 맞추면 되고요.
+    rationale: '전자금융 관련 규정 때문에 결제·정산 관련 애플리케이션 로그는 최소 30일은 바로 조회할 수 있어야 해요.'
+    trigger  : 없음
+    evidence OK : Security 하나: 그리고 감사 로그는 별도로 1년 보관이 필요해요. 바로 조회까진 아니어도 되고 복구 가능하면 돼요.
+    evidence OK : PM 유나: 감사 로그 1년 보관은 우리가 고를 수 있는 게 아니라 규정이니까, 그건 하나 님 안내대로 맞추면 되고요.
+    evidence OK : Security 하나: 전자금융 관련 규정 때문에 결제·정산 관련 애플리케이션 로그는 최소 30일은 바로 조회할 수 있어야 해요.
+  - [audit_log_storage] 감사 로그는 오브젝트 스토리지 콜드 계층으로 빼면 1년치라도 월 10만원이 안 돼요
+    decision : 감사 로그는 오브젝트 스토리지 콜드 계층으로 빼면 1년치라도 월 10만원이 안 돼요.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : SRE 승연: 감사 로그는 오브젝트 스토리지 콜드 계층으로 빼면 1년치라도 월 10만원이 안 돼요.
+    evidence OK : SRE 승연: 네, 오브젝트 잠금 걸게요.
+  - [audit_log_deletion_prevention] 감사 로그 삭제 방지 설정
+    decision : 감사 로그는 콜드로 가도 되는데, 삭제 방지 설정은 꼭 걸어주세요.
+    rationale: '감사에서 그거 봐요.'
+    trigger  : 없음
+    evidence OK : Security 하나: 감사 로그는 콜드로 가도 되는데, 삭제 방지 설정은 꼭 걸어주세요. 감사에서 그거 봐요.
+    evidence OK : SRE 승연: 네, 오브젝트 잠금 걸게요.
+  - [log_storage] 로그 저장소 관리형 서비스 유지
+    decision : 로그 저장소는 지금 쓰는 관리형 서비스를 그대로 쓰겠습니다.
+    rationale: '자체 구축하면 스토리지 비용은 줄어도, 클러스터 운영할 사람이 필요해요. 지금 SRE 세 명이 이미 꽉 차 있어요.'
+    trigger  : 사람 확인 필요: 운영하면서 로그 비용 부담이 감당하기 어렵다고 판단됨
+    evidence OK : SRE 승연: 자체 구축하면 스토리지 비용은 줄어도, 클러스터 운영할 사람이 필요해요. 지금 SRE 세 명이 이미 꽉 차 있어요.
+    evidence OK : PM 유나: 로그 저장소는 지금 쓰는 관리형 서비스를 그대로 쓰겠습니다.
+    evidence OK : PM 유나: 다만 운영하면서 로그 비용 부담이 감당하기 어렵다고 판단되면 그때 자체 구축을 다시 얘기하죠.
+  - [log_masking] 수집 단계 이메일 마스킹 적용
+    decision : 수집 단계에서 마스킹 규칙 하나 넣어주시면 좋겠어요. 이메일 패턴만이라도요.
+    rationale: '액세스 로그에 쿼리스트링이 그대로 남는데, 가끔 이메일 주소가 들어가 있어요.'
+    trigger  : 없음
+    evidence OK : Security 하나: 하나만 더요. 액세스 로그에 쿼리스트링이 그대로 남는데, 가끔 이메일 주소가 들어가 있어요.
+    evidence OK : Security 하나: 수집 단계에서 마스킹 규칙 하나 넣어주시면 좋겠어요. 이메일 패턴만이라도요.
+    evidence OK : SRE 승연: 수집기에 정규식 마스킹 넣을 수 있어요. 성능 영향은 미미할 거예요.
+  - [audit_log_restore_process] 감사 로그 복구 시 보안팀 승인
+    decision : 감사 로그 복구는 보안팀 승인 받고 하는 걸로 절차에 적어주세요.extraction: review condition not linked to an extracted decision: PM 수빈: 다들 괜찮으면 그럼 다음 스프린트부터 blue-green으로 전환하죠.
+extraction: review condition not linked to an extracted decision: PM 수빈: 좋아요. 정리하면 민서 님이 Deployment 전략 변경, 하율 님이 헬스체크, 건우 님이 graceful shutdown, 예준 님이 첫 배포 검증이에요.
+extraction: evidence not found in source (dropped) [검색 엔진 교체 PoC]: "검색 엔진은 PoC 후 재논의, 요청 제한은 오늘 정한 대로 진행이에요." - PM 하늘
+extraction: evidence not found in source (dropped) [공개 API 요청 제한]: "공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다." - PM 하늘
+extraction: evidence not found in source (dropped) [공개 API 요청 제한]: "전체 공개 API 요청이 분당 2만 건을 넘으면 그때 한도를 다시 조정합시다." - PM 하늘
+extraction: review condition not linked to an extracted decision: SRE 단비: 검색 API p95가 1초를 넘으면 엔진 교체하자는 기준은 어때요?
+extraction: review condition not linked to an extracted decision: Backend 소희: 지금도 1.1초라 그 기준이면 바로 교체해야 하는 건데요 ㅎㅎ 기준은 좀 더 고민해봐야 할 것 같아요.
+extraction: not a confirmed decision (dropped): 오늘 결정은 없습니다.
+extraction: evidence not found in source (dropped) [API 서버 4대로 줄이기]: 운영 API 서버는 4대로 줄이기로 했습니다.
+extraction: evidence not found in source (dropped) [API 서버 4대로 줄이기]: 피크 때도 CPU 50% 안쪽이기 때문입니다.
+extraction: evidence not found in source (dropped) [API 서버 4대로 줄이기]: 나중에 더 줄여서 운영 서버가 3대 미만이 되면 이중화가 애매해지니까 그때 다시 검토하기로 했습니다.
+extraction: rationale not found in source (dropped) [API 서버 4대로 줄이기]: 피크 때도 CPU 50% 안쪽이기 때문입니다. 나중에 더 줄여서 운영 서버가 3대 미만이 되면 이중화가 애매해지니까 그때 다시 검토하기로 했습니다.
+extraction: evidence not found in source (dropped) [공개 읽기 API 키 없이 유지]: 공개 읽기 API는 지금처럼 키 없이 유지하기로 했습니다.
+extraction: evidence not found in source (dropped) [공개 읽기 API 키 없이 유지]: 가입자가 5,000명을 넘으면 그때 API 키 발급 다시 봅니다.
+extraction: rationale not found in source (dropped) [공개 읽기 API 키 없이 유지]: 가입자가 5,000명을 넘으면 그때 API 키 발급 다시 봅니다.
+extraction: review condition not linked to an extracted decision: SRE 은호: 네, 4대면 피크 때도 CPU 50% 안쪽이에요. 나중에 더 줄여서 운영 서버가 3대 미만이 되면 이중화가 애매해지니까 그때 다시 검토하는 걸로 하죠.
+
+    rationale: '아무나 꺼내 보면 안 되니까요.'
+    trigger  : 없음
+    evidence OK : Security 하나: 감사 로그 복구는 보안팀 승인 받고 하는 걸로 절차에 적어주세요. 아무나 꺼내 보면 안 되니까요.
+  - [cold_archive_for_old_logs] 감사 로그 말고는 굳이 안 남겨도 될 것 같아요
+    decision : 감사 로그 말고는 굳이 안 남겨도 될 것 같아요.
+    rationale: '옮길 순 있는데 그러면 그것도 결국 비용이에요.'
+    trigger  : 없음
+    evidence OK : Backend 재희: 30일이 지난 애플리케이션 로그도 콜드로 옮겨두면 안 돼요? 혹시 모르니까요.
+    evidence OK : SRE 승연: 옮길 순 있는데 그러면 그것도 결국 비용이에요. 감사 로그 말고는 굳이 안 남겨도 될 것 같아요.
+  warning: escalated to OpenRouter (compound_trigger_structuring_failed)
+  warning: title validation failed; fell back to decision text (polarity): '감사 로그 콜드 스토리지 이전' → '감사 로그는 오브젝트 스토리지 콜드 계층으로 빼면 1년치라도 월 10만원이 안 돼요'
+  warning: title validation failed; fell back to decision text (polarity): '30일 경과 로그 콜드 보관 미실시' → '감사 로그 말고는 굳이 안 남겨도 될 것 같아요'
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/017_reversal_logging.json
+
+##### [auto / None] 018_reversal_deploy_strategy.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 24.9s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'compound', None)]
+  elapsed 24.9s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment_strategy] 배포 방식 변경: 쿠버네티스 rolling update
+    decision : 배포는 쿠버네티스 rolling update 방식으로 가는 걸로 정하겠습니다.
+    rationale: 'SRE 민서: 롤링이면 지금 노드 여유 안에서 그대로 돌릴 수 있고, 워커 중복 실행 문제도 크게 안 생겨요.'
+    trigger  : 주간 배포 횟수 > 10 회 / 7일 AND 2주 연속
+    evidence OK : PM 수빈: 배포는 쿠버네티스 rolling update 방식으로 가는 걸로 정하겠습니다.
+    evidence OK : SRE 민서: 롤링이면 지금 노드 여유 안에서 그대로 돌릴 수 있고, 워커 중복 실행 문제도 크게 안 생겨요.
+    evidence OK : PM 수빈: 주간 배포가 10회를 넘는 주가 2주 연속 이어지면 그때 blue-green을 다시 검토하죠.
+  warning: review condition not linked to an extracted decision: PM 수빈: 다들 괜찮으면 그럼 다음 스프린트부터 blue-green으로 전환하죠.
+  warning: review condition not linked to an extracted decision: PM 수빈: 좋아요. 정리하면 민서 님이 Deployment 전략 변경, 하율 님이 헬스체크, 건우 님이 graceful shutdown, 예준 님이 첫 배포 검증이에요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/018_reversal_deploy_strategy.json
+
+##### [auto / None] 019_unresolved_cache.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 10.3s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 10.3s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/019_unresolved_cache.json
+
+##### [auto / None] 020_unresolved_search_engine.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 34.8s calls={'decision_sources': 1, 'decision_line': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 34.8s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [search_engine] 검색 엔진 교체 PoC
+    decision : 검색 엔진은 Elasticsearch와 Meilisearch로 PoC를 해보고, 그 결과를 바탕으로 재논의하기로 한다.
+    rationale: 'PM 하늘: 검색 엔진은 PoC 후 재논의, 요청 제한은 오늘 정한 대로 진행이에요.'
+    trigger  : 없음
+    evidence OK : PM 하늘: 검색 엔진은 PoC 후 재논의, 요청 제한은 오늘 정한 대로 진행이에요.
+  - [public_api_request_limit] 공개 API 요청 제한
+    decision : 공개 API는 API 키당 분당 600회로 요청 수를 제한한다. 전체 공개 API 요청이 분당 2만 건을 넘으면 그때 한도를 다시 조정한다.
+    rationale: '공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다.'
+    trigger  : 없음
+    evidence OK : PM 하늘: 공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다.
+  warning: evidence not found in source (dropped) [검색 엔진 교체 PoC]: "검색 엔진은 PoC 후 재논의, 요청 제한은 오늘 정한 대로 진행이에요." - PM 하늘
+  warning: evidence not found in source (dropped) [공개 API 요청 제한]: "공개 API는 API 키당 분당 600회로 요청 수를 제한하겠습니다." - PM 하늘
+  warning: evidence not found in source (dropped) [공개 API 요청 제한]: "전체 공개 API 요청이 분당 2만 건을 넘으면 그때 한도를 다시 조정합시다." - PM 하늘
+  warning: review condition not linked to an extracted decision: SRE 단비: 검색 API p95가 1초를 넘으면 엔진 교체하자는 기준은 어때요?
+  warning: review condition not linked to an extracted decision: Backend 소희: 지금도 1.1초라 그 기준이면 바로 교체해야 하는 건데요 ㅎㅎ 기준은 좀 더 고민해봐야 할 것 같아요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/020_unresolved_search_engine.json
+
+##### [auto / None] 021_unresolved_backup.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 18.3s calls={'decision_sources': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[]
+  elapsed 18.3s | candidates 0 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  warning: not a confirmed decision (dropped): 오늘 결정은 없습니다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/021_unresolved_backup.json
+
+##### [auto / None] 022_metric_ops_api.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 39.0s calls={'decision_sources': 1, 'decision_line': 2, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None)]
+  elapsed 39.0s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [api_server] API 서버 4대로 줄이기
+    decision : 운영 API 서버는 4대로 줄이기로 했습니다.
+    rationale: ''
+    trigger  : server_count < 3
+    evidence OK : PM 서윤: 좋아요, 그 조건으로 가요.
+  - [api_key] 공개 읽기 API 키 없이 유지
+    decision : 공개 읽기 API는 지금처럼 키 없이 유지하기로 했습니다.
+    rationale: ''
+    trigger  : user_count > 5000
+    evidence OK : PM 서윤: 아니요, 공개 읽기 API는 지금처럼 키 없이 유지하겠습니다. 가입자가 5,000명을 넘으면 그때 API 키 발급 다시 봅시다.
+  warning: evidence not found in source (dropped) [API 서버 4대로 줄이기]: 운영 API 서버는 4대로 줄이기로 했습니다.
+  warning: evidence not found in source (dropped) [API 서버 4대로 줄이기]: 피크 때도 CPU 50% 안쪽이기 때문입니다.
+  warning: evidence not found in source (dropped) [API 서버 4대로 줄이기]: 나중에 더 줄여서 운영 서버가 3대 미만이 되면 이중화가 애매해지니까 그때 다시 검토하기로 했습니다.
+  warning: rationale not found in source (dropped) [API 서버 4대로 줄이기]: 피크 때도 CPU 50% 안쪽이기 때문입니다. 나중에 더 줄여서 운영 서버가 3대 미만이 되면 이중화가 애매해지니까 그때 다시 검토하기로 했습니다.extraction: evidence not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+extraction: evidence not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+extraction: evidence not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+extraction: rationale not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+extraction: review condition not linked to an extracted decision: PM 나래: 네, 유료 사용자 500명 이상이면 다시 보는 걸로.
+extraction: 결제 대행사 요금제 유지: operator 교정: 유료 구독자 수 > → >= (원문 표현 기준)
+extraction: evidence not found in source (dropped) [검색 API p95 기준 설정]: 검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토합니다.
+extraction: rationale not found in source (dropped) [검색 API p95 기준 설정]: 없음
+extraction: rationale not found in source (dropped) [API 오류율 기준 설정]: 없음
+extraction: review condition not linked to an extracted decision: SRE 나연: 기준만 정해두죠. 검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토해요.
+extraction: evidence not found in source (dropped) [dunning 서비스 미사용]: 재시도는 지금처럼 24시간 뒤 1회로 유지하고 dunning 서비스는 안 붙습니다.
+extraction: PG 이중화 미사용: 단위 환산: 월 매출 1000만원 → 10,000,000원
+extraction: PG 이중화 미사용: operator 교정: 월 매출 > → >= (원문 표현 기준)
+
+  warning: evidence not found in source (dropped) [공개 읽기 API 키 없이 유지]: 공개 읽기 API는 지금처럼 키 없이 유지하기로 했습니다.
+  warning: evidence not found in source (dropped) [공개 읽기 API 키 없이 유지]: 가입자가 5,000명을 넘으면 그때 API 키 발급 다시 봅니다.
+  warning: rationale not found in source (dropped) [공개 읽기 API 키 없이 유지]: 가입자가 5,000명을 넘으면 그때 API 키 발급 다시 봅니다.
+  warning: review condition not linked to an extracted decision: SRE 은호: 네, 4대면 피크 때도 CPU 50% 안쪽이에요. 나중에 더 줄여서 운영 서버가 3대 미만이 되면 이중화가 애매해지니까 그때 다시 검토하는 걸로 하죠.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/022_metric_ops_api.json
+
+##### [auto / None] 023_metric_alias_users.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 49.2s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'metric', None)]
+  elapsed 49.2s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [database] PGBouncer 미도입
+    decision : PGBouncer 도입하지 않겠습니다.
+    rationale: '커넥션 풀러는요? PgBouncer 붙이자는 얘기도 있었잖아요.'
+    trigger  : 일간 활성 사용자 수 > 5000 명
+    evidence OK : PM 나래: PgBouncer도 지금은 도입하지 않겠습니다.
+    evidence OK : Data 하린: 커넥션 풀러는요? PgBouncer 붙이자는 얘기도 있었잖아요.
+  - [database] read replica 미도입
+    decision : read replica는 아직 안 붙이고 단일 인스턴스로 갑니다.
+    rationale: '피크 CPU가 40% 수준이라 아직 여유가 있으니까요.'
+    trigger  : user_count >= 30000
+    evidence OK : PM 나래: 그럼 read replica는 아직 안 붙이고 단일 인스턴스로 갑니다. 피크 CPU가 40% 수준이라 아직 여유가 있으니까요.
+    evidence OK : Backend 준서: 다시 볼 기준은 가입자 수로 하죠. 가입 사용자 수가 3만 명 이상이 되면 replica 다시 검토하는 걸로요.
+  - [cost] 결제 대행사 요금제 유지
+    decision : 결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.
+    rationale: '결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.'
+    trigger  : 유료 구독자 수 >= 500
+    evidence OK : PM 나래: 결제 대행사 요금제는 지금 기본 요금제 그대로 유지합니다.
+    evidence OK : Data 하린: 다시 볼 기준은 유료 사용자로 해야겠죠? 유료 구독자가 500명 이상이 되면 요금제 다시 비교해 보죠.
+  warning: evidence not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+  warning: evidence not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+  warning: evidence not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+  warning: rationale not found in source (dropped) [PGBouncer 미도입]: PgBouncer 도입하지 않겠습니다.
+  warning: review condition not linked to an extracted decision: PM 나래: 네, 유료 사용자 500명 이상이면 다시 보는 걸로.
+  warning: 결제 대행사 요금제 유지: operator 교정: 유료 구독자 수 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/023_metric_alias_users.json
+
+##### [auto / None] 024_metric_units.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 35.6s calls={'decision_sources': 1, 'decision_line': 2, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None)]
+  elapsed 35.6s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [search_performance] 검색 API p95 기준 설정
+    decision : 검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토합니다.
+    rationale: '네, 근데 지금 Postgres 전문검색으로도 응답이 나쁘지 않고, ES 클러스터를 운영할 인력이 없어요.'
+    trigger  : 검색 API p95 > 0.9 초
+    evidence OK : PM 도현: 그럼 검색은 당분간 Postgres 전문검색으로 유지합시다.
+    evidence OK : Backend 시우: 네, 근데 지금 Postgres 전문검색으로도 응답이 나쁘지 않고, ES 클러스터를 운영할 인력이 없어요.
+  - [alert_policy] API 오류율 기준 설정
+    decision : API 오류율이 0.5% 이상으로 올라가면 온콜 호출 도입 다시 봅시다.
+    rationale: ''
+    trigger  : API 오류율 >= 0.5 %
+    evidence OK : SRE 나연: 대신 API 오류율이 0.5% 이상으로 올라가면 온콜 호출 도입 다시 봅시다. 지금은 0.08% 정도예요.
+    evidence OK : SRE 나연: 대신 API 오류율이 0.5% 이상으로 올라가면 온콜 호출 도입 다시 봅시다. 지금은 0.08% 정도예요.
+  warning: evidence not found in source (dropped) [검색 API p95 기준 설정]: 검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토합니다.
+  warning: rationale not found in source (dropped) [검색 API p95 기준 설정]: 없음
+  warning: rationale not found in source (dropped) [API 오류율 기준 설정]: 없음
+  warning: review condition not linked to an extracted decision: SRE 나연: 기준만 정해두죠. 검색 API p95가 0.9초를 넘으면 그때 ES 이전 다시 검토해요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/024_metric_units.json
+
+##### [auto / None] 025_needs_mapping_billing.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 57.3s calls={'decision_sources': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'manual', None)]
+  elapsed 57.3s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [payment] PG 이중화 미사용
+    decision : PG는 당분간 한 곳만 씁니다. 매출 규모가 1,000만원 이상 나오기 시작하면 이중화 다시 봐요.
+    rationale: '매출 규모가 아직 작으니까 PG는 당분간 한 곳만 씁니다.'
+    trigger  : 월 매출 >= 10000000 원 / 30일
+    evidence OK : PM 소율: 매출 규모가 아직 작으니까 PG는 당분간 한 곳만 씁니다.
+    evidence OK : Finance 지안: 월 매출이 1,000만원 이상 나오기 시작하면 이중화 다시 봐요. 지금은 월 600만원 정도라서요.
+  - [dunning_service] dunning 서비스 미사용
+    decision : 재시도는 지금처럼 24시간 뒤 1회로 유지하고 dunning 서비스는 안 붙입니다.
+    rationale: '외부 서비스 붙이면 웹훅 하나 더 관리해야 하고, 지금 실패 건수로는 과해요.'
+    trigger  : 주간 결제 실패 건수 > 50 건 / 7일
+    evidence OK : SRE 현수: 외부 서비스 붙이면 웹훅 하나 더 관리해야 하고, 지금 실패 건수로는 과해요.
+    evidence OK : Finance 지안: 주간 결제 실패 건수가 일주일에 50건을 넘으면 그때 다시 검토해 주세요.
+    evidence OK : PM 소율: 그럼 재시도는 지금처럼 24시간 뒤 1회로 유지하고 dunning 서비스는 안 붙입니다.
+  - [tax_invoice] 세금계산서 수동 발행
+    decision : 세금계산서는 계속 어드민에서 수동 발행으로 갑니다.
+    rationale: '한 달에 30건 정도라 손으로 해도 반나절이면 끝나요.'
+    trigger  : 사람 확인 필요: 운영팀 부담이 너무 커졌다고 판단되면
+    evidence OK : PM 소율: 자동화는 이번 분기엔 안 합니다. 세금계산서는 계속 어드민에서 수동 발행으로 갑니다.
+    evidence OK : Finance 지안: 한 달에 30건 정도라 손으로 해도 반나절이면 끝나요.extraction: evidence not found in source (dropped) [야간 배치 cron 유지]: PM 하율: 야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다.
+extraction: title validation failed; fell back to decision text (polarity): '야간 배치 cron 유지' → '야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다'
+extraction: review condition not linked to an extracted decision: Data 은채: 대신 기준은 정해두죠. 처리 지연된 배치가 일주일에 10건을 넘으면 Airflow 이전 다시 검토하는 걸로요.
+extraction: 실패 작업 3회 재시도: operator 교정: 하루 실패 작업 수 > → >= (원문 표현 기준)
+extraction: review condition not linked to an extracted decision: SRE 민결: 오브젝트 스토리지 사용량이 10TB를 넘으면 수명주기 정책 다시 검토하죠.
+extraction: evidence not found in source (dropped) [피드 푸터 이동 및 결제 화면 100% 오픈]: 새 결제 화면은 30% 사용자에게 열려 있고, 결제 완료율은 기존과 거의 같아요.
+extraction: rationale not found in source (dropped) [피드 푸터 이동 및 결제 화면 100% 오픈]: 피드 체류 시간이 18% 늘었기 때문에, 푸터는 사이드 메뉴로 옮기고 결제 화면은 100% 사용자에게 열리는 것으로 결정했습니다.
+extraction: review condition not linked to an extracted decision: Designer 채원: 좋아요. 다만 스크롤 위치 복원 같은 문제가 쌓여서 사용자 경험이 나빠졌다고 판단되면 페이지네이션 복귀 다시 검토해요.
+extraction: review condition not linked to an extracted decision: Frontend 라온: 플래그가 더 많아져서 팀이 관리하기 어려워지면 그때 외부 서비스 다시 보죠.
+extraction: evidence not found in source (dropped) [WAF 미도입]: Security 이안: 침투 테스트 위험이 높다고 판단하면 그때 WAF 다시 검토합시다.
+extraction: title validation failed; fell back to decision text (polarity): 'AWS 단일 클라우드 유지' → '내년 상반기는 AWS 단일 클라우드로 갑니다. 멀티 클라우드는 하지 않습니다'
+extraction: title validation failed; fell back to decision text (polarity): '예약 인스턴스 미약정' → '예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다'
+extraction: review condition not linked to an extracted decision: CTO 정훈: 네, 이안님이 보안 위험이 높다고 판단하면 그때 WAF 다시 검토합시다.
+
+    evidence OK : PM 소율: 대신 운영팀 부담이 너무 커졌다고 판단되면 그때 자동화 다시 검토할게요.
+  warning: evidence not found in source (dropped) [dunning 서비스 미사용]: 재시도는 지금처럼 24시간 뒤 1회로 유지하고 dunning 서비스는 안 붙습니다.
+  warning: PG 이중화 미사용: 단위 환산: 월 매출 1000만원 → 10,000,000원
+  warning: PG 이중화 미사용: operator 교정: 월 매출 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/025_needs_mapping_billing.json
+
+##### [auto / None] 026_needs_mapping_batch.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 74.8s calls={'decision_sources': 1, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 2} title_fallbacks=1 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'manual', None)]
+  elapsed 74.8s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [batch_pipeline] 야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다
+    decision : 야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다.
+    rationale: '지연이 실제로 얼마나 자주 나요?'
+    trigger  : 주간 지연 > 10 건 / 7일
+    evidence OK : Data 은채: 아침 8시까지 안 끝난 걸 '지연'으로 치면 지난 한 달 동안 일주일 평균 3건 정도예요.
+    evidence OK : PM 하율: 그 정도면 아직은 감당 가능하네요. 야간 배치는 당분간 지금처럼 cron으로 유지하고 Airflow 이전은 하지 않겠습니다.
+    evidence OK : Data 은채: 대신 기준은 정해두죠. 처리 지연된 배치가 일주일에 10건을 넘으면 Airflow 이전 다시 검토하는 걸로요.
+    evidence OK : PM 하율: 네, 주간 지연 10건 초과면 다시 봅니다.
+    evidence OK : PM 하율: 지연이 실제로 얼마나 자주 나요?
+  - [batch_retry] 실패 작업 3회 재시도
+    decision : 3회 재시도 후 실패 테이블 적재로 확정
+    rationale: 'Backend 주원: 지수 백오프로 3회까지 재시도하고, 그래도 실패하면 failed_jobs 테이블에 남기고 Slack 알림 보내는 걸로 하죠.'
+    trigger  : 하루 실패 작업 수 >= 20 건 / 1일
+    evidence OK : PM 하율: 좋아요, 그렇게 갑니다. 3회 재시도 후 실패 테이블 적재로 확정이에요.
+    evidence OK : Backend 주원: 지수 백오프로 3회까지 재시도하고, 그래도 실패하면 failed_jobs 테이블에 남기고 Slack 알림 보내는 걸로 하죠.
+    evidence OK : PM 하율: 그럼 실패한 작업이 하루에 20건 이상 나오면 재시도 정책 다시 검토합시다.
+    evidence OK : Backend 주원: 네, failed_jobs 테이블 기준으로 하루 20건이요.
+  - [warehouse_sync] 웨어하우스 동기화 유지
+    decision : 웨어하우스 동기화는 하루 한 번 그대로 유지하고, 2027년 3월 말에 다시 검토합시다.
+    rationale: '네, 3월 말이면 연간 계획도 나와 있을 테니까요.'
+    trigger  : 사람 확인 필요: 2027년 3월 말에 다시 검토합시다.
+    evidence OK : PM 하율: 웨어하우스 동기화는 하루 한 번 그대로 유지하고, 2027년 3월 말에 다시 검토합시다.
+    evidence OK : Data 은채: 네, 3월 말이면 연간 계획도 나와 있을 테니까요.
+  warning: evidence not found in source (dropped) [야간 배치 cron 유지]: PM 하율: 야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다.
+  warning: title validation failed; fell back to decision text (polarity): '야간 배치 cron 유지' → '야간 배치는 당분간 cron으로 유지하고 Airflow 이전은 하지 않겠습니다'
+  warning: review condition not linked to an extracted decision: Data 은채: 대신 기준은 정해두죠. 처리 지연된 배치가 일주일에 10건을 넘으면 Airflow 이전 다시 검토하는 걸로요.
+  warning: 실패 작업 3회 재시도: operator 교정: 하루 실패 작업 수 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/026_needs_mapping_batch.json
+
+##### [auto / None] 027_needs_mapping_storage.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 24.3s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 24.3s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [storage] CDN 미사용
+    decision : CDN은 아직 붙이지 않겠습니다.
+    rationale: '월간 데이터 전송량이 3,000GB 이상이 되면 그때 다시 봅시다.'
+    trigger  : 월간 데이터 전송량 >= 3000 GB / 30일
+    evidence OK : PM 다온: CDN은 아직 붙이지 않겠습니다. 월간 데이터 전송량이 3,000GB 이상이 되면 그때 다시 봅시다.
+    evidence OK : PM 다온: CDN은 아직 붙이지 않겠습니다. 월간 데이터 전송량이 3,000GB 이상이 되면 그때 다시 봅시다.
+  warning: review condition not linked to an extracted decision: SRE 민결: 오브젝트 스토리지 사용량이 10TB를 넘으면 수명주기 정책 다시 검토하죠.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/027_needs_mapping_storage.json
+
+##### [auto / None] 028_manual_ux.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 22.0s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None)]
+  elapsed 22.0s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [frontend] 피드 푸터 이동 및 결제 화면 100% 오픈
+    decision : 푸터는 사이드 메뉴로 옮기고, 결제 화면은 플래그를 100%로 올려 전체 사용자에게 엽니다.
+    rationale: ''
+    trigger  : 오픈 후에 고객 불만이 눈에 띄게 늘면
+    evidence OK : Designer 채원: 피드 무한 스크롤 A/B 테스트 결과, 체류 시간이 18% 늘었어요. 다만 푸터 링크를 못 찾겠다는 피드백이 몇 건 있었어요.
+    evidence OK : Designer 채원: 고객센터 문의도 특별히 늘지 않았어요.
+  warning: evidence not found in source (dropped) [피드 푸터 이동 및 결제 화면 100% 오픈]: 새 결제 화면은 30% 사용자에게 열려 있고, 결제 완료율은 기존과 거의 같아요.
+  warning: rationale not found in source (dropped) [피드 푸터 이동 및 결제 화면 100% 오픈]: 피드 체류 시간이 18% 늘었기 때문에, 푸터는 사이드 메뉴로 옮기고 결제 화면은 100% 사용자에게 열리는 것으로 결정했습니다.
+  warning: review condition not linked to an extracted decision: Designer 채원: 좋아요. 다만 스크롤 위치 복원 같은 문제가 쌓여서 사용자 경험이 나빠졌다고 판단되면 페이지네이션 복귀 다시 검토해요.
+  warning: review condition not linked to an extracted decision: Frontend 라온: 플래그가 더 많아져서 팀이 관리하기 어려워지면 그때 외부 서비스 다시 보죠.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/028_manual_ux.json
+
+##### [auto / None] 029_manual_strategy.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 55.0s calls={'decision_sources': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 0} title_fallbacks=2 cost=None stage2=[('ok', 'manual', None), ('ok', 'event', None), ('ok', 'event', None)]
+  elapsed 55.0s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [infrastructure] 내년 상반기는 AWS 단일 클라우드로 갑니다. 멀티 클라우드는 하지 않습니다extraction: review condition not linked to an extracted decision: PM 태경: 네, 미소님 체감 기준으로 그때 다시 검토해요. 숫자로 정의한 지표는 아니에요.
+extraction: title validation failed; fell back to decision text (polarity): 'MVP 정적 파일 앱 서버 직접 서빙' → 'CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다'
+extraction: MVP DB 읽기 레플리카 미도입: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+extraction: CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다: operator 교정: 가입자 수 > → >= (원문 표현 기준)
+
+    decision : 내년 상반기는 AWS 단일 클라우드로 갑니다. 멀티 클라우드는 하지 않습니다.
+    rationale: 'CTO 정훈: 멀티 클라우드는 회사 차원에서 전략적으로 필요해지면 그때 다시 검토하죠. 큰 고객이 특정 클라우드를 요구한다든가 하는 상황이요.'
+    trigger  : 사람 확인 필요: 큰 고객이 특정 클라우드를 요구하거나, 회사 차원에서 멀티 클라우드가 필요해지면
+    evidence OK : CTO 정훈: 그럼 정리할게요. 내년 상반기는 AWS 단일 클라우드로 갑니다. 멀티 클라우드는 하지 않아요.
+    evidence OK : CTO 정훈: 멀티 클라우드는 회사 차원에서 전략적으로 필요해지면 그때 다시 검토하죠. 큰 고객이 특정 클라우드를 요구한다든가 하는 상황이요.
+  - [security] WAF 미도입
+    decision : WAF는 이번 상반기에는 도입하지 않습니다. 지금 구성 유지해요.
+    rationale: 'CTO 정훈: WAF는 이번 상반기에는 도입하지 않습니다. 지금 구성 유지해요.'
+    trigger  : 침투 테스트 위험이 높다고 판단함
+    evidence OK : CTO 정훈: WAF는 이번 상반기에는 도입하지 않습니다. 지금 구성 유지해요.
+  - [infrastructure] 예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다
+    decision : 예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다.
+    rationale: 'SRE 보람: 그럼 지금은 온디맨드로 두는 게 낫겠네요.'
+    trigger  : 시리즈 A 투자 유치가 끝나면
+    evidence OK : CTO 정훈: 예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다.
+    evidence OK : CTO 정훈: 시리즈 A 투자 유치가 끝나면 그때 규모 보고 다시 검토합시다.
+    evidence OK : SRE 보람: 그럼 지금은 온디맨드로 두는 게 낫겠네요.
+  warning: evidence not found in source (dropped) [WAF 미도입]: Security 이안: 침투 테스트 위험이 높다고 판단하면 그때 WAF 다시 검토합시다.
+  warning: title validation failed; fell back to decision text (polarity): 'AWS 단일 클라우드 유지' → '내년 상반기는 AWS 단일 클라우드로 갑니다. 멀티 클라우드는 하지 않습니다'
+  warning: title validation failed; fell back to decision text (polarity): '예약 인스턴스 미약정' → '예약 인스턴스는 지금 약정하지 않고 온디맨드로 유지합니다'
+  warning: review condition not linked to an extracted decision: CTO 정훈: 네, 이안님이 보안 위험이 높다고 판단하면 그때 WAF 다시 검토합시다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/029_manual_strategy.json
+
+##### [auto / None] 030_manual_numeric_subjective.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 28.1s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None), ('ok', 'event', None)]
+  elapsed 28.1s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [communication] 장애 공지 방식 유지
+    decision : 장애 공지는 지금처럼 앱 내 배너랑 공지 채널로 하겠습니다.
+    rationale: ''
+    trigger  : 장애 때 문의가 두세 배는 늘었다
+    evidence OK : PM 태경: 상태 페이지는 아직 만들지 않고, 장애 공지는 지금처럼 앱 내 배너랑 공지 채널로 하겠습니다.
+    evidence OK : CS 리드 미소: 그럼 기준은... 정확히 세는 건 아니지만, 장애 때 체감상 문의가 두세 배는 늘었다 싶으면 다시 얘기 꺼낼게요.
+  - [batch_retries] 백그라운드 작업 재시작 수동 유지
+    decision : 백그라운드 작업 재시작은 당분간 온콜이 수동으로 하는 걸로 유지합니다.
+    rationale: ''
+    trigger  : 온콜이 너무 힘들다는 얘기가 서너 번 나오면
+    evidence OK : PM 태경: 백그라운드 작업 재시작은 당분간 온콜이 수동으로 하는 걸로 유지합니다.
+    evidence OK : SRE 지후: 온콜이 너무 힘들다는 얘기가 서너 번 나오면 그때 자동 재시작 다시 검토하죠.
+  warning: review condition not linked to an extracted decision: PM 태경: 네, 미소님 체감 기준으로 그때 다시 검토해요. 숫자로 정의한 지표는 아니에요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/030_manual_numeric_subjective.json
+
+##### [auto / None] 031_compound_scaling.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 75.6s calls={'decision_sources': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 0} title_fallbacks=1 cost=None stage2=[('ok', 'compound', None), ('ok', 'compound', None), ('ok', 'metric', None)]
+  elapsed 75.6s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [database] MVP DB 읽기 레플리카 미도입
+    decision : 읽기 레플리카는 붙이지 않고 단일 DB 인스턴스로 계속 운영합니다.
+    rationale: '레플리카 붙이면 복제 지연 때문에 쓰고 바로 읽는 경로를 코드에서 다 신경 써야 해요. 지금 백엔드 두 명으로는 그게 더 부담이에요.'
+    trigger  : user_count > 5000 OR server_count >= 5
+    evidence OK : PM 서연: 그럼 정리할게요. 읽기 레플리카는 붙이지 않고 단일 DB 인스턴스로 계속 운영합니다.
+    evidence OK : Backend 태호: 다시 볼 기준은 가입자 수가 5,000명을 넘거나 운영 서버가 5대 이상으로 늘어나면, 그때 레플리카 다시 검토하는 걸로 하죠.
+    evidence OK : PM 서연: 좋아요, 그 기준으로 갑니다.
+    evidence OK : Backend 태호: 그리고 레플리카 붙이면 복제 지연 때문에 쓰고 바로 읽는 경로를 코드에서 다 신경 써야 해요. 지금 백엔드 두 명으로는 그게 더 부담이에요.
+  - [search] MVP 검색 엔진 PostgreSQL 유지
+    decision : 검색 엔진을 따로 두면 운영할 클러스터가 하나 더 늘어나니까, 검색은 지금처럼 PostgreSQL full-text 검색을 그대로 씁니다.
+    rationale: '검색 클러스터를 따로 두면 제가 관리할 클러스터가 하나 더 생기는 거예요. 노드 3개는 있어야 하고요.'
+    trigger  : search_api_p95_ms > 900 AND 3일 연속
+    evidence OK : PM 서연: 검색 엔진을 따로 두면 운영할 클러스터가 하나 더 늘어나니까, 검색은 지금처럼 PostgreSQL full-text 검색을 그대로 씁니다.
+    evidence OK : SRE 지민: 대신 검색 API p95가 900ms를 넘는 날이 3일 연속 나오면, 그때는 OpenSearch 이전을 다시 검토해요.
+    evidence OK : SRE 지민: 그리고 검색 클러스터를 따로 두면 제가 관리할 클러스터가 하나 더 생기는 거예요. 노드 3개는 있어야 하고요.
+  - [staticfiles] CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다
+    decision : CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다.
+    rationale: '농담이 아니라 캐시 무효화 때문에 전 회사에서 배포 롤백이 두 번이나 꼬였어요.'
+    trigger  : user_count >= 6000
+    evidence OK : PM 서연: 결론 낼게요. CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다.
+    evidence OK : Frontend 나래: 네, 가입자가 6천 명 이상 되면 그때 CDN 다시 보는 걸로 해요.
+    evidence OK : Backend 태호: 농담이 아니라 캐시 무효화 때문에 전 회사에서 배포 롤백이 두 번이나 꼬였어요.
+  warning: title validation failed; fell back to decision text (polarity): 'MVP 정적 파일 앱 서버 직접 서빙' → 'CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다'
+  warning: MVP DB 읽기 레플리카 미도입: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)extraction: evidence not found in source (dropped) [감사 로그 미분리]: 일일 로그 발생량이 12GB 정도라 굳이 나눌 필요가 없어요.
+extraction: 알림 체계 미도입: operator 교정: 하루 장애 횟수 > → >= (원문 표현 기준)
+extraction: rationale not found in source (dropped) [3분기 클라우드 비용 리뷰 및 약정 구매 결정]: 재무 입장에서는 매출이 어느 정도 안정되기 전까지는 고정비로 묶는 게 부담스럽다고 합니다.
+extraction: evidence not found in source (dropped) [모니터링 비용 및 스택 유지 결정]: 현재 직접 운영하는 게 아직은 감당할 만하다고 하니까, 모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다.
+extraction: rationale not found in source (dropped) [모니터링 비용 및 스택 유지 결정]: 현재 직접 운영하는 게 아직은 감당할 만하다고 합니다.
+extraction: title validation failed; fell back to decision text (polarity): '3분기 클라우드 비용 리뷰 및 약정 구매 결정' → '클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다'
+extraction: review condition not linked to an extracted decision: Finance 윤호: 기준은 하나 정해두면 좋겠어요. 월 매출이 3,000만원을 넘고 가입자도 8천 명 이상이 되면, 그때 약정 구매를 다시 검토하죠.
+extraction: review condition not linked to an extracted decision: SRE 예린: 대신 운영 부담이 너무 커졌다 싶거나, 아니면 늦어도 연말에는 한 번 다시 보는 걸로 하죠.
+extraction: review condition not linked to an extracted decision: CTO 정훈: 네, 그건 다음 비용 리뷰 때 숫자 보고 다시 얘기하죠.
+extraction: 클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다: 단위 환산: 월 매출 3000만원 → 30,000,000원
+extraction: evidence not found in source (dropped) [로그인 및 패스키 미사용]: 로그인은 이메일 매직링크만 유지하고, 패스키는 이번엔 안 붙이는 걸로 한다.
+
+  warning: CDN은 지금 붙이지 않고 정적 파일은 계속 앱 서버에서 직접 서빙합니다: operator 교정: 가입자 수 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/031_compound_scaling.json
+
+##### [auto / None] 032_compound_reliability.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 47.6s calls={'decision_sources': 1, 'review_trigger': 3} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=None stage2=[('ok', 'compound', None), ('ok', 'compound', None)]
+  elapsed 47.6s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [alerting] 알림 체계 미도입
+    decision : 온콜 알림은 슬랙 채널로만 받고, PagerDuty는 지금 도입하지 않는 걸로 하죠.
+    rationale: 'API 오류율이 1% 이상이고, 거기에 한 달 안에 장애가 2회 이상 나면 그때 PagerDuty 다시 검토하는 걸로요.'
+    trigger  : API 오류율 >= 1 % AND 하루 장애 횟수 >= 2 회
+    evidence OK : SRE 승우: 지난 석 달 동안 사용자 영향 있는 장애는 두 번이었어요. API 오류율은 평균 0.3% 정도고요.
+    evidence OK : SRE 승우: API 오류율이 1% 이상이고, 거기에 한 달 안에 장애가 2회 이상 나면 그때 PagerDuty 다시 검토하는 걸로요.
+    evidence OK : SRE 승우: 저도 동의해요. 그럼 온콜 알림은 슬랙 채널로만 받고, PagerDuty는 지금 도입하지 않는 걸로 하죠.
+  - [audit_log] 감사 로그 미분리
+    decision : 감사 로그는 당분간 애플리케이션 로그에 같이 남기고, 보관 기간만 1년으로 늘리겠습니다.
+    rationale: ''
+    trigger  : 보안 감사에서 분리 보관을 요구함 OR 일일 로그 발생량 > 50 GB / 1일
+    evidence OK : Security 현석: 보안 감사에서 분리 보관을 요구하거나, 일일 로그 발생량이 50GB를 넘으면 그때 별도 저장소 분리를 다시 검토해요.
+    evidence OK : Security 현석: 고객사 쪽 요구가 아직 없어서 이번 분기는 안 해도 돼요. 감사 로그는 당분간 애플리케이션 로그에 같이 남기고, 보관 기간만 1년으로 늘리겠습니다.
+  warning: evidence not found in source (dropped) [감사 로그 미분리]: 일일 로그 발생량이 12GB 정도라 굳이 나눌 필요가 없어요.
+  warning: 알림 체계 미도입: operator 교정: 하루 장애 횟수 > → >= (원문 표현 기준)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/032_compound_reliability.json
+
+##### [auto / None] 033_compound_cost.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 46.6s calls={'decision_sources': 1, 'review_trigger': 2} retries={'stage1': 0, 'stage2': 0} title_fallbacks=1 cost=None stage2=[('ok', 'compound', None), ('ok', 'manual', None)]
+  elapsed 46.6s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [cloud_cost] 클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다
+    decision : 클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다.
+    rationale: '약정 얘기로 돌아가면, 재무 입장에서는 매출이 어느 정도 안정되기 전까지는 고정비로 묶는 게 부담스럽긴 해요.'
+    trigger  : 월 매출 > 30000000 원 AND user_count >= 8000
+    evidence OK : Finance 윤호: 약정 얘기로 돌아가면, 재무 입장에서는 매출이 어느 정도 안정되기 전까지는 고정비로 묶는 게 부담스럽긴 해요.
+    evidence OK : CTO 정훈: 둘 다 충족될 때로 하죠. 매출만 늘고 사용자가 안 늘면 서버를 더 살 이유가 없으니까요.
+    evidence OK : CTO 정훈: 그럼 클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다.
+  - [monitoring] 모니터링 비용 및 스택 유지 결정
+    decision : 모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다.
+    rationale: ''
+    trigger  : 사람 확인 필요: 운영 부담이 너무 커진다면
+    evidence OK : SRE 예린: 대신 운영 부담이 너무 커졌다 싶거나, 아니면 늦어도 연말에는 한 번 다시 보는 걸로 하죠.
+    evidence OK : CTO 정훈: 지금 직접 운영하는 게 아직은 감당할 만하다고 하니까, 모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다.
+  warning: rationale not found in source (dropped) [3분기 클라우드 비용 리뷰 및 약정 구매 결정]: 재무 입장에서는 매출이 어느 정도 안정되기 전까지는 고정비로 묶는 게 부담스럽다고 합니다.
+  warning: evidence not found in source (dropped) [모니터링 비용 및 스택 유지 결정]: 현재 직접 운영하는 게 아직은 감당할 만하다고 하니까, 모니터링은 지금처럼 자체 호스팅 Prometheus/Grafana 스택을 유지합니다.
+  warning: rationale not found in source (dropped) [모니터링 비용 및 스택 유지 결정]: 현재 직접 운영하는 게 아직은 감당할 만하다고 합니다.
+  warning: title validation failed; fell back to decision text (polarity): '3분기 클라우드 비용 리뷰 및 약정 구매 결정' → '클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다'
+  warning: review condition not linked to an extracted decision: Finance 윤호: 기준은 하나 정해두면 좋겠어요. 월 매출이 3,000만원을 넘고 가입자도 8천 명 이상이 되면, 그때 약정 구매를 다시 검토하죠.
+  warning: review condition not linked to an extracted decision: SRE 예린: 대신 운영 부담이 너무 커졌다 싶거나, 아니면 늦어도 연말에는 한 번 다시 보는 걸로 하죠.
+  warning: review condition not linked to an extracted decision: CTO 정훈: 네, 그건 다음 비용 리뷰 때 숫자 보고 다시 얘기하죠.
+  warning: 클라우드 약정은 아직 구매하지 않고 전부 온디맨드로 유지하겠습니다: 단위 환산: 월 매출 3000만원 → 30,000,000원
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/033_compound_cost.json
+
+##### [auto / None] 034_event_date.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 44.4s calls={'decision_sources': 1, 'decision_line': 1, 'review_trigger': 4} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=None stage2=[('ok', 'date', None), ('ok', 'event', None), ('ok', 'manual', None)]
+  elapsed 44.4s | candidates 3 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [authentication] 로그인 및 패스키 미사용
+    decision : 로그인은 이메일 매직링크만 유지하고, 패스키는 이번엔 안 붙이는 걸로 한다.
+    rationale: ''
+    trigger  : 2027-06-30 당일
+    evidence OK : PM 하린: 네, 그렇게 가요. 2027-06-30에 한 번 다시 검토하는 걸로 적어둘게요.
+  - [api] API 키 한 개 발급
+    decision : API 키는 계정당 하나만 발급하는 걸로 한다.
+    rationale: '키 여러 개 관리하는 UI를 만들 시간이 없어서요.'
+    trigger  : 첫 enterprise 고객과 계약함
+    evidence OK : Backend 준서: API 키는 계정당 하나만 발급하는 걸로 갑니다. 키 여러 개 관리하는 UI를 만들 시간이 없어서요.
+    evidence OK : Backend 준서: API 키는 계정당 하나만 발급하는 걸로 갑니다. 키 여러 개 관리하는 UI를 만들 시간이 없어서요.
+    evidence OK : PM 하린: 동의해요. 첫 enterprise 고객이랑 계약하면 그때 다중 키 다시 보죠.
+  - [dashboard] 새 대시보드 내부만 열기
+    decision : 새 대시보드는 플래그로 내부 직원한테만 열어두겠습니다.
+    rationale: ''
+    trigger  : 사람 확인 필요: 6개월 후에 전체 공개 여부를 다시 판단하죠.extraction: evidence not found in source (dropped) [DB 접근 방식 변경]: 현재 개발자들이 bastion 서버로 SSH 붙어서 DB에 들어가는데, bastion 키 관리가 엉망이에요.
+extraction: evidence not found in source (dropped) [검색 결과 캐시 확정]: 검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 합니다. TTL은 5분으로 합니다.
+extraction: title validation failed; fell back to decision text (polarity): 'LLM API 사용 확정' → 'ML 규리: 고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로'
+
+    evidence OK : Frontend 소율: 새 대시보드는 플래그로 내부 직원한테만 열어두겠습니다.
+    evidence OK : PM 하린: 좋아요, 6개월 후에 전체 공개 여부를 다시 판단하죠.
+  warning: evidence not found in source (dropped) [로그인 및 패스키 미사용]: 로그인은 이메일 매직링크만 유지하고, 패스키는 이번엔 안 붙이는 걸로 한다.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/034_event_date.json
+
+##### [auto / None] 035_event_ops.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 43.5s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'event', None)]
+  elapsed 43.5s | candidates 2 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment] 배포 승인 단계 제거
+    decision : 배포 전 수동 승인 단계는 빼고, main에 머지되면 바로 프로덕션까지 나가게 하죠. 2회 연속 배포 실패가 나면 그때는 수동 승인 단계를 다시 넣는 걸로 해요.
+    rationale: '배포 시간대를 평일 오전으로 제한하는 건 어때요?'
+    trigger  : 없음
+    evidence OK : PM 민서: 그럼 배포 전 수동 승인 단계는 빼고, main에 머지되면 바로 프로덕션까지 나가게 하죠.
+    evidence OK : SRE 동현: 네. 다만 2회 연속 배포 실패가 나면 그때는 수동 승인 단계를 다시 넣는 걸로 해요.
+    evidence OK : PM 민서: 배포 시간대를 평일 오전으로 제한하는 건 어때요?
+    evidence OK : SRE 동현: 맞아요. 테스트랑 카나리 체크가 이미 자동으로 돌고 있어서 수동 승인이 실제로 막아준 건 없었어요.
+  - [database] DB 접근 방식 변경
+    decision : DB 접근은 bastion 서버 없이 VPN이랑 IAM 인증으로만 하는 걸로 확정할게요.
+    rationale: 'DB 접근은 bastion 서버 없이 VPN이랑 IAM 인증으로만 하는 걸로 확정할게요.'
+    trigger  : 보안 감사에서 bastion이나 별도 접근 게이트웨이를 요구함
+    evidence OK : Security 재원: DB 접근은 bastion 서버 없이 VPN이랑 IAM 인증으로만 하는 걸로 확정할게요.
+    evidence OK : Security 재원: 보안 감사에서 bastion이나 별도 접근 게이트웨이를 요구하면 그때 다시 검토해요.
+  warning: evidence not found in source (dropped) [DB 접근 방식 변경]: 현재 개발자들이 bastion 서버로 SSH 붙어서 DB에 들어가는데, bastion 키 관리가 엉망이에요.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/035_event_ops.json
+
+##### [auto / None] 036_long_mixed_noise.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 217.2s calls={'decision_sources': 3, 'review_trigger': 6} retries={'stage1': 0, 'stage2': 1} title_fallbacks=1 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'manual', None), ('ok', 'metric', None), ('ok', 'manual', None)]
+  elapsed 217.2s | candidates 7 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [database] DB 백업 확정
+    decision : DB 스냅샷은 6시간마다 찍고, 보관 기간은 14일로 늘리겠습니다. 대신 스토리지가 꽤 늘어날 거라서, 스냅샷 스토리지 사용량이 500GB를 넘으면 보관 기간을 다시 검토할게요.
+    rationale: 'PITR은 지금 쓰는 플랜에서는 추가 비용이 꽤 들어요. 월 70만원 정도요. 그래서 스냅샷 주기를 줄이는 쪽이 현실적이에요.'
+    trigger  : 스냅샷 스토리지 사용량 > 500 GB
+    evidence OK : SRE 소연: 그럼 DB 스냅샷은 6시간마다 찍고, 보관 기간은 14일로 늘리겠습니다.
+    evidence OK : SRE 소연: 대신 스토리지가 꽤 늘어날 거라서, 스냅샷 스토리지 사용량이 500GB를 넘으면 보관 기간을 다시 검토할게요.
+    evidence OK : SRE 소연: PITR은 지금 쓰는 플랜에서는 추가 비용이 꽤 들어요. 월 70만원 정도요. 그래서 스냅샷 주기를 줄이는 쪽이 현실적이에요.
+  - [cache] 검색 결과 캐시 확정
+    decision : 검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 합니다. TTL은 5분으로 합니다.
+    rationale: '지금 검색 API p95가 1.1초 정도예요. 인기 검색어 상위 200개가 전체 요청의 절반이라 캐시 효과가 클 거예요.'
+    trigger  : 검색 API p95 > 1.5 초
+    evidence OK : Backend 하늘: 지금 검색 API p95가 1.1초 정도예요. 인기 검색어 상위 200개가 전체 요청의 절반이라 캐시 효과가 클 거예요.
+    evidence OK : Backend 하늘: 맞아요. 그리고 검색 결과는 5분 정도 오래돼도 괜찮은 데이터라 서버 간 일관성도 크게 신경 안 써도 돼요.
+    evidence OK : SRE 소연: 다시 볼 기준은 검색 API p95가 1.5초를 넘으면 Redis 같은 별도 캐시를 다시 검토하는 걸로 하죠.
+  - [llm] ML 규리: 고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로 하겠습니다
+    decision : ML 규리: 고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로 하겠습니다.
+    rationale: 'Eng Lead 성진: 아니요, PoC도 지금은 안 하는 게 좋겠어요. 연말 프리즈 전에 그럴 여유가 없어요.'
+    trigger  : 사람 확인 필요: 벤더의 데이터 처리 정책이 우리 고객사 보안 요구사항과 안 맞는다고 판단되면
+    evidence OK : ML 규리: 고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로 하겠습니다.
+    evidence OK : Eng Lead 성진: 아니요, PoC도 지금은 안 하는 게 좋겠어요. 연말 프리즈 전에 그럴 여유가 없어요.
+    evidence OK : ML 규리: 다만 벤더의 데이터 처리 정책이 우리 고객사 보안 요구랑 안 맞는다고 판단되면, 그때 자체 호스팅을 다시 검토해요.
+  - [rate_limit] 공개 API rate limit 60회 적용
+    decision : Eng Lead 성진: 공개 API rate limit은 API 키당 분당 60회로 적용합니다.
+    rationale: 'Eng Lead 성진: 120회면 지난주 같은 상황을 못 막아요. 일단 60회로 시작하죠.'
+    trigger  : 429 응답 비율 > 2 % / 7일
+    evidence OK : Backend 우현: 그래서 API 키당 분당 60회로 제한을 걸자는 안이에요. 넘으면 429를 돌려주고요.
+    evidence OK : PM 다인: 고객 공지는 제가 CS팀이랑 같이 다음 주 월요일에 나갈게요. 적용은 그다음 주 월요일이요.
+    evidence OK : Eng Lead 성진: 공개 API rate limit은 API 키당 분당 60회로 적용합니다.
+    evidence OK : Backend 우현: 다시 볼 기준은, 전체 응답 중 429 비율이 2%를 넘는 상태가 일주일 넘게 계속되면 한도를 다시 조정하는 걸로 할게요.
+    evidence OK : Eng Lead 성진: 120회면 지난주 같은 상황을 못 막아요. 일단 60회로 시작하죠.
+  - [oncall] 금요일 오후 배포 금지 유지
+    decision : Eng Lead 성진: 금요일 오후 배포 금지는 지금처럼 그대로 유지합니다.
+    rationale: ''
+    trigger  : 사람 확인 필요: Eng Lead 성진의 결정에 따라 배포 금지 조건을 다시 검토하기로 함
+    evidence OK : Backend 하늘: 마지막 안건이요. 금요일 오후 배포 금지를 계속 유지할지요. 요즘 금요일에 배포 못 해서 다음 주로 밀리는 게 꽤 있어요.
+    evidence OK : SRE 소연: 금요일 오후 배포 금지는 작년 여름부터 해온 거예요. 그 전에는 따로 규칙이 없었고요.
+    evidence OK : Eng Lead 성진: 금요일 오후 배포 금지는 지금처럼 그대로 유지합니다.
+    evidence OK : PM 다인: 언제 다시 볼까요?
+    evidence OK : Eng Lead 성진: 내년 1분기 끝나고 한 번 다시 봅시다.
+  - [end_of_year_party] 연말 회식 일정extraction: rationale not found in source (dropped) [E2E 테스트 실행 시점 변경]: E2E에서만 잡힌 버그는 2건이었고, 나머지는 통합 테스트에서 먼저 잡혔다.
+extraction: rationale not found in source (dropped) [권한 모델 고정]: 권한 모델은 지금 들어온 요청들은 계약에 영향이 없었고 2스프린트를 쓰기엔 다른 우선순위가 더 높아서예요. 대신 고객사들의 세분화 요구 때문에 영업에 실제로 지장이 생긴다고 판단되면 그때 다시 검토해요.
+extraction: title validation failed; fell back to decision text (polarity): 'E2E 테스트 실행 시점 변경' → 'E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다'
+extraction: E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다: 재검토 조건 구조화 실패 → manual로 보존 (원문의 숫자 비교 '한 달에 3번 넘'가 빠졌다. metric으로 넣어라)
+extraction: APM 도입 보류: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage2_manual_fallback_after_validation_failure)
+extraction: title validation failed; fell back to decision text (polarity): 'E2E는 main 머지 시에만 실행' → '그럼 E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다'
+extraction: 그럼 E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다: 재검토 조건 구조화 실패 → manual로 보존 (원문의 숫자 비교 '한 달에 3번 넘'가 빠졌다. metric으로 넣어라)
+extraction: evidence not found in source (dropped) [배포 방식 변경]: 일주일에 다섯 번 넘으면 릴리즈 트레인 다시 얘기해요.
+extraction: evidence not found in source (dropped) [마이그레이션 절차 변경]: 현재 가입자가 육백 명 조금 넘는데, 트래픽 적은 새벽에 돌리면 사실 40초 락도 거의 아무도 못 느껴요.
+extraction: rationale not found in source (dropped) [마이그레이션 절차 변경]: 현재 가입자가 육백 명 조금 넘는데, 트래픽 적은 새벽에 돌리면 사실 40초 락도 거의 아무도 못 느껴요.
+extraction: evidence not found in source (dropped) [회귀 테스트 자동화 리포트 공유]: 회귀 테스트 자동화 비율 리포트 다음 주에 공유.
+extraction: title validation failed; fell back to decision text (polarity): '배포 방식 변경' → '정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠'
+extraction: title validation failed; fell back to decision text (polarity): '마이그레이션 절차 변경' → '무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다'
+extraction: review condition has multiple candidate decisions (not linked): [00:02:18] QA 세린: 대신 배포가 일주일에 다섯 번 넘어가면 그때는 릴리즈 트레인 다시 얘기해요. 그 이상이면 저희가 회귀를 못 따라가요.
+extraction: review condition has multiple candidate decisions (not linked): [00:02:27] PM 동욱: 네 그거 기준으로 적어둘게요. 일주일에 다섯 번 넘으면 재검토.
+extraction: review condition not linked to an extracted decision: [00:09:18] QA 세린: 네. 대신 그래도 QA 쪽에서 스테이징 충돌 때문에 일이 계속 막힌다 싶으면, 그때는 스테이징 추가 다시 얘기해요.
+extraction: review condition not linked to an extracted decision: [00:09:37] PM 동욱: 그건 지금 정한 건 아니고, 내년에 인프라 예산 잡을 때 다시 얘기해보죠. 결정은 아직 안 해요.
+extraction: review condition not linked to an extracted decision: [00:10:35] SRE 원빈: 워닝까지 빼면 놓치는 게 생길 수도 있어서, 그건 한 2주 보고 다시 얘기해요.
+extraction: review condition not linked to an extracted decision: [00:11:51] PM 동욱: 둘째, 무중단 마이그레이션 절차는 아직 안 만들고 큰 테이블은 새벽 수동. 가입자 천 명 넘으면 재검토.
+extraction: review condition not linked to an extracted decision: [00:11:59] PM 동욱: 셋째, 스테이징 하나 유지하고 예약 봇. QA 쪽에서 충돌 때문에 일이 계속 막힌다 싶으면 재검토.
+
+    decision : 연말 회식은 12월 19일 금요일로 잡혀 있습니다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : PM 다인: 12월 19일 금요일로 잡혀 있어요. 장소는 다음 주에 투표로 정한대요.
+  - [monthly_meeting] 월간 회의 일정
+    decision : 다음 달 월간 회의는 12월 17일로 잡혀 있습니다.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : PM 다인: 마지막으로 다음 달 월간 회의는 12월 17일이에요. 안건은 미리 문서에 적어주세요.
+  warning: evidence not found in source (dropped) [검색 결과 캐시 확정]: 검색 결과 캐시는 각 API 서버의 인메모리 LRU 캐시로 합니다. TTL은 5분으로 합니다.
+  warning: title validation failed; fell back to decision text (polarity): 'LLM API 사용 확정' → 'ML 규리: 고객 문의 요약은 지금처럼 외부 LLM API를 계속 쓰고, 자체 모델 호스팅은 하지 않는 걸로'
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/036_long_mixed_noise.json
+
+##### [auto / None] 037_long_mixed_retro.md
+  auto: final=local escalated=True reasons=['stage2_manual_fallback_after_validation_failure'] extractor=local:qwen2.5-7b-instruct error=OpenRouter result also failed validation
+    local: 102.8s calls={'decision_sources': 1, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 1} title_fallbacks=1 cost=None stage2=[('manual_fallback', 'manual', 'validation_failed'), ('ok', 'metric', None), ('ok', 'event', None), ('ok', 'date', None)]
+    openrouter: 18.5s calls={'decision_sources': 1, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 1} title_fallbacks=1 cost=0.0077417 stage2=[('manual_fallback', 'manual', 'validation_failed'), ('ok', 'metric', None), ('ok', 'manual', None), ('ok', 'date', None)]
+  elapsed 121.3s | candidates 4 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [e2e_test] E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다
+    decision : E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다.
+    rationale: ''
+    trigger  : 사람 확인 필요: 네. 대신 배포 후 롤백이 한 달에 3번 넘게 나오면 PR 단계 E2E를 다시 검토하는 걸로 해요.
+    evidence OK : QA 미래: E2E를 PR마다 돌리지 말고 main 머지 시에만 돌리면 어떨까요? 유닛이랑 통합 테스트는 PR마다 그대로 돌리고요.
+    evidence OK : Backend 도현: 그 숫자면 PR마다 25분 기다리는 비용이 훨씬 크네요.
+    evidence OK : Eng Manager 혜진: 그럼 E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다.
+    evidence OK : QA 미래: 네. 대신 배포 후 롤백이 한 달에 3번 넘게 나오면 PR 단계 E2E를 다시 검토하는 걸로 해요.
+  - [monitoring] APM 도입 보류
+    decision : APM 도입은 보류하고, 지금 쓰는 Grafana 대시보드에 메모리랑 GC 패널을 추가하는 걸로 갑니다.
+    rationale: '메모리 누수 건 때문에 APM을 붙이자는 얘기가 나왔어요. 견적은 월 120만원 정도예요.'
+    trigger  : server_count >= 4
+    evidence OK : SRE 태양: 메모리 누수 건 때문에 APM을 붙이자는 얘기가 나왔어요. 견적은 월 120만원 정도예요.
+    evidence OK : SRE 태양: 반은 맞아요. 그래도 어느 엔드포인트에서 메모리가 쌓이는지는 바로 보였을 거예요.
+    evidence OK : PM 은채: 비용 대비 효과가 확실하지 않으면 지금 사기엔 좀 비싸 보여요.
+    evidence OK : Eng Manager 혜진: APM 도입은 보류하고, 지금 쓰는 Grafana 대시보드에 메모리랑 GC 패널을 추가하는 걸로 갑니다.
+    evidence OK : SRE 태양: 알겠어요. 운영 서버가 4대 이상으로 늘어나면 그때 APM 도입을 다시 검토하죠. 지금은 3대니까 대시보드로 버틸 만해요.
+  - [permission_model] 권한 모델 고정
+    decision : 권한 모델은 지금처럼 admin, editor, viewer 세 역할로 고정합니다.
+    rationale: '이유를 덧붙이면, 지금 들어온 요청들은 계약에 영향이 없었고 2스프린트를 쓰기엔 다른 우선순위가 더 높아서예요.'
+    trigger  : 고객사들의 세분화 요구 때문에 영업에 실제로 지장이 생긴다
+    evidence OK : Eng Manager 혜진: 권한 모델은 지금처럼 admin, editor, viewer 세 역할로 고정합니다.
+    evidence OK : PM 은채: 이유를 덧붙이면, 지금 들어온 요청들은 계약에 영향이 없었고 2스프린트를 쓰기엔 다른 우선순위가 더 높아서예요.
+    evidence OK : Eng Manager 혜진: 대신 고객사들의 세분화 요구 때문에 영업에 실제로 지장이 생긴다고 판단되면 그때 다시 검토해요.
+  - [upload_storage] 업로드 파일 스토리지 정책 유지
+    decision : 업로드 원본은 지금처럼 90일 후 콜드 스토리지로 옮기는 정책을 그대로 유지합니다.
+    rationale: '근데 고객이 90일 넘은 파일 열면 복원에 몇 시간 걸려서 문의가 가끔 와요.'
+    trigger  : 2027-04-30 당일
+    evidence OK : Eng Manager 혜진: 업로드 원본은 지금처럼 90일 후 콜드 스토리지로 옮기는 정책을 그대로 유지합니다.
+    evidence OK : Eng Manager 혜진: 2027-04-30에 상반기 스토리지 비용 보고서 나오면 그때 다시 봅시다.
+    evidence OK : QA 미래: 근데 고객이 90일 넘은 파일 열면 복원에 몇 시간 걸려서 문의가 가끔 와요.
+  warning: rationale not found in source (dropped) [E2E 테스트 실행 시점 변경]: E2E에서만 잡힌 버그는 2건이었고, 나머지는 통합 테스트에서 먼저 잡혔다.
+  warning: rationale not found in source (dropped) [권한 모델 고정]: 권한 모델은 지금 들어온 요청들은 계약에 영향이 없었고 2스프린트를 쓰기엔 다른 우선순위가 더 높아서예요. 대신 고객사들의 세분화 요구 때문에 영업에 실제로 지장이 생긴다고 판단되면 그때 다시 검토해요.
+  warning: title validation failed; fell back to decision text (polarity): 'E2E 테스트 실행 시점 변경' → 'E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다'
+  warning: E2E 테스트는 PR마다 돌리지 않고 main 머지 시에만 돌리는 걸로 하겠습니다: 재검토 조건 구조화 실패 → manual로 보존 (원문의 숫자 비교 '한 달에 3번 넘'가 빠졌다. metric으로 넣어라)
+  warning: APM 도입 보류: operator 교정: 운영 서버 수 > → >= (원문 표현 기준)
+  warning: escalation failed, kept local result: OpenRouter result also failed validation
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/037_long_mixed_retro.json
+
+##### [auto / None] 038_long_stt_style.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 108.8s calls={'decision_sources': 2, 'decision_line': 4, 'review_trigger': 4} retries={'stage1': 0, 'stage2': 1} title_fallbacks=2 cost=None stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'compound', None)]
+  elapsed 108.8s | candidates 4 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment] 정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠
+    decision : 정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠.
+    rationale: '음 저도 지금 횟수면 회귀 테스트 다 돌릴 수 있어요. 자동화 비율도 70프로 넘었고.'
+    trigger  : 일주일에 배포 횟수 > 5 회 / 7일
+    evidence OK : [00:02:08] PM 동욱: 그럼 정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠.
+    evidence OK : [00:02:00] QA 세린: 음 저도 지금 횟수면 회귀 테스트 다 돌릴 수 있어요. 자동화 비율도 70프로 넘었고.extraction: 목록 API 페이지 크기 고정: operator 교정: 가입자 수 > → >= (원문 표현 기준)
+extraction: 세션 만료 시간 연장: 재검토 조건 구조화 실패 → manual로 보존 (숫자 비교 '200건을 넘'를 event/manual 설명에 넣었다. metric(operator, threshold)으로 나눠라)
+extraction: CDN 캐시 TTL 설정: 재검토 조건 구조화 실패 → manual로 보존 (원문 조건에 달력 날짜(예: 2027-01-01, 2027년 1월 1일)가 없으므로 date type을 쓰면 안 된다)
+extraction: local 결과 구조화 실패 → OpenRouter로 다시 추출 (stage2_manual_fallback_after_validation_failure)
+
+  - [migration] 무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다
+    decision : 무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다.
+    rationale: '네 괜찮아요. 문서는 만들어뒀으니까 나중에 쓰면 돼요.'
+    trigger  : user_count > 1000
+    evidence OK : [00:05:02] Backend 유나: 네, 무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다.
+    evidence OK : [00:05:13] Backend 유나: 다시 볼 기준은 어… 가입자가 천 명 넘어가면 그때 무중단 절차 다시 꺼내는 걸로 해요. 그쯤이면 새벽에도 사용자가 있을 거라.
+    evidence OK : [00:04:51] Backend 유나: 네 괜찮아요. 문서는 만들어뒀으니까 나중에 쓰면 돼요.
+  - [automation] 회귀 테스트 자동화 리포트 공유
+    decision : 회귀 테스트 자동화 비율 리포트 다음 주에 공유.
+    rationale: ''
+    trigger  : 없음
+    evidence OK : [00:12:19] QA 세린: 아 저 회귀 테스트 자동화 비율 리포트도 다음 주에 공유할게요.
+  - [deployment] 릴리즈 트레인 미도입
+    decision : 릴리즈 트레인은 안 만들고 지금처럼 배포. 일주일에 다섯 번 넘으면 재검토.
+    rationale: ''
+    trigger  : 릴리즈 트레인은 안 만들고 지금처럼 배포. AND 일주일에 배포 롤백 횟수 > 5 회 / 7일
+    evidence OK : [00:02:08] PM 동욱: 그럼 정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠.
+    evidence OK : [00:11:42] PM 동욱: 오늘 정한 거 다시 읽을게요. 첫째, 릴리즈 트레인은 안 만들고 지금처럼 배포. 일주일에 다섯 번 넘으면 재검토.
+  warning: evidence not found in source (dropped) [배포 방식 변경]: 일주일에 다섯 번 넘으면 릴리즈 트레인 다시 얘기해요.
+  warning: evidence not found in source (dropped) [마이그레이션 절차 변경]: 현재 가입자가 육백 명 조금 넘는데, 트래픽 적은 새벽에 돌리면 사실 40초 락도 거의 아무도 못 느껴요.
+  warning: rationale not found in source (dropped) [마이그레이션 절차 변경]: 현재 가입자가 육백 명 조금 넘는데, 트래픽 적은 새벽에 돌리면 사실 40초 락도 거의 아무도 못 느껴요.
+  warning: evidence not found in source (dropped) [회귀 테스트 자동화 리포트 공유]: 회귀 테스트 자동화 비율 리포트 다음 주에 공유.
+  warning: title validation failed; fell back to decision text (polarity): '배포 방식 변경' → '정리하면, 어… 릴리즈 트레인은 안 만들고 지금처럼 준비되는 대로 배포하는 걸로 가죠'
+  warning: title validation failed; fell back to decision text (polarity): '마이그레이션 절차 변경' → '무중단 마이그레이션 절차는 아직 만들지 않고, 큰 테이블 변경은 새벽에 수동으로 돌리는 걸로 하겠습니다'
+  warning: review condition has multiple candidate decisions (not linked): [00:02:18] QA 세린: 대신 배포가 일주일에 다섯 번 넘어가면 그때는 릴리즈 트레인 다시 얘기해요. 그 이상이면 저희가 회귀를 못 따라가요.
+  warning: review condition has multiple candidate decisions (not linked): [00:02:27] PM 동욱: 네 그거 기준으로 적어둘게요. 일주일에 다섯 번 넘으면 재검토.
+  warning: review condition not linked to an extracted decision: [00:09:18] QA 세린: 네. 대신 그래도 QA 쪽에서 스테이징 충돌 때문에 일이 계속 막힌다 싶으면, 그때는 스테이징 추가 다시 얘기해요.
+  warning: review condition not linked to an extracted decision: [00:09:37] PM 동욱: 그건 지금 정한 건 아니고, 내년에 인프라 예산 잡을 때 다시 얘기해보죠. 결정은 아직 안 해요.
+  warning: review condition not linked to an extracted decision: [00:10:35] SRE 원빈: 워닝까지 빼면 놓치는 게 생길 수도 있어서, 그건 한 2주 보고 다시 얘기해요.
+  warning: review condition not linked to an extracted decision: [00:11:51] PM 동욱: 둘째, 무중단 마이그레이션 절차는 아직 안 만들고 큰 테이블은 새벽 수동. 가입자 천 명 넘으면 재검토.
+  warning: review condition not linked to an extracted decision: [00:11:59] PM 동욱: 셋째, 스테이징 하나 유지하고 예약 봇. QA 쪽에서 충돌 때문에 일이 계속 막힌다 싶으면 재검토.
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/038_long_stt_style.json
+
+##### [auto / None] 039_short_chat_log.md
+  auto: final=local escalated=False reasons=[] extractor=local:qwen2.5-7b-instruct
+    local: 17.3s calls={'decision_sources': 1, 'review_trigger': 1} retries={'stage1': 0, 'stage2': 0} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None)]
+  elapsed 17.3s | candidates 1 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [deployment] 결제 개편 플래그 배포 방식 결정
+    decision : 결제 개편 플래그 기본 off로 배포하고, 심사 통과하면 켜요. 운영 서버 4대 넘어가면 플래그 분리 다시 봐요.
+    rationale: '그건 심사 나오고 다시 얘기해요'
+    trigger  : server_count > 4
+    evidence OK : SRE 건우: 운영 서버 4대 넘어가면 그때 분리 다시 봐요
+    evidence OK : PM 가윤: 그건 심사 나오고 다시 얘기해요
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/039_short_chat_log.json
+
+##### [auto / None] 040_rationale_variety.md
+  auto: final=openrouter escalated=True reasons=['stage2_manual_fallback_after_validation_failure'] extractor=openrouter:z-ai/glm-5.3
+    local: 73.6s calls={'decision_sources': 1, 'review_trigger': 6} retries={'stage1': 0, 'stage2': 2} title_fallbacks=0 cost=None stage2=[('ok', 'metric', None), ('manual_fallback', 'manual', 'validation_failed'), ('ok', 'event', None), ('manual_fallback', 'manual', 'validation_failed')]
+    openrouter: 10.5s calls={'decision_sources': 1, 'review_trigger': 5} retries={'stage1': 0, 'stage2': 1} title_fallbacks=0 cost=0.012027201000000003 stage2=[('ok', 'metric', None), ('ok', 'metric', None), ('ok', 'manual', None), ('ok', 'event', None)]
+  elapsed 84.1s | candidates 4 | stage1 calls 0, stage2 calls 0, anchor calls 0 | retries {}
+  - [api] 목록 API 페이지 크기 최대 50개 고정
+    decision : 목록 API 페이지 크기는 최대 50개로 고정합니다.
+    rationale: '구버전 모바일 앱이 아직 페이지네이션을 제대로 못 해서, 목록 API 페이지 크기는 최대 50개로 고정합니다.'
+    trigger  : user_count >= 4000
+    evidence OK : Backend 영훈: 구버전 모바일 앱이 아직 페이지네이션을 제대로 못 해서, 목록 API 페이지 크기는 최대 50개로 고정합니다.
+    evidence OK : PM 주원: 네, 그렇게 가요. 다시 볼 기준은요?
+    evidence OK : Backend 영훈: 가입자가 4천 명 이상 되면 그때 커서 기반 페이지네이션으로 바꾸는 걸 다시 검토하죠.
+  - [authentication] 세션 만료 30분에서 12시간으로 연장
+    decision : 세션 만료 시간을 30분에서 12시간으로 늘리겠습니다.
+    rationale: '지난달 비밀번호 재설정 요청이 하루 80건까지 나왔는데, 대부분 세션 만료 30분 때문에 자꾸 로그아웃돼서 비밀번호를 잊어버린 경우였어요.'
+    trigger  : 하루 비밀번호 재설정 요청 건수 > 200 건
+    evidence OK : Security 아름: 지난달 비밀번호 재설정 요청이 하루 80건까지 나왔는데, 대부분 세션 만료 30분 때문에 자꾸 로그아웃돼서 비밀번호를 잊어버린 경우였어요.
+    evidence OK : Security 아름: 그래서 세션 만료 시간을 30분에서 12시간으로 늘리겠습니다.
+    evidence OK : Frontend 보영: 좋네요. 사용자 피드백에서도 제일 많이 나온 불만이에요.
+    evidence OK : Security 아름: 대신 하루 비밀번호 재설정 요청이 200건을 넘으면 세션 정책을 다시 검토할게요.
+    evidence OK : PM 주원: 네, 확정할게요. 세 번째, 백업 복구 리허설이요.
+  - [backup] 백업 복구 리허설 분기 1회
+    decision : 백업 복구 리허설은 분기에 한 번 하는 걸로 하겠습니다.
+    rationale: '매달 하면 하루씩 날아가는데, 지금 데이터 규모에서는 분기 한 번으로도 복구 절차가 손에 익은 상태를 유지할 수 있어서요.'
+    trigger  : 사람 확인 필요: 복구 절차가 너무 복잡해졌다고 판단됨
+    evidence OK : SRE 진우: 백업 복구 리허설은 분기에 한 번 하는 걸로 하겠습니다.
+    evidence OK : SRE 진우: 매달 하면 하루씩 날아가는데, 지금 데이터 규모에서는 분기 한 번으로도 복구 절차가 손에 익은 상태를 유지할 수 있어서요.
+    evidence OK : PM 주원: 네, 좋아요.
+    evidence OK : SRE 진우: 복구 절차가 너무 복잡해졌다고 판단되면 그때 주기를 다시 볼게요.
+  - [cache] CDN 캐시 TTL 10분 설정
+    decision : CDN 캐시 TTL은 10분으로 맞추겠습니다.
+    rationale: ''
+    trigger  : 다음 분기가 시작함
+    evidence OK : PM 주원: 그건 알아보고 다음에 정하죠. CDN 캐시 TTL은 10분으로 맞추겠습니다.
+    evidence OK : Frontend 보영: 네.
+    evidence OK : PM 주원: 다음 분기 시작하면 TTL은 다시 봅시다.
+  warning: escalated to OpenRouter (stage2_manual_fallback_after_validation_failure)
+  saved → /Users/yewon/Projects/decision-debt/backend/results/extraction/auto-final-v1-improved-20261202/local-first/040_rationale_variety.json

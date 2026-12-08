@@ -1,0 +1,88 @@
+test_api_start_list_get_and_disabled (tests.test_deep_review.ApiTest.test_api_start_list_get_and_disabled) ... ok
+test_analysis_schema_validation (tests.test_deep_review.ContractTest.test_analysis_schema_validation) ... ok
+test_critic_schema_validation (tests.test_deep_review.ContractTest.test_critic_schema_validation) ... ok
+test_json_parse_failure (tests.test_deep_review.ContractTest.test_json_parse_failure) ... ok
+test_research_schema_validation (tests.test_deep_review.ContractTest.test_research_schema_validation) ... ok
+test_snapshot_is_authoritative_record (tests.test_deep_review.ContractTest.test_snapshot_is_authoritative_record) ... ok
+test_active_manual_review (tests.test_deep_review.EntryConditionTest.test_active_manual_review) ... 00:57:08 [deep_review] INFO run #1 DEC-ADR-001-STORAGE → RESEARCHING (parent DEC-1, research DEC-2)
+test_duplicate_manual_run_rejected (tests.test_deep_review.EntryConditionTest.test_duplicate_manual_run_rejected) ... ok
+test_manual_trigger_review (tests.test_deep_review.EntryConditionTest.test_manual_trigger_review) ... 00:57:08 [deep_review] INFO run #4 DEC-T-COMPLAINTS → RESEARCHING (parent DEC-1, research DEC-2)
+test_needs_mapping_review (tests.test_deep_review.EntryConditionTest.test_needs_mapping_review) ... 00:57:08 [deep_review] INFO run #5 DEC-T-DEPLOY → RESEARCHING (parent DEC-1, research DEC-2)
+v8 이전 run (review_reason 없음) = REVIEW_DUE에서만 시작됐다 → TRIGGERED ... ok
+test_prompts_separate_execution_from_trigger (tests.test_deep_review.EntryConditionTest.test_prompts_separate_execution_from_trigger) ... ok
+test_review_due_is_triggered (tests.test_deep_review.EntryConditionTest.test_review_due_is_triggered) ... ok
+test_agent_failure_and_invalid_output (tests.test_deep_review.FailureIsolationTest.test_agent_failure_and_invalid_output) ... 00:57:08 [deep_review] INFO run #1 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_existing_features_work_while_paperclip_down (tests.test_deep_review.FailureIsolationTest.test_existing_features_work_while_paperclip_down) ... 00:57:08 [deep_review] WARNING run #3 failed: Paperclip 오류: Paperclip(http://127.0.0.1:3110/api)에 연결할 수 없습니다: ConnectError
+test_output_from_other_author_ignored (tests.test_deep_review.FailureIsolationTest.test_output_from_other_author_ignored) ... 00:57:08 [deep_review] INFO run #4 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_paperclip_down_marks_failed (tests.test_deep_review.FailureIsolationTest.test_paperclip_down_marks_failed) ... 00:57:08 [deep_review] WARNING run #5 failed: Paperclip 오류: Paperclip(http://127.0.0.1:3110/api)에 연결할 수 없습니다: ConnectError
+test_paperclip_down_mid_run_waits_then_fails_on_timeout (tests.test_deep_review.FailureIsolationTest.test_paperclip_down_mid_run_waits_then_fails_on_timeout) ... 00:57:08 [deep_review] INFO run #7 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_stage_timeout_and_failed_paperclip_run (tests.test_deep_review.FailureIsolationTest.test_stage_timeout_and_failed_paperclip_run) ... 00:57:08 [deep_review] INFO run #8 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_decision_unchanged_after_deep_review (tests.test_deep_review.FlowTest.test_decision_unchanged_after_deep_review) ... 00:57:08 [deep_review] INFO run #1 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_duplicate_running_prevented (tests.test_deep_review.FlowTest.test_duplicate_running_prevented) ... ok
+test_invalid_decision_rejected (tests.test_deep_review.FlowTest.test_invalid_decision_rejected) ... ok
+test_max_revision_terminates_human_review_required (tests.test_deep_review.FlowTest.test_max_revision_terminates_human_review_required) ... 00:57:08 [deep_review] INFO run #5 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_pass_flow (tests.test_deep_review.FlowTest.test_pass_flow) ... 00:57:08 [deep_review] INFO run #6 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_project_isolation (tests.test_deep_review.FlowTest.test_project_isolation) ... ok
+test_revise_then_pass_retries_analyst_once (tests.test_deep_review.FlowTest.test_revise_then_pass_retries_analyst_once) ... 00:57:08 [deep_review] INFO run #8 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_start_creates_paperclip_lineage (tests.test_deep_review.FlowTest.test_start_creates_paperclip_lineage) ... 00:57:08 [deep_review] INFO run #9 DEC-2026-0314-DB → RESEARCHING (parent DEC-1, research DEC-2)
+test_analyst_has_no_tools_and_output_is_validated (tests.test_deep_review.WorkerTest.test_analyst_has_no_tools_and_output_is_validated) ... ok
+test_cost_event_and_instruction_files (tests.test_deep_review.WorkerTest.test_cost_event_and_instruction_files) ... ok
+test_resolve_skips_metrics_without_adapter (tests.test_trigger_mapping.AdapterTest.test_resolve_skips_metrics_without_adapter) ... ok
+test_connected (tests.test_trigger_mapping.ClassifyTest.test_connected) ... ok
+test_manual (tests.test_trigger_mapping.ClassifyTest.test_manual) ... ok
+test_needs_mapping_registered_and_unregistered (tests.test_trigger_mapping.ClassifyTest.test_needs_mapping_registered_and_unregistered) ... ok
+registry에 resolver를 붙이면 저장된 Decision을 고치지 않아도 CONNECTED가 된다 ... ok
+test_subjective_metric_demoted_to_manual (tests.test_trigger_mapping.ExtractionTest.test_subjective_metric_demoted_to_manual) ... ok
+test_unmapped_metric_kept_as_needs_mapping (tests.test_trigger_mapping.ExtractionTest.test_unmapped_metric_kept_as_needs_mapping) ... ok
+test_only_connected_is_monitored (tests.test_trigger_mapping.MonitorTest.test_only_connected_is_monitored) ... 00:57:08 [review_monitor] INFO DEC-2026-0314-DB baseline ACTIVE (user_count=900 users)
+test_alias_normalization (tests.test_trigger_mapping.RegistryTest.test_alias_normalization) ... ok
+test_existing_metrics_stay_connected (tests.test_trigger_mapping.RegistryTest.test_existing_metrics_stay_connected) ... ok
+test_connected_evaluates_active_and_review_due (tests.test_trigger_mapping.ViewTest.test_connected_evaluates_active_and_review_due) ... ok
+test_manual_view (tests.test_trigger_mapping.ViewTest.test_manual_view) ... ok
+test_needs_mapping_is_not_unknown (tests.test_trigger_mapping.ViewTest.test_needs_mapping_is_not_unknown) ... ok
+test_project_without_source_is_needs_mapping (tests.test_trigger_mapping.ViewTest.test_project_without_source_is_needs_mapping) ... ok
+test_unknown_is_connected_but_unreadable (tests.test_trigger_mapping.ViewTest.test_unknown_is_connected_but_unreadable) ... ok
+test_api (tests.test_review_memo.ReviewMemoTest.test_api) ... 00:57:08 [review_memo] INFO memo #1 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_argv_uses_only_two_mcp_toolsets (tests.test_review_memo.ReviewMemoTest.test_argv_uses_only_two_mcp_toolsets) ... 00:57:09 [review_memo] INFO memo #3 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_backend_env_not_passed (tests.test_review_memo.ReviewMemoTest.test_backend_env_not_passed) ... ok
+test_direct_quote_in_source_section_fails (tests.test_review_memo.ReviewMemoTest.test_direct_quote_in_source_section_fails) ... 00:57:09 [review_memo] INFO memo #4 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_disabled (tests.test_review_memo.ReviewMemoTest.test_disabled) ... ok
+test_duplicate_generating_blocked (tests.test_review_memo.ReviewMemoTest.test_duplicate_generating_blocked) ... 00:57:09 [review_memo] INFO memo #5 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_duplicate_ids_deduplicated (tests.test_review_memo.ReviewMemoTest.test_duplicate_ids_deduplicated) ... 00:57:09 [review_memo] INFO memo #6 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_evidence_items_are_exact_substrings (tests.test_review_memo.ReviewMemoTest.test_evidence_items_are_exact_substrings) ... ok
+test_existing_memo_returned_and_regenerate_keeps_old (tests.test_review_memo.ReviewMemoTest.test_existing_memo_returned_and_regenerate_keeps_old) ... 00:57:09 [review_memo] INFO memo #7 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_fact_guard_allows_honest_wording (tests.test_review_memo.ReviewMemoTest.test_fact_guard_allows_honest_wording) ... ok
+test_fact_guard_baseline_increase (tests.test_review_memo.ReviewMemoTest.test_fact_guard_baseline_increase) ... ok
+test_fact_guard_rejects_v1_sentence (tests.test_review_memo.ReviewMemoTest.test_fact_guard_rejects_v1_sentence) ... ok
+test_fact_guard_requires_no_assumptions_text (tests.test_review_memo.ReviewMemoTest.test_fact_guard_requires_no_assumptions_text) ... ok
+test_generates_memo_for_baseline_due (tests.test_review_memo.ReviewMemoTest.test_generates_memo_for_baseline_due) ... 00:57:09 [review_memo] INFO memo #9 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_hermes_failure_changes_nothing_else (tests.test_review_memo.ReviewMemoTest.test_hermes_failure_changes_nothing_else) ... 00:57:09 [review_memo] INFO memo #10 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_interrupted_generating_marked_failed (tests.test_review_memo.ReviewMemoTest.test_interrupted_generating_marked_failed) ... ok
+test_invented_premise_fails (tests.test_review_memo.ReviewMemoTest.test_invented_premise_fails) ... 00:57:09 [review_memo] INFO memo #13 DEC-2026-0321-CACHE 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_missing_decision (tests.test_review_memo.ReviewMemoTest.test_missing_decision) ... ok
+test_missing_gbrain_search_fails (tests.test_review_memo.ReviewMemoTest.test_missing_gbrain_search_fails) ... 00:57:10 [review_memo] INFO memo #14 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_missing_hermes_binary (tests.test_review_memo.ReviewMemoTest.test_missing_hermes_binary) ... 00:57:10 [review_memo] INFO memo #15 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_not_due_answer_fails (tests.test_review_memo.ReviewMemoTest.test_not_due_answer_fails) ... 00:57:10 [review_memo] INFO memo #16 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_prompt_v2 (tests.test_review_memo.ReviewMemoTest.test_prompt_v2) ... ok
+test_prompt_versions_preserved (tests.test_review_memo.ReviewMemoTest.test_prompt_versions_preserved) ... ok
+test_rejects_active_decision (tests.test_review_memo.ReviewMemoTest.test_rejects_active_decision) ... ok
+test_render_evidence_unit (tests.test_review_memo.ReviewMemoTest.test_render_evidence_unit) ... ok
+test_review_monitor_unaffected_by_memos (tests.test_review_memo.ReviewMemoTest.test_review_monitor_unaffected_by_memos) ... 00:57:10 [review_memo] INFO memo #17 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_terminal_offered_fails_even_if_unused (tests.test_review_memo.ReviewMemoTest.test_terminal_offered_fails_even_if_unused) ... 00:57:10 [review_memo] INFO memo #18 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_terminal_tool_use_fails (tests.test_review_memo.ReviewMemoTest.test_terminal_tool_use_fails) ... 00:57:10 [review_memo] INFO memo #19 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_timeout (tests.test_review_memo.ReviewMemoTest.test_timeout) ... 00:57:10 [review_memo] INFO memo #20 DEC-2026-0314-DB 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_timestamp_quote_outside_source_section_fails (tests.test_review_memo.ReviewMemoTest.test_timestamp_quote_outside_source_section_fails) ... 00:57:11 [review_memo] INFO memo #21 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_transition_due_memo (tests.test_review_memo.ReviewMemoTest.test_transition_due_memo) ... 00:57:11 [review_memo] INFO memo #22 DEC-2026-0321-CACHE 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_unknown_evidence_id_fails (tests.test_review_memo.ReviewMemoTest.test_unknown_evidence_id_fails) ... 00:57:11 [review_memo] INFO memo #23 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_v3_memo_quotes_snapshot_exactly (tests.test_review_memo.ReviewMemoTest.test_v3_memo_quotes_snapshot_exactly) ... 00:57:11 [review_memo] INFO memo #24 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_v3_path_still_works (tests.test_review_memo.ReviewMemoTest.test_v3_path_still_works) ... 00:57:12 [review_memo] INFO memo #25 DEC-TEST-EXACT 생성 시작 (prompt v3, toolsets decision-debt,gbrain)
+test_v4_authoritative_sections_exact (tests.test_review_memo.ReviewMemoTest.test_v4_authoritative_sections_exact) ... 00:57:12 [review_memo] INFO memo #26 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_v4_baseline_increase_guard (tests.test_review_memo.ReviewMemoTest.test_v4_baseline_increase_guard) ... 00:57:12 [review_memo] INFO memo #27 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_v4_missing_ai_section_fails (tests.test_review_memo.ReviewMemoTest.test_v4_missing_ai_section_fails) ... ok
+test_v4_prompt_shows_facts_and_forbids_copy (tests.test_review_memo.ReviewMemoTest.test_v4_prompt_shows_facts_and_forbids_copy) ... ok
+test_v4_render_facts_variants (tests.test_review_memo.ReviewMemoTest.test_v4_render_facts_variants) ... ok
+test_v4_tampered_facts_from_model_are_discarded (tests.test_review_memo.ReviewMemoTest.test_v4_tampered_facts_from_model_are_discarded) ... 00:57:12 [review_memo] INFO memo #28 DEC-TEST-EXACT 생성 시작 (prompt v4, toolsets decision-debt,gbrain)
+test_validate_memo_sections (tests.test_review_memo.ReviewMemoTest.test_validate_memo_sections) ... ok
+test_wrong_detection_sentence_fails (tests.test_review_memo.ReviewMemoTest.test_wrong_detection_sentence_fails) ... 00:57:12 [review_memo] INFO memo #29 DEC-2026-0314-DB 생성 시작 (prompt v3, toolsets decision-debt,gbrain)
+Ran 86 tests in 4.614s
+OK

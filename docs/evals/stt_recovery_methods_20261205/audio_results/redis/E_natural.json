@@ -1,0 +1,131 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ko",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,180"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3180
+			},
+			"text": " 같이 보고 판단하면 될 것 같아요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,180",
+				"to": "00:00:07,900"
+			},
+			"offsets": {
+				"from": 3180,
+				"to": 7900
+			},
+			"text": " 그리고 검색 API 느리다는 얘기가 있었는데 Redis는 어떻게 할까요?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,900",
+				"to": "00:00:15,220"
+			},
+			"offsets": {
+				"from": 7900,
+				"to": 15220
+			},
+			"text": " 지금 검색 API p95가 가끔 높게 나오기는 하던데 아직 쿼리도 제대로 안 다듬었잖아요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,220",
+				"to": "00:00:22,620"
+			},
+			"offsets": {
+				"from": 15220,
+				"to": 22620
+			},
+			"text": " Redis부터 붙이면 캐시 무효화나 운영 문제만 하나 더 생길 수도 있을 것 같아요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,620",
+				"to": "00:00:25,100"
+			},
+			"offsets": {
+				"from": 22620,
+				"to": 25100
+			},
+			"text": " 저도 지금은 안 붙이는 쪽이 낫다고 봅니다."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,100",
+				"to": "00:00:28,100"
+			},
+			"offsets": {
+				"from": 25100,
+				"to": 28100
+			},
+			"text": " 먼저 인덱스랑 쿼리부터 보고요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,100",
+				"to": "00:00:31,740"
+			},
+			"offsets": {
+				"from": 28100,
+				"to": 31740
+			},
+			"text": " 그럼 Redis는 당장은 도입하지 않는 걸로 하고"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,740",
+				"to": "00:00:34,900"
+			},
+			"offsets": {
+				"from": 31740,
+				"to": 34900
+			},
+			"text": " 검색 쿼리나 인덱스를 먼저 개선하죠."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,900",
+				"to": "00:00:36,000"
+			},
+			"offsets": {
+				"from": 34900,
+				"to": 36000
+			},
+			"text": " 근데 기준은 하나 있었어요."
+		}
+	]
+}

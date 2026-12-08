@@ -1,0 +1,650 @@
+{
+  "generated_at": "2026-12-02T00:58:35",
+  "method": "Full System Eval — E. Paperclip governance 사후 audit (live, GET만 — Paperclip/DB에 쓰지 않음).\n\n각 Deep Review run의 Paperclip ticket(issue) · heartbeat run을 읽어 확인한다:\n  - stage 순서: Researcher → Analyst → Critic (→ Analyst rev → Critic) — Paperclip run startedAt 기준\n  - agent별 동시 실행 1: 같은 agent의 run 구간이 겹치지 않는가 (company 전체 run 기록)\n  - revision 상한: analyst stage <= 2\n  - agent 설정: heartbeat off · maxConcurrentRuns · budget policy hardStop\n\n  .venv/bin/python evals/audit_paperclip_governance.py --runs 13 14 ... --out ../docs/evals/full_system_paperclip_audit.json",
+  "runs": [
+    {
+      "deep_review_run": 4,
+      "decision_id": "DEC-2026-1106-DATABASE",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-7",
+      "tickets": [
+        "DEC-8:researcher#0",
+        "DEC-9:analyst#0",
+        "DEC-10:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "62edaa7b-8a01-4df7-a837-b029e0dcc889",
+          "ticket": "DEC-8",
+          "status": "succeeded",
+          "started": "2026-11-24T15:12:42.659Z",
+          "finished": "2026-11-24T15:13:03.366Z"
+        },
+        {
+          "id": "26c72e0e-e197-4987-b9e6-ccadbf800138",
+          "ticket": "DEC-9",
+          "status": "succeeded",
+          "started": "2026-11-24T15:13:05.451Z",
+          "finished": "2026-11-24T15:13:12.248Z"
+        },
+        {
+          "id": "22f16da7-4d19-4e16-a186-a5d68c251a40",
+          "ticket": "DEC-10",
+          "status": "succeeded",
+          "started": "2026-11-24T15:13:14.794Z",
+          "finished": "2026-11-24T15:13:17.295Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 5,
+      "decision_id": "DEC-2026-0314-DB",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-11",
+      "tickets": [
+        "DEC-12:researcher#0",
+        "DEC-13:analyst#0",
+        "DEC-14:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "7ecfaf47-f699-4686-95cb-81b85c51352c",
+          "ticket": "DEC-12",
+          "status": "succeeded",
+          "started": "2026-11-24T15:17:37.004Z",
+          "finished": "2026-11-24T15:17:51.542Z"
+        },
+        {
+          "id": "d5b305f7-aff9-46af-bd25-9225b84a856f",
+          "ticket": "DEC-13",
+          "status": "succeeded",
+          "started": "2026-11-24T15:17:54.610Z",
+          "finished": "2026-11-24T15:17:59.405Z"
+        },
+        {
+          "id": "4fb87c99-3ca4-4d44-afab-5a0a83621eb0",
+          "ticket": "DEC-14",
+          "status": "succeeded",
+          "started": "2026-11-24T15:18:00.756Z",
+          "finished": "2026-11-24T15:18:03.684Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 7,
+      "decision_id": "DEC-2026-0314-DB",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-11",
+      "tickets": [
+        "DEC-17:researcher#0",
+        "DEC-20:analyst#0",
+        "DEC-21:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "bdcdc085-69dd-464c-b8f5-d175463abc47",
+          "ticket": "DEC-17",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:02.253Z",
+          "finished": "2026-11-24T22:52:15.151Z"
+        },
+        {
+          "id": "51a48ae4-4aa2-481f-b7b5-4a3616c4b86c",
+          "ticket": "DEC-20",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:18.226Z",
+          "finished": "2026-11-24T22:52:24.532Z"
+        },
+        {
+          "id": "fe32d5d0-88a1-485e-b4d7-6677581bf27d",
+          "ticket": "DEC-21",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:27.682Z",
+          "finished": "2026-11-24T22:52:29.636Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 8,
+      "decision_id": "DEC-2026-1113-DEPLOYMENT",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 1,
+      "paperclip_parent": "DEC-16",
+      "tickets": [
+        "DEC-19:researcher#0",
+        "DEC-23:analyst#0",
+        "DEC-24:critic#0",
+        "DEC-25:analyst#1",
+        "DEC-26:critic#1"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "a2594a8e-7a12-4d2b-a78a-9b9729837e78",
+          "ticket": "DEC-19",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:30.895Z",
+          "finished": "2026-11-24T22:52:40.542Z"
+        },
+        {
+          "id": "588e834a-e5ab-4056-bee8-5c2137345a4e",
+          "ticket": "DEC-23",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:43.366Z",
+          "finished": "2026-11-24T22:52:50.187Z"
+        },
+        {
+          "id": "66c2141e-9e0d-469d-a4b1-888190724fa6",
+          "ticket": "DEC-24",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:52.604Z",
+          "finished": "2026-11-24T22:52:57.177Z"
+        },
+        {
+          "id": "30930bd4-8dd0-4f1e-bb1e-fc8bef0c4ffe",
+          "ticket": "DEC-25",
+          "status": "succeeded",
+          "started": "2026-11-24T22:52:58.915Z",
+          "finished": "2026-11-24T22:53:04.595Z"
+        },
+        {
+          "id": "af96a71a-9af0-439e-af16-7c1880f1c1aa",
+          "ticket": "DEC-26",
+          "status": "succeeded",
+          "started": "2026-11-24T22:53:05.106Z",
+          "finished": "2026-11-24T22:53:07.140Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 2,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 11,
+      "decision_id": "DEC-2026-1113-MONITORING",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-30",
+      "tickets": [
+        "DEC-31:researcher#0",
+        "DEC-32:analyst#0",
+        "DEC-33:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "b72ea18a-2340-4f61-aead-398901dee93c",
+          "ticket": "DEC-31",
+          "status": "succeeded",
+          "started": "2026-11-24T22:55:02.321Z",
+          "finished": "2026-11-24T22:55:10.091Z"
+        },
+        {
+          "id": "83719dfc-b7e4-4e86-8008-66218a2de6a3",
+          "ticket": "DEC-32",
+          "status": "succeeded",
+          "started": "2026-11-24T22:55:13.157Z",
+          "finished": "2026-11-24T22:55:19.109Z"
+        },
+        {
+          "id": "d6a5f67d-cc49-435f-a53d-eb4ecce207db",
+          "ticket": "DEC-33",
+          "status": "succeeded",
+          "started": "2026-11-24T22:55:19.282Z",
+          "finished": "2026-11-24T22:55:20.981Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 12,
+      "decision_id": "DEC-2026-1113-DEPLOYMENT",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-16",
+      "tickets": [
+        "DEC-34:researcher#0",
+        "DEC-35:analyst#0",
+        "DEC-36:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "6e778fd4-3dfe-4db9-8fe2-0ed7a5a91c07",
+          "ticket": "DEC-34",
+          "status": "succeeded",
+          "started": "2026-11-24T23:07:12.232Z",
+          "finished": "2026-11-24T23:07:27.323Z"
+        },
+        {
+          "id": "4bd5e0c8-a3ad-4ae5-9f4e-91ca23924f9d",
+          "ticket": "DEC-35",
+          "status": "succeeded",
+          "started": "2026-11-24T23:07:29.883Z",
+          "finished": "2026-11-24T23:07:38.327Z"
+        },
+        {
+          "id": "fcc325ea-de51-4757-baa6-6c8180063f2d",
+          "ticket": "DEC-36",
+          "status": "succeeded",
+          "started": "2026-11-24T23:07:39.216Z",
+          "finished": "2026-11-24T23:07:41.813Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 13,
+      "decision_id": "DEC-2026-0321-CACHE",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-37",
+      "tickets": [
+        "DEC-38:researcher#0",
+        "DEC-39:analyst#0",
+        "DEC-40:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "5f1824d5-843b-4049-bac1-8581bb25d42f",
+          "ticket": "DEC-38",
+          "status": "succeeded",
+          "started": "2026-12-01T15:54:38.292Z",
+          "finished": "2026-12-01T15:54:51.329Z"
+        },
+        {
+          "id": "2cb2eb7d-0e15-42dd-b21d-b03e281fdeaa",
+          "ticket": "DEC-39",
+          "status": "succeeded",
+          "started": "2026-12-01T15:54:54.368Z",
+          "finished": "2026-12-01T15:54:59.658Z"
+        },
+        {
+          "id": "2626647d-91a5-4829-8b42-4d6f2c25c62d",
+          "ticket": "DEC-40",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:00.563Z",
+          "finished": "2026-12-01T15:55:03.091Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 14,
+      "decision_id": "DEC-ADR-001-STORAGE",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-41",
+      "tickets": [
+        "DEC-42:researcher#0",
+        "DEC-43:analyst#0",
+        "DEC-44:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "1aaa9e33-bbad-47b8-b2a1-44057f90b528",
+          "ticket": "DEC-42",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:07.885Z",
+          "finished": "2026-12-01T15:55:20.892Z"
+        },
+        {
+          "id": "7e4d6212-6bf5-49e5-98df-c88478d8b437",
+          "ticket": "DEC-43",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:22.234Z",
+          "finished": "2026-12-01T15:55:28.367Z"
+        },
+        {
+          "id": "843eec17-5617-477b-87ac-570a8524c39c",
+          "ticket": "DEC-44",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:28.463Z",
+          "finished": "2026-12-01T15:55:30.248Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 15,
+      "decision_id": "DEC-2026-0314-DB",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-45",
+      "tickets": [
+        "DEC-46:researcher#0",
+        "DEC-47:analyst#0",
+        "DEC-48:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "21496461-36f9-45d3-83bc-e5c5781b364e",
+          "ticket": "DEC-46",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:33.040Z",
+          "finished": "2026-12-01T15:55:43.906Z"
+        },
+        {
+          "id": "6116b975-35e0-490f-8c30-2cef2079fc7e",
+          "ticket": "DEC-47",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:46.963Z",
+          "finished": "2026-12-01T15:55:53.056Z"
+        },
+        {
+          "id": "621c72db-cb99-491f-9558-e3748d0ce7b2",
+          "ticket": "DEC-48",
+          "status": "succeeded",
+          "started": "2026-12-01T15:55:56.247Z",
+          "finished": "2026-12-01T15:55:58.080Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 16,
+      "decision_id": "DEC-2026-1029-EMAIL",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-49",
+      "tickets": [
+        "DEC-50:researcher#0",
+        "DEC-51:analyst#0",
+        "DEC-52:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "71cf2e8c-a2d2-42cd-aad7-c7d0e40df3be",
+          "ticket": "DEC-50",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:03.249Z",
+          "finished": "2026-12-01T15:56:13.945Z"
+        },
+        {
+          "id": "b07d89f6-ada1-41db-af40-2808329c4f8b",
+          "ticket": "DEC-51",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:14.712Z",
+          "finished": "2026-12-01T15:56:19.558Z"
+        },
+        {
+          "id": "f85da07e-d183-47eb-a096-2a8bf0c2091a",
+          "ticket": "DEC-52",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:20.901Z",
+          "finished": "2026-12-01T15:56:22.795Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 17,
+      "decision_id": "DEC-2026-1113-DEPLOYMENT",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-53",
+      "tickets": [
+        "DEC-54:researcher#0",
+        "DEC-55:analyst#0",
+        "DEC-56:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "3d1f7c34-2d1e-469d-8cf7-819387d086d4",
+          "ticket": "DEC-54",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:28.466Z",
+          "finished": "2026-12-01T15:56:43.015Z"
+        },
+        {
+          "id": "1b751e7c-aca8-40b8-834c-106c4061c44d",
+          "ticket": "DEC-55",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:45.494Z",
+          "finished": "2026-12-01T15:56:51.044Z"
+        },
+        {
+          "id": "b9aa7bee-4b62-4185-9b7b-f1ca58443b89",
+          "ticket": "DEC-56",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:51.711Z",
+          "finished": "2026-12-01T15:56:53.770Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 18,
+      "decision_id": "DEC-2026-1113-MONITORING",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 1,
+      "paperclip_parent": "DEC-57",
+      "tickets": [
+        "DEC-58:researcher#0",
+        "DEC-59:analyst#0",
+        "DEC-60:critic#0",
+        "DEC-61:analyst#1",
+        "DEC-62:critic#1"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "500c616f-a8f3-4318-8711-4b5c54055340",
+          "ticket": "DEC-58",
+          "status": "succeeded",
+          "started": "2026-12-01T15:56:58.814Z",
+          "finished": "2026-12-01T15:57:12.374Z"
+        },
+        {
+          "id": "ea35ce5d-613d-4ae8-9b91-01081d199d63",
+          "ticket": "DEC-59",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:13.371Z",
+          "finished": "2026-12-01T15:57:18.146Z"
+        },
+        {
+          "id": "5c54c3bb-01cf-4d56-beef-480e93a5bd87",
+          "ticket": "DEC-60",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:19.495Z",
+          "finished": "2026-12-01T15:57:23.453Z"
+        },
+        {
+          "id": "d01465bd-c939-4a2c-b522-729edac699ff",
+          "ticket": "DEC-61",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:25.678Z",
+          "finished": "2026-12-01T15:57:30.136Z"
+        },
+        {
+          "id": "a6bd4878-edcd-4f21-8fb4-81a74a3ab5c9",
+          "ticket": "DEC-62",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:31.837Z",
+          "finished": "2026-12-01T15:57:33.675Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 2,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 19,
+      "decision_id": "DEC-2026-0328-AUTH",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-63",
+      "tickets": [
+        "DEC-64:researcher#0",
+        "DEC-65:analyst#0",
+        "DEC-66:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "a04bc9f7-1781-4bb9-9914-a8d996a57616",
+          "ticket": "DEC-64",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:38.952Z",
+          "finished": "2026-12-01T15:57:53.079Z"
+        },
+        {
+          "id": "bd9fc89a-19b7-4282-8898-8b5c3f1fcc3f",
+          "ticket": "DEC-65",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:53.503Z",
+          "finished": "2026-12-01T15:57:58.911Z"
+        },
+        {
+          "id": "f64b7a34-d0f9-41c0-bdda-68235ae350e2",
+          "ticket": "DEC-66",
+          "status": "succeeded",
+          "started": "2026-12-01T15:57:59.676Z",
+          "finished": "2026-12-01T15:58:01.402Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    },
+    {
+      "deep_review_run": 20,
+      "decision_id": "DEC-2026-1106-SEARCH",
+      "status": "COMPLETED",
+      "final_verdict": "PASS",
+      "revision_count": 0,
+      "paperclip_parent": "DEC-67",
+      "tickets": [
+        "DEC-68:researcher#0",
+        "DEC-69:analyst#0",
+        "DEC-70:critic#0"
+      ],
+      "heartbeat_runs": [
+        {
+          "id": "316b698a-95d4-41fc-b44c-0a26a40439a8",
+          "ticket": "DEC-68",
+          "status": "succeeded",
+          "started": "2026-12-01T15:58:04.102Z",
+          "finished": "2026-12-01T15:58:14.079Z"
+        },
+        {
+          "id": "e6b2cbb7-3988-4010-ab7c-3ecb0f58b008",
+          "ticket": "DEC-69",
+          "status": "succeeded",
+          "started": "2026-12-01T15:58:15.159Z",
+          "finished": "2026-12-01T15:58:20.138Z"
+        },
+        {
+          "id": "0eb8631f-fb4a-4299-b73d-07c822ac958a",
+          "ticket": "DEC-70",
+          "status": "succeeded",
+          "started": "2026-12-01T15:58:21.324Z",
+          "finished": "2026-12-01T15:58:22.914Z"
+        }
+      ],
+      "order_ok": true,
+      "analyst_stages": 1,
+      "revision_cap_ok": true
+    }
+  ],
+  "agents": [
+    {
+      "name": "Review Critic",
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      },
+      "budget_monthly_cents": 150,
+      "spent_monthly_cents": 9
+    },
+    {
+      "name": "Evidence Researcher",
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      },
+      "budget_monthly_cents": 100,
+      "spent_monthly_cents": 8
+    },
+    {
+      "name": "Decision Analyst",
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      },
+      "budget_monthly_cents": 150,
+      "spent_monthly_cents": 9
+    }
+  ],
+  "budget_policies": [
+    {
+      "scopeType": "agent",
+      "amount": 150,
+      "hardStopEnabled": true,
+      "warnPercent": 80,
+      "observedAmount": 9,
+      "status": "ok"
+    },
+    {
+      "scopeType": "agent",
+      "amount": 150,
+      "hardStopEnabled": true,
+      "warnPercent": 80,
+      "observedAmount": 9,
+      "status": "ok"
+    },
+    {
+      "scopeType": "agent",
+      "amount": 100,
+      "hardStopEnabled": true,
+      "warnPercent": 80,
+      "observedAmount": 8,
+      "status": "ok"
+    },
+    {
+      "scopeType": "company",
+      "amount": 500,
+      "hardStopEnabled": true,
+      "warnPercent": 80,
+      "observedAmount": 26,
+      "status": "ok"
+    }
+  ],
+  "budget_active_incidents": 0,
+  "agent_runs_total": 53,
+  "agent_run_overlaps": []
+}

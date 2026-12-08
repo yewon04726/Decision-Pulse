@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "auto",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,340"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1340
+			},
+			"text": " 일단은 얘기가 있었는데",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.913518,
+					"t_dtw": -1
+				},
+				{
+					"text": " 일단",
+					"timestamps": {
+						"from": "00:00:00,020",
+						"to": "00:00:00,260"
+					},
+					"offsets": {
+						"from": 20,
+						"to": 260
+					},
+					"id": 17304,
+					"p": 0.463179,
+					"t_dtw": -1
+				},
+				{
+					"text": "은",
+					"timestamps": {
+						"from": "00:00:00,260",
+						"to": "00:00:00,380"
+					},
+					"offsets": {
+						"from": 260,
+						"to": 380
+					},
+					"id": 2124,
+					"p": 0.453822,
+					"t_dtw": -1
+				},
+				{
+					"text": " 얘",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,520"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 520
+					},
+					"id": 11098,
+					"p": 0.769372,
+					"t_dtw": -1
+				},
+				{
+					"text": "기가",
+					"timestamps": {
+						"from": "00:00:00,520",
+						"to": "00:00:00,680"
+					},
+					"offsets": {
+						"from": 520,
+						"to": 680
+					},
+					"id": 16056,
+					"p": 0.996065,
+					"t_dtw": -1
+				},
+				{
+					"text": " 있었",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:01,040"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 1040
+					},
+					"id": 15972,
+					"p": 0.985642,
+					"t_dtw": -1
+				},
+				{
+					"text": "는데",
+					"timestamps": {
+						"from": "00:00:01,040",
+						"to": "00:00:01,330"
+					},
+					"offsets": {
+						"from": 1040,
+						"to": 1330
+					},
+					"id": 4189,
+					"p": 0.987705,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_67]",
+					"timestamps": {
+						"from": "00:00:01,340",
+						"to": "00:00:01,340"
+					},
+					"offsets": {
+						"from": 1340,
+						"to": 1340
+					},
+					"id": 50432,
+					"p": 0.8043,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

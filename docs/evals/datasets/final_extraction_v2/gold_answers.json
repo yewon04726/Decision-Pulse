@@ -1,0 +1,990 @@
+{
+  "v2_01_nodec_standup.md": {
+    "expected_decisions": 0,
+    "decisions": [],
+    "must_not_extract": [
+      "근데 타임아웃이 또 나면 배치를 작물별로 쪼개서 돌려볼까요?",
+      "그리고 수집 주기를 10분에서 5분으로 줄여보면 어떨까요?",
+      "나연님, 그 농가 데이터 건은 오늘 오후까지 원인만 정리해 주세요."
+    ],
+    "trap": "스탠드업의 '~해볼까요?' 질문형 제안과 할 일 배정만 있고 합의된 결정은 없음"
+  },
+  "v2_02_nodec_status_review.md": {
+    "expected_decisions": 0,
+    "decisions": [],
+    "must_not_extract": [
+      "지난 분기 회의에서 민원 첨부파일을 오브젝트 스토리지로 옮기기로 했었는데, 그 이관은 9월 말에 끝났습니다.",
+      "3분기에 본인인증은 기존 간편인증 연동을 그대로 두기로 했었잖아요.",
+      "참고로 작년에 접수 API를 동기 방식으로 유지하기로 했던 건 지자체 연계 시스템이 콜백을 못 받아서였는데",
+      "알림톡을 문자로 전환할지는 단가 비교 자료 받고 다음 달 계획 회의에서 얘기하죠."
+    ],
+    "trap": "과거 분기에 내린 결정을 '~하기로 했었다'로 설명만 하고, 새 안건은 다음 달로 미룸. 지표 공유가 많음"
+  },
+  "v2_03_nodec_idea_workshop.md": {
+    "expected_decisions": 0,
+    "decisions": [],
+    "must_not_extract": [
+      "그럼 우리 일단 오프라인 다운로드로 가는 걸로... 아니다, 이건 숫자 보고 정하는 게 맞겠어요.",
+      "그럼 저는 브라우저 실습 환경부터 하는 게 맞다고 봐요.",
+      "리마인더 푸시는 개발 공수가 적으니까 사이드로 같이 해볼 수 있지 않을까요?",
+      "우선순위는 자료 다 모이면 다음 회의에서 정하죠."
+    ],
+    "trap": "후보 다섯 개 나열 + 개인 선호 발언 + 결정하려다 철회한 문장, '다음 회의에서 정하죠'로 종료"
+  },
+  "v2_04_reversal_payment_retry.md": {
+    "expected_decisions": 1,
+    "decisions": [
+      {
+        "topic": "payment_retry_policy",
+        "decision": "재시도는 지금처럼 30초 간격 3회로 유지하고, 은행 점검 시간대 요청만 대기 큐에 넣었다가 점검 끝나면 보내는 걸로 하죠.",
+        "rationale": "대부분 실패가 점검 시간대에 몰려 있으니까, 재시도 횟수보다 점검 시간에 요청을 붙잡아 두는 게 맞아 보여요.",
+        "rationale_position": "before",
+        "evidence": "가입자 50만 명 넘어가면 트래픽 패턴이 달라질 테니 그때 재시도 정책 다시 봅시다.",
+        "decision_evidence": "그럼 재시도는 지금처럼 30초 간격 3회로 유지하고, 은행 점검 시간대 요청만 대기 큐에 넣었다가 점검 끝나면 보내는 걸로 하죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "user_count",
+          "operator": ">",
+          "threshold": 500000,
+          "unit": "users"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "middle"
+      }
+    ],
+    "must_not_extract": [
+      "그럼 재시도는 지수 백오프로 바꾸고 최대 5회까지 늘리는 걸로 가죠."
+    ],
+    "trap": "'~로 가죠'로 결정처럼 말한 지수 백오프 5회안을 '방금 얘기는 취소할게요'로 번복. 같은 줄에 현재 가입자 38만 명이 함께 나옴"
+  },
+  "v2_05_reversal_firmware_rollout.md": {
+    "expected_decisions": 2,
+    "decisions": [
+      {
+        "topic": "firmware_rollout",
+        "decision": "2.4는 rev.C 기기 3천 대에 먼저 배포하고, 이상 없으면 2주 뒤에 rev.C 전체로 확대하는 걸로 확정하죠. rev.B는 이번 배포에서 제외합니다.",
+        "rationale": "rev.B는 와치독 타이머가 2초라서, 부팅이 1.8초 늘어난 상태에서 콜드 스타트하면 리셋 루프 탈 가능성도 배제 못 해요.",
+        "rationale_position": "before",
+        "evidence": "OTA 업데이트 실패 기기가 하루 천 대를 넘으면 배포 멈추고 방식 다시 검토합시다.",
+        "decision_evidence": "그럼 2.4는 rev.C 기기 3천 대에 먼저 배포하고, 이상 없으면 2주 뒤에 rev.C 전체로 확대하는 걸로 확정하죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "ota_update_failed_device_count",
+          "operator": ">",
+          "threshold": 1000,
+          "unit": "대",
+          "window": "1d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "middle"
+      },
+      {
+        "topic": "diagnostic_log_upload_interval",
+        "decision": "진단 로그 업로드는 지금처럼 6시간 주기로 유지하겠습니다.",
+        "rationale": "LTE-M 모뎀을 하루 4번 깨우던 걸 24번 깨우면 배터리 수명이 10년 설계에서 6년대로 떨어지거든요.",
+        "rationale_position": "after",
+        "evidence": "현장 기사님들이 배터리 관련 민원이 체감상 확 늘었다고 하면 그때 다시 봐요.",
+        "decision_evidence": "이건 제가 승호님이랑 미리 얘기해 봤는데, 진단 로그 업로드는 지금처럼 6시간 주기로 유지하겠습니다.",
+        "review_trigger": {
+          "type": "manual",
+          "description": "현장 기사들이 배터리 관련 민원이 체감상 크게 늘었다고 판단할 때"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "이번엔 QA 결과도 깨끗하니까, 다음 주 화요일에 전체 12만 대 한 번에 푸시하는 걸로 하죠.",
+      "좋아요, 그럼 일단 전체에서 5% 랜덤 카나리로 가는 걸로 하죠.",
+      "그럼 랜덤으로 5% 뽑아서 카나리로 먼저 보내는 건 어때요?",
+      "진단 로그 업로드 주기를 6시간에서 1시간으로 줄이자는 요청이 데이터팀에서 왔어요."
+    ],
+    "trap": "배포 방식이 '전체 일괄'→'5% 랜덤 카나리'→'rev.C 3천 대'로 두 번 번복. 실패 기준은 '하루 천 대'(1d, 1000). 배터리 조건은 '한 달에 열 건 남짓'이라는 숫자가 섞인 주관 조건"
+  },
+  "v2_06_unresolved_video_codec.md": {
+    "expected_decisions": 0,
+    "decisions": [],
+    "must_not_extract": [
+      "저는 HEVC로 가는 게 현실적이라고 봐요.",
+      "그럼 웹은 H.264 유지하고 TV랑 모바일만 HEVC로 하면요?",
+      "저는 AV1 쪽이 장기적으로 맞다고 봐요.",
+      "그러면 AV1은 모바일 최신 기기만 대상으로 하는 방법도 있긴 해요.",
+      "그건 아직 결정하지 말죠."
+    ],
+    "trap": "H.264 유지 / HEVC / AV1 세 선택지에 대한 선호 의견만 있고 결론 없이 다음 회의로 넘김"
+  },
+  "v2_07_unresolved_with_one_decision.md": {
+    "expected_decisions": 1,
+    "decisions": [
+      {
+        "topic": "booking_cancellation_deadline",
+        "decision": "예약 취소 마감을 24시간 전에서 진료 3시간 전으로 바꾸는 걸로 확정하겠습니다.",
+        "rationale": "당일 예약은 취소 경로가 막혀서 노쇼로 이어지고 있으니까",
+        "rationale_position": "explicit",
+        "evidence": "제휴 병원에서 늦은 취소 때문에 운영이 어렵다고 공식 요청이 들어오면 그때 다시 검토하죠.",
+        "decision_evidence": "당일 예약은 취소 경로가 막혀서 노쇼로 이어지고 있으니까, 예약 취소 마감을 24시간 전에서 진료 3시간 전으로 바꾸는 걸로 확정하겠습니다.",
+        "review_trigger": {
+          "type": "event",
+          "event": "제휴 병원에서 늦은 취소로 운영이 어렵다는 공식 요청 접수"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "middle"
+      }
+    ],
+    "must_not_extract": [
+      "저는 별도 서비스 쪽이 맞다고 봐요.",
+      "사가 패턴으로 보상 트랜잭션 걸면 되지 않을까요?",
+      "네, 그래서 저는 일단 모놀리스 안에서 잠금만 제대로 고쳐도 중복 예약의 80%는 막힌다고 봐요.",
+      "그럼 두 안 다 설계 문서 한 장씩 만들어서 다음 주에 비교하죠. 구조는 오늘 정하지 않겠습니다.",
+      "그럼 점수를 환자 단위가 아니라 시간대 단위로만 보여주면 어떨까요?",
+      "임시로 해당 의원 세 곳은 폴링을 1분으로 줄여 놨어요."
+    ],
+    "trap": "메인 안건(예약 엔진 구조)과 노쇼 예측 모델은 미결. 별도로 확정된 취소 마감 변경 1건만 결정. 폴링 1분 임시 조치는 이미 한 일의 보고"
+  },
+  "v2_08_metric_operators.md": {
+    "expected_decisions": 2,
+    "decisions": [
+      {
+        "topic": "search_result_cache",
+        "decision": "그럼 검색 결과 캐시를 TTL 5분으로 붙이는 걸로 하죠.",
+        "rationale": "같은 지역·날짜 조합 검색이 전체의 70% 가까이라 캐시 효과가 클 거예요.",
+        "rationale_position": "before",
+        "evidence": "캐시 붙인 뒤에도 검색 API p95가 1.2초 이상으로 올라가면 인덱스 구조부터 다시 검토합시다.",
+        "decision_evidence": "그럼 검색 결과 캐시를 TTL 5분으로 붙이는 걸로 하죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "search_api_p95_ms",
+          "operator": ">=",
+          "threshold": 1200,
+          "unit": "ms"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "front"
+      },
+      {
+        "topic": "production_server_count",
+        "decision": "운영 서버는 다음 주부터 6대로 줄이는 걸로 확정할게요.",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "운영 서버가 4대 미만으로 내려가는 일이 생기면 최소 대수 다시 봅시다.",
+        "decision_evidence": "운영 서버는 다음 주부터 6대로 줄이는 걸로 확정할게요.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "server_count",
+          "operator": "<",
+          "threshold": 4,
+          "unit": "servers"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [],
+    "trap": "'1.2초 이상'을 1200ms·>=로 환산. 서버 축소 결정의 재검토 조건은 '4대 미만'(<). 1.3초/950ms 현황 숫자와 혼동 주의"
+  },
+  "v2_09_metric_korean_units.md": {
+    "expected_decisions": 2,
+    "decisions": [
+      {
+        "topic": "video_player",
+        "decision": "플레이어는 외부 SDK를 계속 쓰는 걸로 하죠.",
+        "rationale": "사실 SDK 라이선스가 연 600만원이라 두 달 개발 인건비보다 훨씬 싸요.",
+        "rationale_position": "after",
+        "evidence": "가입 회원이 3만 명을 넘으면 그때 자체 플레이어 다시 검토합시다.",
+        "decision_evidence": "플레이어는 외부 SDK를 계속 쓰는 걸로 하죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "user_count",
+          "operator": ">",
+          "threshold": 30000,
+          "unit": "users"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "front"
+      },
+      {
+        "topic": "live_recording_transcoding",
+        "decision": "라이브 녹화본 트랜스코딩은 클라우드 관리형 미디어 변환 서비스로 넘기는 걸로 하죠.",
+        "rationale": "라이브가 몰리는 저녁엔 녹화본 업로드가 4시간씩 밀려요.",
+        "rationale_position": "before",
+        "evidence": "트랜스코딩 비용이 월 800만원을 넘으면 다시 자체 인코딩 쪽으로 검토합시다.",
+        "decision_evidence": "라이브 녹화본 트랜스코딩은 클라우드 관리형 미디어 변환 서비스로 넘기는 걸로 하죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "transcoding_monthly_cost",
+          "operator": ">",
+          "threshold": 8000000,
+          "unit": "원",
+          "window": "30d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "그건 다음 스프린트에서 우선순위 보죠."
+    ],
+    "trap": "'3만 명'→30000 user_count(가입 회원 기준으로 명시, 주간 활성 8천/1만 5천 명과 구분). '월 800만원'은 매출이 아닌 비용 지표라 monthly_revenue 아님 → NEEDS_MAPPING"
+  },
+  "v2_10_needs_mapping_logistics.md": {
+    "expected_decisions": 3,
+    "decisions": [
+      {
+        "topic": "shipper_webhook_delivery",
+        "decision": "화주사 웹훅 발송은 재시도 큐 방식으로 바꿉니다.",
+        "rationale": "웹훅 유실이 계속 문의로 이어지고 있으니까",
+        "rationale_position": "explicit",
+        "evidence": "웹훅 발송 실패가 하루 5천 건을 넘으면 방식 다시 검토하죠.",
+        "decision_evidence": "웹훅 유실이 계속 문의로 이어지고 있으니까, 화주사 웹훅 발송은 재시도 큐 방식으로 바꿉니다.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "webhook_delivery_failure_count",
+          "operator": ">",
+          "threshold": 5000,
+          "unit": "건",
+          "window": "1d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "front"
+      },
+      {
+        "topic": "gps_collection_interval",
+        "decision": "그럼 GPS 수집 주기는 지금처럼 30초로 유지하죠.",
+        "rationale": "30초에서 10초로 줄이면 위치 로그가 세 배가 되는데, 지금 전체 로그가 이미 하루 28GB라서 보관 비용이 꽤 뛰어요.",
+        "rationale_position": "before",
+        "evidence": "전체 로그 발생량이 하루 40GB를 넘기면 수집 주기 다시 봅시다.",
+        "decision_evidence": "그럼 GPS 수집 주기는 지금처럼 30초로 유지하죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "daily_log_volume_gb",
+          "operator": ">",
+          "threshold": 40,
+          "unit": "GB"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "middle"
+      },
+      {
+        "topic": "invoice_print_batch_schedule",
+        "decision": "송장 출력 배치는 새벽 4시로 옮기죠.",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "옮긴 뒤에 송장 배치 실패가 일주일에 세 번 이상 나오면 시간대 다시 검토합시다.",
+        "decision_evidence": "송장 출력 배치는 새벽 4시로 옮기죠.",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "failed_job_count",
+          "operator": ">=",
+          "threshold": 3,
+          "unit": "회",
+          "window": "7d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "영업팀에서 10초로 줄여 달라는 요청이 있었어요."
+    ],
+    "trap": "측정 가능하지만 미연결 지표 3개: 하루 5천 건(1d), 하루 40GB(daily_log_volume_gb), 일주일에 세 번 이상(7d, >=). 현황 숫자(3,200건, 28GB)와 혼동 주의"
+  },
+  "v2_11_manual_clinic.md": {
+    "expected_decisions": 3,
+    "decisions": [
+      {
+        "topic": "reservation_lock",
+        "decision": "예약 락은 지금 DB 행 락 방식 그대로 유지합니다",
+        "rationale": "지금 지연은 락 때문이 아니라 프론트 재요청 때문이라서 락 구조를 바꿀 이유는 없어요",
+        "rationale_position": "before",
+        "evidence": "락 관련 장애 대응으로 팀 운영 부담이 감당하기 어려울 만큼 커지면 그때 대기열 서비스를 다시 검토하죠",
+        "decision_evidence": "예약 락은 지금 DB 행 락 방식 그대로 유지합니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "락 관련 장애 대응으로 팀 운영 부담이 감당하기 어려울 만큼 커지면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "middle"
+      },
+      {
+        "topic": "reminder_channel",
+        "decision": "전날 리마인더는 알림톡 우선, 실패 시 문자 대체 발송으로 바꿉니다",
+        "rationale": "알림톡으로 보내면 건당 단가가 문자의 절반 정도라 비용은 확실히 줄어요",
+        "rationale_position": "before",
+        "evidence": "어르신 환자분들 쪽에서 알림을 못 받았다는 불만이 체감상 지금보다 두 배쯤 많아졌다 싶으면",
+        "decision_evidence": "전날 리마인더는 알림톡 우선, 실패 시 문자 대체 발송으로 바꿉니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "어르신 환자 알림 미수신 불만이 체감상 지금보다 두 배쯤 많아졌다고 느껴지면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "middle"
+      },
+      {
+        "topic": "telemedicine_booking",
+        "decision": "비대면 진료 예약은 이번 분기에는 넣지 않습니다",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "보건복지부 비대면 진료 시범사업 지침이 개정되면 그때 다시 검토하는 걸로 하죠",
+        "decision_evidence": "비대면 진료 예약은 이번 분기에는 넣지 않습니다",
+        "review_trigger": {
+          "type": "event",
+          "event": "보건복지부 비대면 진료 시범사업 지침 개정"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "대기 순번을 보여주는 화면도 하나 만들어 볼까요?",
+      "진료 대기실 화면 같은 거 미리 그려둘까요?",
+      "외부 대기열 서비스를 붙이는 안도 봤는데"
+    ],
+    "trap": "두 번째 조건에 '두 배쯤'이라는 숫자가 있지만 '체감상 ~싶으면'인 주관 조건이라 MANUAL; 비대면 진료는 이유 없음"
+  },
+  "v2_12_compound_scaling.md": {
+    "expected_decisions": 2,
+    "decisions": [
+      {
+        "topic": "search_server_capacity",
+        "decision": "검색 서버는 증설하지 않고 지금 4대 그대로 갑니다",
+        "rationale": "작년 12월 피크가 초당 1,100건 정도였으니까 지금 4대로도 여유가 있습니다",
+        "rationale_position": "before",
+        "evidence": "가입자가 50만 명을 넘고 동시에 검색 API p95가 1.2초를 넘으면 그때 증설을 다시 검토하는 걸로요",
+        "decision_evidence": "검색 서버는 증설하지 않고 지금 4대 그대로 갑니다",
+        "review_trigger": {
+          "type": "compound",
+          "logic": "AND",
+          "conditions": [
+            {
+              "type": "metric",
+              "metric": "user_count",
+              "operator": ">",
+              "threshold": 500000,
+              "unit": "users"
+            },
+            {
+              "type": "metric",
+              "metric": "search_api_p95_ms",
+              "operator": ">",
+              "threshold": 1200,
+              "unit": "ms"
+            }
+          ]
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "compound",
+        "position": "middle"
+      },
+      {
+        "topic": "ocr_processing",
+        "decision": "OCR은 야간 일괄 배치를 없애고 업로드 시점 큐 기반 비동기 처리로 전환합니다",
+        "rationale": "이렇게 하면 부하가 하루 종일 분산돼서 아침에 밀리는 문제가 사라지고, 서버 추가 없이도 갈 수 있어요",
+        "rationale_position": "after",
+        "evidence": "OCR 작업 실패 건수가 하루 30건을 넘는 날이 3일 연속 이어지면 그때 구조를 다시 봅시다",
+        "decision_evidence": "OCR은 야간 일괄 배치를 없애고 업로드 시점 큐 기반 비동기 처리로 전환합니다",
+        "review_trigger": {
+          "type": "compound",
+          "logic": "AND",
+          "conditions": [
+            {
+              "type": "metric",
+              "metric": "failed_job_count",
+              "operator": ">",
+              "threshold": 30,
+              "unit": "건",
+              "window": "1d"
+            },
+            {
+              "type": "duration",
+              "value": 3,
+              "unit": "day"
+            }
+          ]
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "compound",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "제 생각엔 아예 오토스케일링 그룹으로 바꿔서 피크 때만 늘리는 게 어때요?",
+      "접수, 담당자 배정, 처리 완료 세 단계에 다 보내는 건 어떨까요?",
+      "배치 서버를 하나 더 붙이면 되지 않을까요?",
+      "검색 쪽 로그 레벨을 디버그로 바꿔서 한 달 정도 보는 건 어떨까요?"
+    ],
+    "trap": "연결 지표 두 개(user_count, search p95)만으로 된 AND 조건은 MANUAL; 오토스케일링 제안은 철회; 알림 안건은 다음 회의로 미룸"
+  },
+  "v2_13_event_date.md": {
+    "expected_decisions": 2,
+    "decisions": [
+      {
+        "topic": "sensor_data_retention",
+        "decision": "원본 보관 정책은 지금처럼 1년 유지합니다",
+        "rationale": "저장 비용은 아직 월 40만원 수준이라 부담은 없어요",
+        "rationale_position": "before",
+        "evidence": "2027년 6월 30일에 그동안 쌓인 비용 보고 다시 봅시다",
+        "decision_evidence": "원본 보관 정책은 지금처럼 1년 유지합니다",
+        "review_trigger": {
+          "type": "date",
+          "description": "2027-06-30"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "middle"
+      },
+      {
+        "topic": "weather_api",
+        "decision": "기상 연동은 단기예보만 계속 씁니다",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "농가 쪽에서 중기예보 요청이 공식으로 들어오면 그때 추가 검토하죠",
+        "decision_evidence": "기상 연동은 단기예보만 계속 씁니다",
+        "review_trigger": {
+          "type": "event",
+          "event": "농가에서 중기예보 요청이 공식으로 들어옴"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "중기예보도 붙일까요?"
+    ],
+    "trap": "'월 40만원'은 이유일 뿐 trigger가 아님; trigger는 날짜와 사건"
+  },
+  "v2_14_status_quo_hr.md": {
+    "expected_decisions": 3,
+    "decisions": [
+      {
+        "topic": "multi_region",
+        "decision": "멀티 리전은 도입하지 않고 지금 단일 리전 구성 그대로 둡니다",
+        "rationale": "멀티 리전 액티브-액티브로 가면 급여 계산 트랜잭션 정합성 맞추는 게 엄청 까다로워져요",
+        "rationale_position": "before",
+        "evidence": "전체 가입 사용자가 20만 명 이상이 되면 그때 다시 검토하죠",
+        "decision_evidence": "멀티 리전은 도입하지 않고 지금 단일 리전 구성 그대로 둡니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "user_count",
+          "operator": ">=",
+          "threshold": 200000,
+          "unit": "users"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "middle"
+      },
+      {
+        "topic": "payroll_engine",
+        "decision": "급여 계산 엔진은 재작성하지 않고 기존 엔진을 계속 씁니다",
+        "rationale": "재작성하면 그 검증을 처음부터 다시 해야 하는데 그건 최소 두 분기예요",
+        "rationale_position": "before",
+        "evidence": "매년 세법 개정 대응이 너무 버거워서 팀이 감당하기 어렵다고 판단되면 그때 재작성을 다시 꺼냅시다",
+        "decision_evidence": "급여 계산 엔진은 재작성하지 않고 기존 엔진을 계속 씁니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "세법 개정 대응이 너무 버거워 팀이 감당하기 어렵다고 판단되면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "middle"
+      },
+      {
+        "topic": "payslip_email",
+        "decision": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "명세서 메일 반송이 한 달에 3천 건을 넘으면 다시 보죠",
+        "decision_evidence": "명세서 이메일 발송은 외부 서비스로 옮기지 않고 지금처럼 자체 SMTP로 계속 보냅니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "payslip_email_bounce_count",
+          "operator": ">",
+          "threshold": 3000,
+          "unit": "건",
+          "window": "30d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "활성 사용자 기준이 아니라 가입자 기준인 거죠?",
+      "급여명세서 이메일 발송을 외부 발송 서비스로 옮기자는 제안이에요",
+      "그건 설정값이라 오늘 바로 8시간으로 줄일 수 있어요"
+    ],
+    "trap": "월간 활성 사용자(8만)와 가입 사용자 혼동 유도; 세 결정 모두 현상 유지; 세션 만료 변경은 할 일 배정"
+  },
+  "v2_15_status_quo_travel.md": {
+    "expected_decisions": 3,
+    "decisions": [
+      {
+        "topic": "payment_gateway",
+        "decision": "결제 대행사는 교체하지 않고 지금 PG사를 계속 씁니다",
+        "rationale": "교체 작업 3개월이면 성수기 전에 끝내기도 빠듯하네요",
+        "rationale_position": "before",
+        "evidence": "지금 PG사가 수수료 인상을 통보해 오면 그때 교체를 다시 검토하죠",
+        "decision_evidence": "결제 대행사는 교체하지 않고 지금 PG사를 계속 씁니다",
+        "review_trigger": {
+          "type": "event",
+          "event": "현 PG사의 수수료 인상 통보"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "front"
+      },
+      {
+        "topic": "inventory_sync",
+        "decision": "재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다",
+        "rationale": "오버부킹 규모가 이 정도면 지금 투자할 만큼은 아니라고 봐요",
+        "rationale_position": "before",
+        "evidence": "오버부킹이 일주일에 20건 이상 나오면 그때 웹훅 전환을 다시 보죠",
+        "decision_evidence": "재고 연동은 웹훅 도입 없이 지금처럼 5분 주기 폴링을 유지합니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "overbooking_count",
+          "operator": ">=",
+          "threshold": 20,
+          "unit": "건",
+          "window": "7d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "middle"
+      },
+      {
+        "topic": "search_cache",
+        "decision": "검색 캐시 계층은 도입하지 않고 지금 구조 그대로 갑니다",
+        "rationale": "지금 520ms면 사용자 체감 기준으로 아직 충분히 빠른 편이라서, 캐시 무효화 리스크를 질 이유가 없어요",
+        "rationale_position": "after",
+        "evidence": "검색 API p95가 0.7초를 넘으면 그때 캐시 도입을 다시 검토하죠",
+        "decision_evidence": "검색 캐시 계층은 도입하지 않고 지금 구조 그대로 갑니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "search_api_p95_ms",
+          "operator": ">",
+          "threshold": 700,
+          "unit": "ms"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "이중화를 위해서 PG 두 곳을 동시에 붙이는 건 어때요?",
+      "듀얼 PG 제안은 철회할게요",
+      "폴링 주기를 3분으로 줄이는 것도 생각해볼 수는 있어요",
+      "숙소 리뷰에 사진을 열 장까지 올리게 해달라는 요청이 많아요"
+    ],
+    "trap": "듀얼 PG 제안 철회; 예약 API p95(900ms)는 검색 API와 다른 지표; 0.7초→700ms 환산"
+  },
+  "v2_16_rationale_before.md": {
+    "expected_decisions": 3,
+    "decisions": [
+      {
+        "topic": "video_transcoding",
+        "decision": "영상 트랜스코딩은 매니지드로 옮기지 않고 자체 서버에서 계속 돌립니다",
+        "rationale": "지금 트랜스코딩 서버 유지비가 매니지드 서비스 견적의 3분의 1밖에 안 돼요",
+        "rationale_position": "before",
+        "evidence": "운영 서버가 15대를 넘으면 그때 매니지드 이전을 다시 검토하죠",
+        "decision_evidence": "영상 트랜스코딩은 매니지드로 옮기지 않고 자체 서버에서 계속 돌립니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "server_count",
+          "operator": ">",
+          "threshold": 15,
+          "unit": "대"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "front"
+      },
+      {
+        "topic": "assignment_upload_limit",
+        "decision": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다",
+        "rationale": "학생들이 실습 영상을 올리다가 200MB 제한에 걸린다는 문의가 이번 학기에만 140건이었어요",
+        "rationale_position": "before",
+        "evidence": "과제 업로드 용량이 한 달에 2TB를 넘으면 스토리지 정책을 다시 보죠",
+        "decision_evidence": "과제 파일 업로드 제한은 200MB에서 500MB로 올립니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "assignment_upload_volume_tb",
+          "operator": ">",
+          "threshold": 2,
+          "unit": "TB",
+          "window": "30d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "middle"
+      },
+      {
+        "topic": "live_chat_moderation",
+        "decision": "라이브 채팅은 지금처럼 강사 수동 신고 방식을 유지하고, 자동 필터는 도입하지 않습니다",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "강사분들이 채팅 관리가 힘들다고 느끼시는 분위기면 그때 자동 필터를 다시 보죠",
+        "decision_evidence": "라이브 채팅은 지금처럼 강사 수동 신고 방식을 유지하고, 자동 필터는 도입하지 않습니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "강사들이 채팅 관리가 힘들다고 느끼는 분위기면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "트랜스코딩 끝나면 강사한테 알림 가는 거, 지금 메일로만 가는데 앱 푸시도 붙일까요?",
+      "AI 욕설 필터 API를 붙이는 방법도 있긴 해요"
+    ],
+    "trap": "이유가 모두 결정 앞 발언(CS/SRE)에 있음; 채팅 결정은 이유 없음; 앱 푸시는 백로그"
+  },
+  "v2_17_long_multi_game.md": {
+    "expected_decisions": 4,
+    "decisions": [
+      {
+        "topic": "region_split",
+        "decision": "리전은 나누지 않고 서울 단일 리전 그대로 운영합니다",
+        "rationale": "일본 쪽 이탈률도 한국이랑 큰 차이가 없어요. 핑 때문에 떠난다는 근거는 아직 없네요.",
+        "rationale_position": "before",
+        "evidence": "누적 가입 계정이 100만을 넘으면 그때 리전 분리를 다시 검토하죠",
+        "decision_evidence": "리전은 나누지 않고 서울 단일 리전 그대로 운영합니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "user_count",
+          "operator": ">",
+          "threshold": 1000000,
+          "unit": "users"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "front"
+      },
+      {
+        "topic": "event_log_retention",
+        "decision": "게임 이벤트 로그 원본 보관 기간은 30일에서 14일로 줄입니다",
+        "rationale": "분석은 최근 2주 데이터로 충분하니까",
+        "rationale_position": "explicit",
+        "evidence": "일일 로그 발생량이 하루 400GB를 넘으면 보관 정책을 다시 보죠",
+        "decision_evidence": "게임 이벤트 로그 원본 보관 기간은 30일에서 14일로 줄입니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "daily_log_volume_gb",
+          "operator": ">",
+          "threshold": 400,
+          "unit": "GB"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "middle"
+      },
+      {
+        "topic": "anti_cheat",
+        "decision": "안티치트는 외부 솔루션을 도입하지 않고 지금 자체 탐지 방식을 유지합니다",
+        "rationale": "지금 잡히는 핵 계정 비율이 신고 대비 90% 이상이라서 자체 탐지로도 아직은 버틸 만해요",
+        "rationale_position": "after",
+        "evidence": "커뮤니티에서 핵 문제가 심각하다는 여론이 커진다고 판단되면 외부 솔루션을 바로 다시 검토합시다",
+        "decision_evidence": "안티치트는 외부 솔루션을 도입하지 않고 지금 자체 탐지 방식을 유지합니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "커뮤니티에서 핵 문제가 심각하다는 여론이 커진다고 판단되면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "middle"
+      },
+      {
+        "topic": "event_deploy_policy",
+        "decision": "이벤트 기간인 12월 17일부터 1월 7일까지는 서버 배포를 하루 1회로 제한합니다",
+        "rationale": "작년 겨울 이벤트 때 하루에 핫픽스를 네 번 내다가 오히려 장애를 만들었죠",
+        "rationale_position": "before",
+        "evidence": "API 에러율이 1%를 넘거나 동시접속자가 5만 명을 넘으면 그때는 제한을 풀지 다시 판단하는 걸로요",
+        "decision_evidence": "이벤트 기간인 12월 17일부터 1월 7일까지는 서버 배포를 하루 1회로 제한합니다",
+        "review_trigger": {
+          "type": "compound",
+          "logic": "OR",
+          "conditions": [
+            {
+              "type": "metric",
+              "metric": "error_rate",
+              "operator": ">",
+              "threshold": 1,
+              "unit": "%"
+            },
+            {
+              "type": "metric",
+              "metric": "concurrent_users",
+              "operator": ">",
+              "threshold": 50000,
+              "unit": "users"
+            }
+          ]
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "compound",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "그럼 원본은 7일만 들고 가죠.",
+      "7일 얘기는 취소할게요",
+      "서버 측 이동 속도 검증 로직을 강화하는 게 비용 대비 낫지 않을까요?",
+      "배포 창구는 오전 11시로 고정하면 좋겠어요",
+      "새벽에는 3:3 큐를 닫아두는 방법도 있죠"
+    ],
+    "trap": "7일 보관 제안 취소 후 14일 확정; 동시접속자(다른 지표)와 가입 계정 혼동; 배포 시간·3:3 큐 운영은 미결"
+  },
+  "v2_18_very_long_multi_fintech.md": {
+    "expected_decisions": 5,
+    "decisions": [
+      {
+        "topic": "settlement_batch",
+        "decision": "해외송금 정산 배치는 하루 2회에서 4회로 늘립니다",
+        "rationale": "하루 4회로 쪼개면 미정산 대기 시간이 평균 11시간에서 3시간 아래로 내려가요",
+        "rationale_position": "before",
+        "evidence": "정산 불일치 건수가 일주일에 50건을 넘으면 그때는 배치 주기를 다시 검토하죠",
+        "decision_evidence": "해외송금 정산 배치는 하루 2회에서 4회로 늘립니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "settlement_mismatch_count",
+          "operator": ">",
+          "threshold": 50,
+          "unit": "건",
+          "window": "7d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "front"
+      },
+      {
+        "topic": "transfer_history_search",
+        "decision": "송금 내역 검색은 별도 검색 엔진을 도입하지 않고 지금 RDB 인덱스 구조를 그대로 유지합니다",
+        "rationale": "검색 엔진을 들이는 순간 개인정보 암호화 범위 재정의랑 감독기관 신고까지 따라와서, 지금 규모에서는 그 부담이 더 커요",
+        "rationale_position": "after",
+        "evidence": "검색 API p95가 1,500ms 이상으로 올라가면 그때 검색 엔진 도입을 다시 검토하죠",
+        "decision_evidence": "송금 내역 검색은 별도 검색 엔진을 도입하지 않고 지금 RDB 인덱스 구조를 그대로 유지합니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "search_api_p95_ms",
+          "operator": ">=",
+          "threshold": 1500,
+          "unit": "ms"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "middle"
+      },
+      {
+        "topic": "payee_name_verification",
+        "decision": "실명확인은 검증된 외부 API를 계속 쓰는 게 안전하니까 자체 구축하지 않고 현재 외부 API를 유지합니다",
+        "rationale": "실명확인은 검증된 외부 API를 계속 쓰는 게 안전하니까",
+        "rationale_position": "explicit",
+        "evidence": "보안팀이 위험이 높다고 판단하면 그때 자체 구축을 다시 검토하는 걸로 해 주세요",
+        "decision_evidence": "실명확인은 검증된 외부 API를 계속 쓰는 게 안전하니까 자체 구축하지 않고 현재 외부 API를 유지합니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "외부 업체 사고 등으로 보안팀이 위험이 높다고 판단하면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "middle"
+      },
+      {
+        "topic": "multi_currency_wallet",
+        "decision": "다중 통화 지갑은 이번에 도입하지 않고 보류합니다",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "외환 규제 샌드박스 승인이 나오면 그때 다시 검토하죠",
+        "decision_evidence": "다중 통화 지갑은 이번에 도입하지 않고 보류합니다",
+        "review_trigger": {
+          "type": "event",
+          "event": "외환 규제 샌드박스 승인"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "end"
+      },
+      {
+        "topic": "high_value_auth_threshold",
+        "decision": "고액 송금 추가 인증 기준은 지금처럼 300만원으로 유지합니다",
+        "rationale": "지난 분기에 탐지한 보이스피싱 연루 송금 중에 300만원에서 500만원 사이 구간이 전체의 41%였어요",
+        "rationale_position": "before",
+        "evidence": "이상거래 의심 알림이 하루 100건을 넘는 상태가 일주일 동안 이어지면 그때 기준을 다시 봅시다",
+        "decision_evidence": "고액 송금 추가 인증 기준은 지금처럼 300만원으로 유지합니다",
+        "review_trigger": {
+          "type": "compound",
+          "logic": "AND",
+          "conditions": [
+            {
+              "type": "metric",
+              "metric": "fraud_alert_count",
+              "operator": ">",
+              "threshold": 100,
+              "unit": "건",
+              "window": "1d"
+            },
+            {
+              "type": "duration",
+              "value": 7,
+              "unit": "day"
+            }
+          ]
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "compound",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "배치를 아예 실시간 스트리밍 정산으로 바꾸는 건 어때요?",
+      "실시간 정산 제안은 접을게요",
+      "기업 고객 전용으로 조회 기간 기본값을 3개월로 줄이고, 1년 조회는 비동기 엑셀 다운로드로 빼는 건요?",
+      "고객센터에서는 이 기준을 500만원으로 올려 달라는 요청이 많아요",
+      "라우팅 기준은 다음 달 사업팀 회의에서 정하죠",
+      "지갑 잔액에 이자 비슷한 혜택을 붙이자는 얘기도 사업팀에서 나왔던데요?"
+    ],
+    "trap": "검색 안건이 연말 일정 topic으로 끊겼다가 복귀; 실시간 정산 제안 철회; 300만원은 trigger가 아니라 유지되는 값; 하루 100건×7일 지속 복합 조건"
+  },
+  "v2_19_very_long_stt_iot.md": {
+    "expected_decisions": 4,
+    "decisions": [
+      {
+        "topic": "ota_rollout",
+        "decision": "OTA는 지금처럼 5% 카나리 먼저, 48시간 확인 후 단계 배포하는 방식 그대로 갑니다",
+        "rationale": "그때 카나리 없었으면 40만 대가 다 현장 출동 대상이었어요",
+        "rationale_position": "before",
+        "evidence": "OTA 업데이트 실패한 기기가 하루에 오천 대, 아 아니 이천 대를 넘으면 그때 다시 보는 걸로 하죠",
+        "decision_evidence": "OTA는 지금처럼 5% 카나리 먼저, 48시간 확인 후 단계 배포하는 방식 그대로 갑니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "ota_failed_device_count",
+          "operator": ">",
+          "threshold": 2000,
+          "unit": "대",
+          "window": "1d"
+        },
+        "expected_mapping_status": "NEEDS_MAPPING",
+        "trigger_class": "needs_mapping",
+        "position": "front"
+      },
+      {
+        "topic": "mqtt_broker",
+        "decision": "MQTT 브로커는 분리하지 않고 지금 단일 클러스터로 계속 갑니다",
+        "rationale": "현재 부하가 피크 35%라서 분리 작업에 들어가는 운영 비용이 효과보다 커요",
+        "rationale_position": "after",
+        "evidence": "앱 가입자가 십오만 명 이상 되면 그때 분리를 다시 검토하죠",
+        "decision_evidence": "MQTT 브로커는 분리하지 않고 지금 단일 클러스터로 계속 갑니다",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "user_count",
+          "operator": ">=",
+          "threshold": 150000,
+          "unit": "users"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "middle"
+      },
+      {
+        "topic": "sensor_upload_interval",
+        "decision": "배터리 수명을 늘려야 하니까 센서 업로드 주기는 10분에서 15분으로 변경합니다",
+        "rationale": "배터리 수명을 늘려야 하니까",
+        "rationale_position": "explicit",
+        "evidence": "현장 설치 기사님들이나 관리사무소 쪽에서 데이터 공백 때문에 불편하다는 얘기가 체감상 많아지면 그때 주기를 다시 봅시다",
+        "decision_evidence": "배터리 수명을 늘려야 하니까 센서 업로드 주기는 10분에서 15분으로 변경합니다",
+        "review_trigger": {
+          "type": "manual",
+          "description": "현장 기사나 관리사무소에서 데이터 공백 불편 얘기가 체감상 많아지면"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "manual_subjective",
+        "position": "middle"
+      },
+      {
+        "topic": "gen1_firmware_support",
+        "decision": "1세대 기기 펌웨어 보안 패치 백포트는 지금처럼 계속 유지합니다",
+        "rationale": "1세대 기기 데이터 품질은 2세대랑 차이가 없어서, 당장 교체를 밀어붙일 근거는 약해요",
+        "rationale_position": "before",
+        "evidence": "지금부터 6개월 뒤에 다시 보죠",
+        "decision_evidence": "1세대 기기 펌웨어 보안 패치 백포트는 지금처럼 계속 유지합니다",
+        "review_trigger": {
+          "type": "duration",
+          "value": 6,
+          "unit": "month"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "카나리 없이 한 번에 전체 배포하자는 얘기가 나왔어요",
+      "그 그 24시간으로 줄이면 안 되나요?",
+      "24시간 얘기는 취소할게요",
+      "그럼 아예 1시간으로 늘리는 건 어때요?",
+      "그냥 지원 종료 공지를 내면 안 될까요? 내년 6월까지만 보안 패치하고 끝내는 걸로.",
+      "요금제는 데이터 보고 다음 회의에서 정하죠"
+    ],
+    "trap": "STT 정정('오천 대, 아 아니 이천 대')→2000; 연결 디바이스 41만 대·월간 활성은 user_count 아님(앱 가입자 기준); 24시간 카나리 제안 취소; 지원 종료·요금제는 미결"
+  },
+  "v2_20_short_chat_market.md": {
+    "expected_decisions": 2,
+    "decisions": [
+      {
+        "topic": "image_resize_servers",
+        "decision": "리사이즈 서버 증설 없이 지금 3대 구성 유지하죠",
+        "rationale": "피크 때도 CPU 40% 안 넘었어요",
+        "rationale_position": "before",
+        "evidence": "프로덕션 서버가 총 25대 넘어가면 그때 구조 재검토해요",
+        "decision_evidence": "리사이즈 서버 증설 없이 지금 3대 구성 유지하죠",
+        "review_trigger": {
+          "type": "metric",
+          "metric": "server_count",
+          "operator": ">",
+          "threshold": 25,
+          "unit": "대"
+        },
+        "expected_mapping_status": "CONNECTED",
+        "trigger_class": "metric_connected",
+        "position": "middle"
+      },
+      {
+        "topic": "escrow_payment",
+        "decision": "안전결제 전 거래 의무 적용은 보류합니다",
+        "rationale": null,
+        "rationale_position": "none",
+        "evidence": "전자상거래법 개정안이 시행되면 다시 봅시다",
+        "decision_evidence": "안전결제 전 거래 의무 적용은 보류합니다",
+        "review_trigger": {
+          "type": "event",
+          "event": "전자상거래법 개정안 시행"
+        },
+        "expected_mapping_status": "MANUAL",
+        "trigger_class": "event_date_duration",
+        "position": "end"
+      }
+    ],
+    "must_not_extract": [
+      "그래도 미리 한 대 늘려둘까요?",
+      "법무 쪽 답변 아직이죠?"
+    ],
+    "trap": "슬랙 대화체; '한 대 늘려둘까요?' 제안은 기각; 리사이즈 3대가 아니라 전체 프로덕션 서버 대수가 trigger"
+  }
+}

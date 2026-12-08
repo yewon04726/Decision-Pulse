@@ -1,0 +1,95 @@
+extraction: evidence not found in source (dropped) [MVP SQLite 유지]: 이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다.
+extraction: evidence not found in source (dropped) [MVP SQLite 유지]: 가입자 수가 1,000명을 넘으면 PostgreSQL 전환을 다시 검토한다.
+extraction: title validation failed; fell back to decision text (polarity): 'MVP SQLite 유지' → '이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다'
+extraction: review condition not linked to an extracted decision: Backend 민준: 가입자 수가 1,000명을 넘으면 PostgreSQL 전환을 다시 검토하겠습니다.
+extraction: evidence not found in source (dropped) [배포 자동화 미사용]: GitHub Actions 배포 자동화는 아직 넣지 않습니다.
+extraction: evidence not found in source (dropped) [쿠버네티스 미도입]: 운영 서버가 열 대를 넘으면 쿠버네틀리를 다시 보죠.
+extraction: review condition not linked to an extracted decision: [00:08:31] SRE 하은: 운영 서버가 열 대를 넘으면 쿠버네티스를 다시 보죠.
+extraction: evidence not found in source (dropped) [MVP SQLite 유지]: 이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다.
+extraction: evidence not found in source (dropped) [MVP SQLite 유지]: 가입자 수가 1,000명을 넘으면 PostgreSQL 전환을 다시 검토한다.
+extraction: no source evidence with glossary (dropped): 이번 MVP는 PostgreSQL로 가지 않고 SQLite를 유지한다.
+extraction: review condition not linked to an extracted decision: Backend 민준: 가입자 수가 1,000명을 넘으면 PostgreSQL 전환을 다시 검토하겠습니다.
+extraction: evidence not found in source (dropped) [GitHub Actions 배포 자동화 미도입]: GitHub Actions 배포 자동화는 아직 넣지 않습니다.
+extraction: evidence not found in source (dropped) [실시간 알림 WebSocket 미도입]: 실시간 알림은 WebSocket 도입 없이 polling을 유지합니다.
+extraction: evidence not found in source (dropped) [MVP 작업 큐 DB 테이블 기반 사용]: MVP에서는 DB 테이블 기반 작업 큐로 가요.
+extraction: review condition not linked to an extracted decision: Backend 민준: 하루 이벤트가 100만 건을 넘으면 Kafka를 다시 검토합시다.
+C0 c01_db_sqlite.md: 1 candidates 19.6s local
+C0 c02_deploy_gha.md: 1 candidates 10.3s local
+C0 c03_auth_sso.md: 1 candidates 8.5s local
+C0 c04_realtime_ws.md: 1 candidates 9.4s local
+C0 c05_monitoring_p95.md: 1 candidates 9.5s local
+C0 c06_queue_cache.md: 2 candidates 19.1s local
+C0 k01_postgres_stt.md: 1 candidates 9.8s local
+C0 k02_gha_stt.md: 1 candidates 11.4s local
+C0 k03_saml_stt.md: 1 candidates 9.4s local
+C0 k04_k8s_stt.md: 1 candidates 9.7s local
+C0 k05_kafka_stt.md: 1 candidates 13.3s local
+C0 k06_apigw_stt.md: 1 candidates 10.4s local
+C0 k07_websocket_stt.md: 1 candidates 9.4s local
+C0 n01_unrelated.md: 0 candidates 4.8s local
+C0 n02_undecided.md: 0 candidates 5.3s local
+C0 n03_idea.md: 0 candidates 6.4s local
+C0 n04_past_status.md: 0 candidates 0.9s local
+C0 n05_reversed.md: 0 candidates 5.4s local
+C1 c01_db_sqlite.md: 0 candidates 7.4s local
+C1 c02_deploy_gha.md: 1 candidates 13.1s local
+C1 c03_auth_sso.md: 1 candidates 10.7s local
+C1 c04_realtime_ws.md: 1 candidates 13.1s local
+C1 c05_monitoring_p95.md: 1 candidates 11.6s local
+C1 c06_queue_cache.md: 1 candidates 18.2s local
+C1 k01_postgres_stt.md: 1 candidates 13.6s local
+C1 k02_gha_stt.md: 1 candidates 13.1s local
+C1 k03_saml_stt.md: 1 candidates 11.2s local
+C1 k04_k8s_stt.md: 1 candidates 11.6s local
+C1 k05_kafka_stt.md: 1 candidates 16.8s local
+C1 k06_apigw_stt.md: 1 candidates 12.6s local
+C1 k07_websocket_stt.md: 1 candidates 11.6s local
+C1 n01_unrelated.md: 0 candidates 1.4s local
+C1 n02_undecided.md: 0 candidates 8.1s local
+C1 n03_idea.md: 0 candidates 9.8s local
+C1 n04_past_status.md: 0 candidates 1.4s local
+C1 n05_reversed.md: 0 candidates 8.1s local
+{
+ "C0": {
+  "tp": 14,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "terms": 20,
+  "canonical_term_recovery": 0.45,
+  "term_exact_match": 0.45,
+  "recovered": 9,
+  "exact": 9,
+  "glossary_term_hallucination": 0,
+  "glossary_induced_false_decision": 0,
+  "glossary_induced_false_rationale": 0,
+  "glossary_induced_false_trigger": 0,
+  "evidence_rewritten": 0,
+  "escalated_docs": 0,
+  "errors": 0,
+  "sum_elapsed_seconds": 172.6
+ },
+ "C1": {
+  "tp": 12,
+  "fp": 0,
+  "fn": 2,
+  "precision": 1.0,
+  "recall": 0.857,
+  "f1": 0.923,
+  "terms": 20,
+  "canonical_term_recovery": 0.3,
+  "term_exact_match": 0.3,
+  "recovered": 6,
+  "exact": 6,
+  "glossary_term_hallucination": 0,
+  "glossary_induced_false_decision": 0,
+  "glossary_induced_false_rationale": 0,
+  "glossary_induced_false_trigger": 0,
+  "evidence_rewritten": 0,
+  "escalated_docs": 0,
+  "errors": 0,
+  "sum_elapsed_seconds": 193.4
+ }
+}

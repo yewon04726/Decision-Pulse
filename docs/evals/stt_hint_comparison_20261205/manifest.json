@@ -1,0 +1,203 @@
+{
+  "status": "complete",
+  "date_kst": "2026-12-05",
+  "db_before": {
+    "logical_sha256": "e08f548145eb6811016f314507f19cb6be1dac226ec1ef0558e4e16724e0829d",
+    "schema_version": 8
+  },
+  "plan_sha256": "653fd44f91c7ae3a5c85552dd10dea06ddf3a4ba6a4c71013a797838110ffe85",
+  "script_sha256": "e2e52d2f334de2d0985d7fcb65d4bc5680a6f3006e2405ffa0c460fe039ecc37",
+  "model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+  "model_sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+  "version": "whisper.cpp version: 1.9.5",
+  "runs": [
+    {
+      "file": "personal_db",
+      "condition": "C0",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-5596injp/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/personal_db/C0",
+        "-np"
+      ],
+      "status": "complete",
+      "seconds": 7.901,
+      "returncode": 0,
+      "segments": 37,
+      "rtf": 0.0399
+    },
+    {
+      "file": "personal_db",
+      "condition": "C1",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-5596injp/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/personal_db/C1",
+        "-np",
+        "--prompt",
+        "SQLite, PostgreSQL, Redis, Elasticsearch, API, p95, MVP."
+      ],
+      "status": "complete",
+      "seconds": 8.75,
+      "returncode": 0,
+      "segments": 39,
+      "rtf": 0.0442
+    },
+    {
+      "file": "personal_ops",
+      "condition": "C0",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-mtqcmmzk/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/personal_ops/C0",
+        "-np"
+      ],
+      "status": "complete",
+      "seconds": 8.71,
+      "returncode": 0,
+      "segments": 33,
+      "rtf": 0.0386
+    },
+    {
+      "file": "personal_ops",
+      "condition": "C1",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-mtqcmmzk/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/personal_ops/C1",
+        "-np",
+        "--prompt",
+        "GitHub Actions, GitHub, CI/CD, CPU, DB, SSO, SAML, IdP, OIDC."
+      ],
+      "status": "complete",
+      "seconds": 10.151,
+      "returncode": 0,
+      "segments": 45,
+      "rtf": 0.045
+    },
+    {
+      "file": "hub_merged",
+      "condition": "C0",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-_1b4avin/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/hub_merged/C0",
+        "-np"
+      ],
+      "status": "complete",
+      "seconds": 54.873,
+      "returncode": 0,
+      "segments": 314,
+      "rtf": 0.0401
+    },
+    {
+      "file": "hub_merged",
+      "condition": "C1",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-_1b4avin/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/hub_merged/C1",
+        "-np",
+        "--prompt",
+        "SQLite, PostgreSQL, Redis, Elasticsearch, GitHub Actions, CI/CD, SSO, SAML, IdP, OIDC."
+      ],
+      "status": "complete",
+      "seconds": 56.922,
+      "returncode": 0,
+      "segments": 314,
+      "rtf": 0.0416
+    },
+    {
+      "file": "silence",
+      "condition": "C0",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-wnta6wdf/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/silence/C0",
+        "-np"
+      ],
+      "status": "complete",
+      "seconds": 0.869,
+      "returncode": 0,
+      "segments": 1,
+      "rtf": 0.0869
+    },
+    {
+      "file": "silence",
+      "condition": "C1",
+      "command": [
+        "whisper-cli",
+        "-m",
+        "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+        "-f",
+        "/var/folders/88/pzrk440x24n7dz4cq07x41tw0000gn/T/dd-stt-eval-wnta6wdf/input.wav",
+        "-l",
+        "ko",
+        "-oj",
+        "-of",
+        "/Users/yewon/Projects/decision-debt/docs/evals/stt_hint_comparison_20261205/results/silence/C1",
+        "-np",
+        "--prompt",
+        "SQLite, PostgreSQL, Redis, Elasticsearch, GitHub Actions, CI/CD, SSO, SAML, IdP, OIDC."
+      ],
+      "status": "complete",
+      "seconds": 1.453,
+      "returncode": 0,
+      "segments": 1,
+      "rtf": 0.1453
+    }
+  ],
+  "db_after": {
+    "logical_sha256": "91edb7d99813adec0640c5c8781b48d45f91569eb9e7af6eeb5e4c2ff08f95c8",
+    "schema_version": 8
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "source": "사용자 직접 청취 (2026-12-05). 실제로 들린 말(spoken form). 대본(intended term)과 다를 수 있다.",
+ "items": [
+  {
+   "clip": "clips/pg.wav",
+   "orig_time": "신수동 01:00 / 01:22",
+   "heard": "프로그레스큐엘로 옮기는걸로",
+   "intended": "PostgreSQL",
+   "stt": "프로그레스 SQL",
+   "finding": "화자가 '프로그레스큐엘'로 발음 → STT는 발화에 충실. 오디오 재인식으로는 PostgreSQL이 나올 수 없는 '발화형 차이'"
+  },
+  {
+   "clip": "clips/gha1.wav",
+   "orig_time": "신수동 2 00:12",
+   "heard": "그래서 깃허브 액션을",
+   "intended": "GitHub Actions",
+   "stt": "기터브 액션",
+   "finding": "STT 오인식 (깃허브→기터브)"
+  },
+  {
+   "clip": "clips/db.wav",
+   "orig_time": "신수동 03:03",
+   "heard": "일라스틱설치",
+   "intended": "Elasticsearch",
+   "stt": "일라스틱 서치",
+   "finding": "발화형이 '일라스틱설치'에 가까움. STT는 오히려 의도에 가깝게 적음"
+  },
+  {
+   "clip": "clips/full_ops.wav",
+   "orig_time": "신수동 2 02:48",
+   "heard": "지금 구글하고 깃허브 로그인만",
+   "intended": "GitHub",
+   "stt": "구글하고 기터브",
+   "finding": "STT 오인식 (깃허브→기터브)"
+  }
+ ]
+}

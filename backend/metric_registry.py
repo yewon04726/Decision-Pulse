@@ -24,6 +24,9 @@ class MetricDefinition:
     aliases: tuple[str, ...]  # 원문 표현 (완전 일치)
     units: tuple[str, ...] = ()  # 허용 단위 (원문 단위가 있으면 이 중 하나여야 매핑)
     unit: str | None = None  # 표시 단위
+    # 원문 지표 앞의 집계 기간 표현("하루", "일주일에", "주간")을 떼고 alias를 다시 찾을 수 있는 기간 (flow 지표만).
+    # 누적 지표(user_count, server_count)는 비워 둔다: "하루 사용자 수"(=활성)를 user_count로 연결하면 안 되기 때문
+    strippable_windows: tuple[str, ...] = ()
     resolver: str | None = None  # data source adapter 이름. None = 아직 연결된 source 없음 (NEEDS_MAPPING)
     source: str | None = None  # resolver가 읽는 위치 (표시용. 예: sqlite:users)
     examples: tuple[str, ...] = field(default_factory=tuple)
@@ -36,6 +39,7 @@ REGISTRY: tuple[MetricDefinition, ...] = (
         aliases=(
             "사용자 수", "가입자 수", "회원 수", "유저 수", "현재 사용자 수", "현재 가입자 수", "현재 회원 수", "전체 사용자 수",
             "전체 가입자 수", "누적 가입자 수", "실제 사용자 수", "사용자", "가입자", "회원", "user count", "users",
+            "가입 사용자 수", "가입 사용자", "등록 사용자 수", "가입 회원 수", "총 가입자 수", "전체 회원 수",
         ),
         units=("명", "users", "user", "people"),
         resolver="check_metric", source="sqlite:users",
@@ -46,6 +50,7 @@ REGISTRY: tuple[MetricDefinition, ...] = (
             "검색 API p95", "검색 API p95 응답시간", "검색 API p95 응답 시간", "검색 API p95 latency",
             "검색 API의 p95", "검색 API의 p95 응답시간", "검색 API의 p95 응답 시간", "검색 API의 p95 latency",
             "검색 API 응답시간 p95", "검색 API 응답 시간 p95", "검색 API의 응답시간 p95", "검색 p95", "검색 p95 응답시간",
+            "검색 API p95 지연시간", "검색 API p95 지연 시간", "검색 API의 p95 지연시간", "검색 API p95 레이턴시",
         ),
         units=("ms", "밀리초", "millisecond", "milliseconds"),
         resolver="check_metric", source="metrics_store:search_api_p95_ms",
@@ -55,6 +60,7 @@ REGISTRY: tuple[MetricDefinition, ...] = (
         aliases=(
             "서버 수", "서버 대수", "운영 서버 수", "운영 서버 대수", "프로덕션 서버 수", "프로덕션 서버 대수",
             "운영 서버", "서버", "server count", "servers",
+            "운영 API 서버 수", "API 서버 수", "운영 API 서버 대수", "API 서버 대수", "프로덕션 API 서버 수",
         ),
         units=("대", "개", "servers", "server", "units"),
         resolver="check_metric", source="metrics_store:server_count",
@@ -65,15 +71,18 @@ REGISTRY: tuple[MetricDefinition, ...] = (
         aliases=(
             "배포 횟수", "프로덕션 배포 횟수", "운영 배포 횟수", "주간 배포 횟수", "주간 운영 배포 횟수", "주간 프로덕션 배포 횟수",
             "일주일 프로덕션 배포 횟수", "릴리즈 횟수", "릴리스 횟수", "릴리즈 빈도", "릴리스 빈도", "배포 빈도", "프로덕션 배포",
-            "deployment count", "deployments",
+            "deployment count", "deployments", "프로덕션 배포 수", "운영 배포 수", "배포 수",
         ),
         units=("회", "번", "건", "times", "deployments"),
+        strippable_windows=("7d", "1d", "30d"),
         examples=("GitHub Actions workflow runs", "deploy 이력 테이블"),
     ),
     MetricDefinition(
         name="error_rate", label="API 오류율", unit="%",
-        aliases=("오류율", "에러율", "API 오류율", "API 에러율", "error rate", "5xx 비율"),
+        aliases=("오류율", "에러율", "API 오류율", "API 에러율", "error rate", "5xx 비율", "API 에러 비율", "API 오류 비율",
+                 "5xx 에러율", "5xx 오류율"),
         units=("%", "퍼센트", "percent"),
+        strippable_windows=("7d", "1d", "30d"),
         examples=("Prometheus", "APM"),
     ),
     MetricDefinition(
@@ -84,14 +93,19 @@ REGISTRY: tuple[MetricDefinition, ...] = (
     ),
     MetricDefinition(
         name="failed_job_count", label="실패한 작업 수", unit="건",
-        aliases=("실패한 작업 수", "실패 작업 수", "실패한 job 수", "job 실패 횟수", "배치 실패 횟수", "실패한 배치 수", "failed jobs"),
+        aliases=("실패한 작업 수", "실패 작업 수", "실패한 job 수", "job 실패 횟수", "배치 실패 횟수", "실패한 배치 수", "failed jobs",
+                 "실패한 배치 작업 수", "배치 작업 실패 건수", "배치 작업 실패 횟수", "작업 실패 건수", "작업 실패 횟수", "job 실패 건수",
+                 "실패한 job 건수", "배치 실패 건수"),
         units=("건", "회", "번", "개"),
+        strippable_windows=("7d", "1d", "30d"),
         examples=("job queue", "batch 로그"),
     ),
     MetricDefinition(
         name="daily_log_volume_gb", label="일일 로그 발생량", unit="GB",
-        aliases=("일일 로그 발생량", "로그 발생량", "하루 로그 양", "일일 로그량", "daily log volume"),
-        units=("GB", "기가바이트", "gigabytes"),
+        aliases=("일일 로그 발생량", "로그 발생량", "하루 로그 양", "일일 로그량", "daily log volume", "하루 로그 발생량", "하루 로그량",
+                 "일일 로그 용량", "하루 로그 용량"),
+        units=("GB", "기가바이트", "gigabytes", "기가"),
+        strippable_windows=("1d",),
         examples=("로그 수집기", "디스크 사용량"),
     ),
 )
@@ -121,15 +135,45 @@ def connected_names() -> list[str]:
     return [d.name for d in REGISTRY if d.resolver]
 
 
+# 지표 이름 앞의 집계 기간 표현 → window. 이 표현을 떼어 낸 나머지가 alias와 '완전 일치'할 때만 쓴다 (부분/유사 일치 아님)
+_WINDOW_PREFIX = re.compile(
+    r"^\s*(?:(?P<d>하루|일일|일간|매일|1일)|(?P<w>일주일|한\s*주|주간|매주|주당|1주일?)|(?P<m>한\s*달|월간|매월|1개월))"
+    r"\s*(?:에|의|간|동안|안|기준|당)?\s+"
+)
+
+
+def _strip_window(raw_metric: str) -> tuple[str, str] | None:
+    m = _WINDOW_PREFIX.match(raw_metric)
+    if not m:
+        return None
+    window = "1d" if m.group("d") else "7d" if m.group("w") else "30d"
+    return raw_metric[m.end():], window
+
+
 def canonicalize(raw_metric: str | None, unit: str | None = None, names: list[str] | None = None) -> str | None:
-    """원문 지표 표현 → canonical metric. alias 완전 일치 + 단위 호환일 때만. 후보가 하나가 아니면 None (추측하지 않음)."""
+    """원문 지표 표현 → canonical metric. alias 완전 일치 + 단위 호환일 때만. 후보가 하나가 아니면 None (추측하지 않음).
+
+    완전 일치가 없으면 결정적 정규화 한 가지만 더 시도한다: 앞의 집계 기간("하루", "일주일에", "주간")을 뗀 나머지가
+    alias와 완전 일치하고, 그 지표가 그 기간을 뗄 수 있는 flow 지표(strippable_windows)일 때만.
+    의미 유사도/부분 일치로 가장 비슷한 지표를 고르지 않는다 ("운영 부담" → server_count 같은 잘못된 연결 방지)."""
     if not raw_metric:
         return None
-    name, unit_key = norm(raw_metric), norm(unit or "")
-    keys = [
-        k for k in (names if names is not None else all_names())
-        if name in _ALIASES.get(k, set()) and (not unit_key or unit_key in _UNITS.get(k, set()))
-    ]
+    unit_key = norm(unit or "")
+    pool = names if names is not None else all_names()
+
+    def match(text: str, window: str | None) -> list[str]:
+        key = norm(text)
+        return [
+            k for k in pool
+            if key in _ALIASES.get(k, set()) and (not unit_key or unit_key in _UNITS.get(k, set()))
+            and (window is None or window in _BY_NAME[k].strippable_windows)
+        ]
+
+    keys = match(raw_metric, None)
+    if not keys:
+        stripped = _strip_window(raw_metric)
+        if stripped:
+            keys = match(*stripped)
     return keys[0] if len(keys) == 1 else None
 
 

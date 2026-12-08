@@ -66,7 +66,7 @@ export function ProjectAside({
       >
       <div key={project.id} className="animate-rise flex flex-1 flex-col gap-8">
         <div>
-          <span className="inline-flex rounded-md bg-soft px-2 py-1 text-[11px] font-semibold tracking-[0.08em]">/ {current.code}</span>
+          <span className="inline-flex rounded-md bg-soft px-2 py-1 text-[14.5px] font-semibold tracking-[0.08em]">/ {current.code}</span>
           <h2 className="mt-3 text-[30px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[32px]">{project.name}</h2>
           <p className="mt-2 text-sm text-muted">
             {[project.description || project.slug, project.metrics_connected ? "Metrics connected" : "Metrics not connected"]
@@ -85,7 +85,7 @@ export function ProjectAside({
 
         <section className="flex flex-col gap-1" aria-labelledby="review-due-heading">
           <div className="mb-2 flex items-center justify-between">
-            <h3 id="review-due-heading" className="text-[15px] font-semibold">
+            <h3 id="review-due-heading" className="text-[16.5px] font-semibold">
               Review due
             </h3>
             <span
@@ -98,7 +98,7 @@ export function ProjectAside({
             </span>
           </div>
           {current.reviewDue.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-line-strong px-4 py-5 text-center text-[13px] text-muted">
+            <p className="rounded-xl border border-dashed border-line-strong px-4 py-5 text-center text-[16.5px] text-muted">
               {counts ? "Nothing to review right now." : "—"}
             </p>
           ) : (
@@ -115,7 +115,7 @@ export function ProjectAside({
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <strong className="truncate text-sm font-semibold">{d.title}</strong>
-                      <span className="font-mono text-[11.5px] leading-snug text-muted [overflow-wrap:anywhere]">
+                      <span className="font-mono text-[15px] leading-snug text-muted [overflow-wrap:anywhere]">
                         {d.trigger}
                         {d.observed && ` · 현재 ${d.observed}`}
                       </span>
@@ -130,7 +130,7 @@ export function ProjectAside({
             <Link
               href="/decisions?status=REVIEW_DUE"
               onClick={() => setProjectCookie(project.id)}
-              className="mt-1 self-start text-[13px] text-muted underline-offset-4 hover:text-ink hover:underline"
+              className="mt-1 self-start text-[16.5px] text-muted underline-offset-4 hover:text-ink hover:underline"
             >
               +{more} more
             </Link>

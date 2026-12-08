@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1400
+			},
+			"text": " I'm going to go back to the center.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " I",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,040"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 40
+					},
+					"id": 286,
+					"p": 0.924756,
+					"t_dtw": -1
+				},
+				{
+					"text": "'m",
+					"timestamps": {
+						"from": "00:00:00,040",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 40,
+						"to": 120
+					},
+					"id": 478,
+					"p": 0.948234,
+					"t_dtw": -1
+				},
+				{
+					"text": " going",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,360"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 360
+					},
+					"id": 516,
+					"p": 0.950842,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,360",
+						"to": "00:00:00,450"
+					},
+					"offsets": {
+						"from": 360,
+						"to": 450
+					},
+					"id": 281,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " go",
+					"timestamps": {
+						"from": "00:00:00,450",
+						"to": "00:00:00,470"
+					},
+					"offsets": {
+						"from": 450,
+						"to": 470
+					},
+					"id": 352,
+					"p": 0.672801,
+					"t_dtw": -1
+				},
+				{
+					"text": " back",
+					"timestamps": {
+						"from": "00:00:00,550",
+						"to": "00:00:00,720"
+					},
+					"offsets": {
+						"from": 550,
+						"to": 720
+					},
+					"id": 646,
+					"p": 0.510454,
+					"t_dtw": -1
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,810",
+						"to": "00:00:00,810"
+					},
+					"offsets": {
+						"from": 810,
+						"to": 810
+					},
+					"id": 281,
+					"p": 0.999657,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:00,950"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 950
+					},
+					"id": 264,
+					"p": 0.999428,
+					"t_dtw": -1
+				},
+				{
+					"text": " center",
+					"timestamps": {
+						"from": "00:00:00,950",
+						"to": "00:00:01,220"
+					},
+					"offsets": {
+						"from": 950,
+						"to": 1220
+					},
+					"id": 3056,
+					"p": 0.999863,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,300",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1300,
+						"to": 1390
+					},
+					"id": 13,
+					"p": 0.993388,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_70]",
+					"timestamps": {
+						"from": "00:00:01,400",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1400,
+						"to": 1400
+					},
+					"id": 50435,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,122 @@
+{
+  "raw_sha256": "aa79698db264dabfb5a7430a771e73b4a48b102ccf11e63b4352a3d073677c30",
+  "annotations": [
+    {
+      "start": 89,
+      "end": 95,
+      "surface": "SQLite",
+      "canonical_candidate": "SQLite",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 102,
+      "end": 112,
+      "surface": "PostgreSQL",
+      "canonical_candidate": "PostgreSQL",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 203,
+      "end": 213,
+      "surface": "PostgreSQL",
+      "canonical_candidate": "PostgreSQL",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 503,
+      "end": 509,
+      "surface": "SQLite",
+      "canonical_candidate": "SQLite",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 535,
+      "end": 544,
+      "surface": "프로그레스 SQL",
+      "canonical_candidate": "PostgreSQL",
+      "reason": "registered_corrupt_alias_plus_same_document_anchor;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 786,
+      "end": 795,
+      "surface": "프로그레스 SQL",
+      "canonical_candidate": "PostgreSQL",
+      "reason": "registered_corrupt_alias_plus_same_document_anchor;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 919,
+      "end": 922,
+      "surface": "레디스",
+      "canonical_candidate": "Redis",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1006,
+      "end": 1009,
+      "surface": "레디스",
+      "canonical_candidate": "Redis",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1132,
+      "end": 1135,
+      "surface": "레디스",
+      "canonical_candidate": "Redis",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1524,
+      "end": 1527,
+      "surface": "레디스",
+      "canonical_candidate": "Redis",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1561,
+      "end": 1568,
+      "surface": "일라스틱 서치",
+      "canonical_candidate": "Elasticsearch",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1704,
+      "end": 1711,
+      "surface": "일라스틱 서치",
+      "canonical_candidate": "Elasticsearch",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1786,
+      "end": 1788,
+      "surface": "DB",
+      "canonical_candidate": "DB",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    }
+  ]
+}

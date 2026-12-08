@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ko",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,340"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3340
+			},
+			"text": " 이런 검색이 진짜 필요한지도 모르겠어서요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,340",
+				"to": "00:00:07,480"
+			},
+			"offsets": {
+				"from": 3340,
+				"to": 7480
+			},
+			"text": " 그러면 Elasticsearch는 오늘은 결정하지 말죠."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,480",
+				"to": "00:00:11,620"
+			},
+			"offsets": {
+				"from": 7480,
+				"to": 11620
+			},
+			"text": " 나중에 검색 요구사항 더 생기면 다시 이야기 하는 걸로 하고요."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,620",
+				"to": "00:00:13,540"
+			},
+			"offsets": {
+				"from": 11620,
+				"to": 13540
+			},
+			"text": " DB쪽은 이쪽이면 될 것 같습니다."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,540",
+				"to": "00:00:18,060"
+			},
+			"offsets": {
+				"from": 13540,
+				"to": 18060
+			},
+			"text": " 다음에는 API인진쪽 보면 될 것 같아요."
+		}
+	]
+}

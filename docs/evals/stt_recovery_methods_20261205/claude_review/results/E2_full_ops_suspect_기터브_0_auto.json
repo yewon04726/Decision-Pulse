@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "auto",
+		"translate": false
+	},
+	"result": {
+		"language": "ko"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,520"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1520
+			},
+			"text": " 그래서 기타브 액션을",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.968997,
+					"t_dtw": -1
+				},
+				{
+					"text": " 그래서",
+					"timestamps": {
+						"from": "00:00:00,130",
+						"to": "00:00:01,000"
+					},
+					"offsets": {
+						"from": 130,
+						"to": 1000
+					},
+					"id": 8844,
+					"p": 0.984171,
+					"t_dtw": -1
+				},
+				{
+					"text": " 기",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,050"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1050
+					},
+					"id": 7047,
+					"p": 0.305933,
+					"t_dtw": -1
+				},
+				{
+					"text": "타브",
+					"timestamps": {
+						"from": "00:00:01,050",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1050,
+						"to": 1250
+					},
+					"id": 35201,
+					"p": 0.416313,
+					"t_dtw": -1
+				},
+				{
+					"text": " 액",
+					"timestamps": {
+						"from": "00:00:01,300",
+						"to": "00:00:01,430"
+					},
+					"offsets": {
+						"from": 1300,
+						"to": 1430
+					},
+					"id": 1298,
+					"p": 0.953206,
+					"t_dtw": -1
+				},
+				{
+					"text": "션",
+					"timestamps": {
+						"from": "00:00:01,430",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1430,
+						"to": 1500
+					},
+					"id": 18952,
+					"p": 0.992487,
+					"t_dtw": -1
+				},
+				{
+					"text": "을",
+					"timestamps": {
+						"from": "00:00:01,500",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1500,
+						"to": 1500
+					},
+					"id": 1638,
+					"p": 0.353271,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_76]",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 50441,
+					"p": 0.916172,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

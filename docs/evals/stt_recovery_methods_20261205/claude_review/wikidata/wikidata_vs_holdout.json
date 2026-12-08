@@ -1,0 +1,23 @@
+{
+ "terms": 49,
+ "terms_with_hangul_name": 20,
+ "occurrences_not_already_latin": 93,
+ "matched_by_wikidata_hangul_name": 32,
+ "matched_terms": [
+  "Cloudflare",
+  "Docker",
+  "GraphQL",
+  "Kafka",
+  "Keycloak",
+  "Kubernetes",
+  "LangChain",
+  "Okta",
+  "OpenSearch",
+  "Prometheus",
+  "Redis",
+  "Slack",
+  "Terraform",
+  "Whisper"
+ ],
+ "raw_plus_wikidata_recall": "55/116"
+}

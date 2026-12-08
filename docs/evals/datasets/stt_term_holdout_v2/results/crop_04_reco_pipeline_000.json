@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,360"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2360
+			},
+			"text": " It's a \"Chu천모델회의\"",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,220"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 220
+					},
+					"id": 467,
+					"p": 0.795875,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:00,360",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 360,
+						"to": 440
+					},
+					"id": 311,
+					"p": 0.997874,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 460
+					},
+					"id": 257,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,660"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 660
+					},
+					"id": 503,
+					"p": 0.757885,
+					"t_dtw": -1
+				},
+				{
+					"text": "Ch",
+					"timestamps": {
+						"from": "00:00:00,660",
+						"to": "00:00:00,830"
+					},
+					"offsets": {
+						"from": 660,
+						"to": 830
+					},
+					"id": 6546,
+					"p": 0.981377,
+					"t_dtw": -1
+				},
+				{
+					"text": "u",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 990
+					},
+					"id": 84,
+					"p": 0.999893,
+					"t_dtw": -1
+				},
+				{
+					"text": "천모델",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:01,980"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 1980
+					},
+					"id": 4758,
+					"p": 0.999798,
+					"t_dtw": -1
+				},
+				{
+					"text": "회",
+					"timestamps": {
+						"from": "00:00:01,980",
+						"to": "00:00:02,090"
+					},
+					"offsets": {
+						"from": 1980,
+						"to": 2090
+					},
+					"id": 15048,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "의",
+					"timestamps": {
+						"from": "00:00:02,090",
+						"to": "00:00:02,200"
+					},
+					"offsets": {
+						"from": 2090,
+						"to": 2200
+					},
+					"id": 2785,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:02,200",
+						"to": "00:00:02,270"
+					},
+					"offsets": {
+						"from": 2200,
+						"to": 2270
+					},
+					"id": 1,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_118]",
+					"timestamps": {
+						"from": "00:00:02,360",
+						"to": "00:00:02,360"
+					},
+					"offsets": {
+						"from": 2360,
+						"to": 2360
+					},
+					"id": 50483,
+					"p": 0.999966,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

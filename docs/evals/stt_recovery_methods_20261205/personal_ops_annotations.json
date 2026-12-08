@@ -1,0 +1,131 @@
+{
+  "raw_sha256": "68b8512f006288fe2b788f31cc752713b6e7bfed75082097494a637a504a7339",
+  "annotations": [
+    {
+      "start": 133,
+      "end": 139,
+      "surface": "기터브 액션",
+      "canonical_candidate": null,
+      "reason": "corrupt_alias_without_canonical_anchor",
+      "approved": false,
+      "status": "unresolved"
+    },
+    {
+      "start": 252,
+      "end": 256,
+      "surface": "CICD",
+      "canonical_candidate": "CI/CD",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 577,
+      "end": 583,
+      "surface": "기터브 액션",
+      "canonical_candidate": null,
+      "reason": "corrupt_alias_without_canonical_anchor",
+      "approved": false,
+      "status": "unresolved"
+    },
+    {
+      "start": 691,
+      "end": 693,
+      "surface": "DB",
+      "canonical_candidate": "DB",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1241,
+      "end": 1243,
+      "surface": "DB",
+      "canonical_candidate": "DB",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1387,
+      "end": 1390,
+      "surface": "SSO",
+      "canonical_candidate": "SSO",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1467,
+      "end": 1470,
+      "surface": "기터브",
+      "canonical_candidate": null,
+      "reason": "corrupt_alias_without_canonical_anchor",
+      "approved": false,
+      "status": "unresolved"
+    },
+    {
+      "start": 1499,
+      "end": 1502,
+      "surface": "SSO",
+      "canonical_candidate": "SSO",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1545,
+      "end": 1549,
+      "surface": "SAML",
+      "canonical_candidate": "SAML",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1620,
+      "end": 1624,
+      "surface": "SAML",
+      "canonical_candidate": "SAML",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1631,
+      "end": 1634,
+      "surface": "IDP",
+      "canonical_candidate": "IdP",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1723,
+      "end": 1726,
+      "surface": "SSO",
+      "canonical_candidate": "SSO",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1773,
+      "end": 1777,
+      "surface": "SAML",
+      "canonical_candidate": "SAML",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    },
+    {
+      "start": 1818,
+      "end": 1822,
+      "surface": "SAML",
+      "canonical_candidate": "SAML",
+      "reason": "canonical_or_registered_normal_alias;review_required",
+      "approved": false,
+      "status": "review_required"
+    }
+  ]
+}

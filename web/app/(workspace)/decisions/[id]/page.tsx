@@ -78,14 +78,14 @@ async function DecisionDetail({ id }: { id: string }) {
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 normal-case tracking-normal">
             <span className="eyebrow">{project?.name ?? `project ${decision.project_id}`}</span>
             <TopicTag topic={decision.topic} />
-            <span className="font-mono text-[11px] font-normal text-faint">{decision.id}</span>
+            <span className="font-mono text-[14.5px] font-normal text-faint">{decision.id}</span>
           </span>
         }
         title={decision.title}
         description={
           <span className="flex flex-col gap-3">
             <ReviewStateBadge decision={decision} />
-            <span className="text-[17px] text-ink-2">{decision.decision}</span>
+            <span className="text-[19px] text-ink-2">{decision.decision}</span>
           </span>
         }
         actions={
@@ -118,6 +118,11 @@ async function DecisionDetail({ id }: { id: string }) {
         />
       )}
 
+      {decision.supersedes && (
+        <p className="mb-4 border-l-2 border-ink bg-surface px-4 py-3 text-sm text-ink-2">
+          이전 결정 <Link className="underline" href={`/decisions/${decision.supersedes}`}>{decision.supersedes}</Link>을 변경 승인한 버전입니다.
+        </p>
+      )}
       {decision.superseded_by && (
         <p className="mb-8 border-l-2 border-line-strong bg-surface px-4 py-3 text-sm text-ink-2">
           이 결정은{" "}
@@ -185,7 +190,7 @@ async function DecisionDetail({ id }: { id: string }) {
                 const src = sourceById.get(e.source_id);
                 return (
                   <li key={e.source_id + e.quote}>
-                    <blockquote className="border-l-2 border-ink pl-5 text-[17px] leading-relaxed text-ink">“{e.quote}”</blockquote>
+                    <blockquote className="border-l-2 border-ink pl-5 text-[19px] leading-relaxed text-ink">“{e.quote}”</blockquote>
                     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 pl-5 text-xs text-muted">
                       {src && <SourceTypeBadge type={src.type} />}
                       {src?.date && <span className="tabular-nums">{src.date}</span>}
@@ -267,7 +272,7 @@ async function DecisionDetail({ id }: { id: string }) {
                       <span className="block truncate font-mono text-xs text-ink group-hover:underline group-hover:underline-offset-4">
                         {s.title}
                       </span>
-                      <span className="block text-[11px] text-faint">{s.date ?? "날짜 없음"}</span>
+                      <span className="block text-[14.5px] text-faint">{s.date ?? "날짜 없음"}</span>
                     </span>
                     {s.human_authored && <HumanAuthoredTag />}
                     <SourceTypeBadge type={s.type} />
@@ -324,15 +329,15 @@ function NeedsMappingPanel({ trigger, status }: { trigger: ReviewTrigger; status
   return (
     <div className="space-y-4 rounded-xl border border-line-strong p-4">
       <MappingBadge status="NEEDS_MAPPING" />
-      <p className="font-mono text-base text-ink">{formatReviewTrigger(trigger)}</p>
+      <p className="font-mono text-lg text-ink">{formatReviewTrigger(trigger)}</p>
       <p className="text-sm text-ink-2">{status.reason}</p>
       <dl className="grid grid-cols-2 gap-3 text-xs">
         <div>
-          <dt className="eyebrow text-[10px]">Canonical metric</dt>
+          <dt className="eyebrow text-[14px]">Canonical metric</dt>
           <dd className="mt-1 font-mono text-ink-2">{status.canonical_metric ?? "미등록 지표"}</dd>
         </div>
         <div>
-          <dt className="eyebrow text-[10px]">자동 평가</dt>
+          <dt className="eyebrow text-[14px]">자동 평가</dt>
           <dd className="mt-1 text-ink-2">보류 (REVIEW_DUE 알림 없음)</dd>
         </div>
       </dl>

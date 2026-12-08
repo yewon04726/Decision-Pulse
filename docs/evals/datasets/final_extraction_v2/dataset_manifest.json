@@ -1,0 +1,485 @@
+{
+  "name": "final_extraction_v2",
+  "created": "2026-12-02",
+  "role": "FINAL TEST SET v2 — unseen holdout (개선 작업 후 작성, freeze 후 1회 실행)",
+  "normalizations_before_freeze": [
+    "v2_10_needs_mapping_logistics.md#1: removed window 1d from daily_log_volume_gb",
+    "v2_17_long_multi_game.md#1: removed window 1d from daily_log_volume_gb"
+  ],
+  "stats": {
+    "documents": 20,
+    "gold_decisions": 42,
+    "zero_decision_docs": 4,
+    "by_primary_category": {
+      "no_decision": 3,
+      "reversal": 2,
+      "unresolved": 2,
+      "metric": 2,
+      "needs_mapping": 1,
+      "manual": 1,
+      "compound": 1,
+      "event": 1,
+      "status_quo": 2,
+      "rationale": 1,
+      "multi": 2,
+      "stt_style": 1,
+      "chat": 1
+    },
+    "by_length": {
+      "short": 4,
+      "medium": 8,
+      "long": 6,
+      "very_long": 2
+    },
+    "by_trigger_class": {
+      "metric_connected": 11,
+      "needs_mapping": 11,
+      "manual_subjective": 8,
+      "event_date_duration": 8,
+      "compound": 4
+    },
+    "by_expected_mapping_status": {
+      "CONNECTED": 11,
+      "NEEDS_MAPPING": 14,
+      "MANUAL": 17
+    },
+    "compound_triggers": 4,
+    "rationale_position": {
+      "before": 22,
+      "after": 7,
+      "explicit": 5,
+      "none": 8
+    },
+    "status_quo_like_decisions (regex 유지|그대로|않|보류|계속)": 28,
+    "must_not_extract_total": 65
+  },
+  "documents": [
+    {
+      "file": "v2_01_nodec_standup.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 0,
+      "topics": [],
+      "risk_cases": [
+        "false_positive",
+        "noise"
+      ],
+      "char_count": 592
+    },
+    {
+      "file": "v2_02_nodec_status_review.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 0,
+      "topics": [],
+      "risk_cases": [
+        "false_positive",
+        "noise"
+      ],
+      "char_count": 1242
+    },
+    {
+      "file": "v2_03_nodec_idea_workshop.md",
+      "category": [
+        "no_decision"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 0,
+      "topics": [],
+      "risk_cases": [
+        "false_positive",
+        "unresolved",
+        "reversal",
+        "noise",
+        "long_context"
+      ],
+      "char_count": 3242
+    },
+    {
+      "file": "v2_04_reversal_payment_retry.md",
+      "category": [
+        "reversal",
+        "metric"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 1,
+      "topics": [
+        "payment_retry_policy"
+      ],
+      "risk_cases": [
+        "reversal",
+        "unit_conversion",
+        "rationale_before",
+        "noise"
+      ],
+      "char_count": 1310
+    },
+    {
+      "file": "v2_05_reversal_firmware_rollout.md",
+      "category": [
+        "reversal",
+        "needs_mapping",
+        "manual"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 2,
+      "topics": [
+        "firmware_rollout",
+        "diagnostic_log_upload_interval"
+      ],
+      "risk_cases": [
+        "reversal",
+        "unit_conversion",
+        "window",
+        "subjective_condition",
+        "subjective_with_number",
+        "rationale_before",
+        "rationale_after",
+        "long_context",
+        "noise"
+      ],
+      "char_count": 3119
+    },
+    {
+      "file": "v2_06_unresolved_video_codec.md",
+      "category": [
+        "unresolved",
+        "no_decision"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 0,
+      "topics": [],
+      "risk_cases": [
+        "unresolved",
+        "false_positive",
+        "noise"
+      ],
+      "char_count": 1438
+    },
+    {
+      "file": "v2_07_unresolved_with_one_decision.md",
+      "category": [
+        "unresolved",
+        "event"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 1,
+      "topics": [
+        "booking_cancellation_deadline"
+      ],
+      "risk_cases": [
+        "unresolved",
+        "event",
+        "false_positive",
+        "long_context",
+        "noise"
+      ],
+      "char_count": 3194
+    },
+    {
+      "file": "v2_08_metric_operators.md",
+      "category": [
+        "metric"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "search_result_cache",
+        "production_server_count"
+      ],
+      "risk_cases": [
+        "unit_conversion",
+        "operator_lt",
+        "rationale_before",
+        "rationale_none"
+      ],
+      "char_count": 505
+    },
+    {
+      "file": "v2_09_metric_korean_units.md",
+      "category": [
+        "metric",
+        "needs_mapping"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 2,
+      "topics": [
+        "video_player",
+        "live_recording_transcoding"
+      ],
+      "risk_cases": [
+        "unit_conversion",
+        "metric_alias",
+        "window",
+        "rationale_after",
+        "rationale_before",
+        "noise"
+      ],
+      "char_count": 1453
+    },
+    {
+      "file": "v2_10_needs_mapping_logistics.md",
+      "category": [
+        "needs_mapping"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "shipper_webhook_delivery",
+        "gps_collection_interval",
+        "invoice_print_batch_schedule"
+      ],
+      "risk_cases": [
+        "window",
+        "unit_conversion",
+        "metric_alias",
+        "rationale_none",
+        "rationale_before",
+        "noise"
+      ],
+      "char_count": 1261
+    },
+    {
+      "file": "v2_11_manual_clinic.md",
+      "category": [
+        "manual"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "reservation_lock",
+        "reminder_channel",
+        "telemedicine_booking"
+      ],
+      "risk_cases": [
+        "subjective_condition",
+        "subjective_with_number",
+        "event",
+        "rationale_before",
+        "rationale_none",
+        "noise"
+      ],
+      "char_count": 1554
+    },
+    {
+      "file": "v2_12_compound_scaling.md",
+      "category": [
+        "compound"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 2,
+      "topics": [
+        "search_server_capacity",
+        "ocr_processing"
+      ],
+      "risk_cases": [
+        "compound",
+        "window",
+        "unit_conversion",
+        "false_positive",
+        "reversal",
+        "unresolved",
+        "rationale_before",
+        "rationale_after",
+        "long_context"
+      ],
+      "char_count": 3132
+    },
+    {
+      "file": "v2_13_event_date.md",
+      "category": [
+        "event"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "sensor_data_retention",
+        "weather_api"
+      ],
+      "risk_cases": [
+        "date",
+        "event",
+        "rationale_before",
+        "rationale_none"
+      ],
+      "char_count": 473
+    },
+    {
+      "file": "v2_14_status_quo_hr.md",
+      "category": [
+        "status_quo"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "multi_region",
+        "payroll_engine",
+        "payslip_email"
+      ],
+      "risk_cases": [
+        "metric_alias",
+        "unit_conversion",
+        "subjective_condition",
+        "window",
+        "rationale_before",
+        "rationale_none",
+        "noise"
+      ],
+      "char_count": 1551
+    },
+    {
+      "file": "v2_15_status_quo_travel.md",
+      "category": [
+        "status_quo"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 3,
+      "topics": [
+        "payment_gateway",
+        "inventory_sync",
+        "search_cache"
+      ],
+      "risk_cases": [
+        "event",
+        "window",
+        "unit_conversion",
+        "metric_alias",
+        "reversal",
+        "false_positive",
+        "rationale_before",
+        "rationale_after",
+        "long_context"
+      ],
+      "char_count": 3079
+    },
+    {
+      "file": "v2_16_rationale_before.md",
+      "category": [
+        "rationale"
+      ],
+      "length_class": "medium",
+      "gold_decision_count": 3,
+      "topics": [
+        "video_transcoding",
+        "assignment_upload_limit",
+        "live_chat_moderation"
+      ],
+      "risk_cases": [
+        "rationale_before",
+        "rationale_none",
+        "window",
+        "subjective_condition",
+        "false_positive"
+      ],
+      "char_count": 1392
+    },
+    {
+      "file": "v2_17_long_multi_game.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "long",
+      "gold_decision_count": 4,
+      "topics": [
+        "region_split",
+        "event_log_retention",
+        "anti_cheat",
+        "event_deploy_policy"
+      ],
+      "risk_cases": [
+        "reversal",
+        "metric_alias",
+        "window",
+        "subjective_condition",
+        "compound",
+        "unresolved",
+        "rationale_explicit",
+        "rationale_after",
+        "rationale_before",
+        "long_context"
+      ],
+      "char_count": 3078
+    },
+    {
+      "file": "v2_18_very_long_multi_fintech.md",
+      "category": [
+        "multi"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 5,
+      "topics": [
+        "settlement_batch",
+        "transfer_history_search",
+        "payee_name_verification",
+        "multi_currency_wallet",
+        "high_value_auth_threshold"
+      ],
+      "risk_cases": [
+        "long_context",
+        "reversal",
+        "unresolved",
+        "window",
+        "compound",
+        "subjective_condition",
+        "event",
+        "unit_conversion",
+        "rationale_before",
+        "rationale_after",
+        "rationale_none",
+        "noise"
+      ],
+      "char_count": 7071
+    },
+    {
+      "file": "v2_19_very_long_stt_iot.md",
+      "category": [
+        "stt_style"
+      ],
+      "length_class": "very_long",
+      "gold_decision_count": 4,
+      "topics": [
+        "ota_rollout",
+        "mqtt_broker",
+        "sensor_upload_interval",
+        "gen1_firmware_support"
+      ],
+      "risk_cases": [
+        "stt_style",
+        "long_context",
+        "unit_conversion",
+        "metric_alias",
+        "reversal",
+        "unresolved",
+        "window",
+        "subjective_condition",
+        "event",
+        "rationale_explicit",
+        "rationale_after"
+      ],
+      "char_count": 7305
+    },
+    {
+      "file": "v2_20_short_chat_market.md",
+      "category": [
+        "chat"
+      ],
+      "length_class": "short",
+      "gold_decision_count": 2,
+      "topics": [
+        "image_resize_servers",
+        "escrow_payment"
+      ],
+      "risk_cases": [
+        "false_positive",
+        "event",
+        "rationale_before",
+        "rationale_none"
+      ],
+      "char_count": 461
+    }
+  ]
+}

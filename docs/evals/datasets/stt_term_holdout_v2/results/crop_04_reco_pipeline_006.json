@@ -1,0 +1,199 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,520"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1520
+			},
+			"text": " The scan is a lot of the scan.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,180"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 180
+					},
+					"id": 440,
+					"p": 0.286748,
+					"t_dtw": -1
+				},
+				{
+					"text": " scan",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,420"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 420
+					},
+					"id": 11049,
+					"p": 0.99187,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 460
+					},
+					"id": 307,
+					"p": 0.992687,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 600
+					},
+					"id": 257,
+					"p": 0.917176,
+					"t_dtw": -1
+				},
+				{
+					"text": " lot",
+					"timestamps": {
+						"from": "00:00:00,690",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 690,
+						"to": 780
+					},
+					"id": 688,
+					"p": 0.987735,
+					"t_dtw": -1
+				},
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:00,900"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 900
+					},
+					"id": 295,
+					"p": 0.993744,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,900",
+						"to": "00:00:01,080"
+					},
+					"offsets": {
+						"from": 900,
+						"to": 1080
+					},
+					"id": 264,
+					"p": 0.998502,
+					"t_dtw": -1
+				},
+				{
+					"text": " scan",
+					"timestamps": {
+						"from": "00:00:01,080",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 1080,
+						"to": 1320
+					},
+					"id": 11049,
+					"p": 0.993354,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,320",
+						"to": "00:00:01,420"
+					},
+					"offsets": {
+						"from": 1320,
+						"to": 1420
+					},
+					"id": 13,
+					"p": 0.999939,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_76]",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1520
+					},
+					"id": 50441,
+					"p": 1,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+  "note": "FINAL TEST SET 원본(documents/gold)은 수정하지 않는다. 여기에는 gold 오류가 아닌 '자동 matcher의 판정 한계'만 사람이 검토해 기록한다. 보고서는 자동 점수와 조정 점수를 둘 다 표기한다.",
+  "gold_annotation_errors": [],
+  "matcher_adjudications": [
+    {
+      "file": "006_multi_data_platform.md",
+      "gold_decision": "Loki로 가고, 보관 기간은 14일로 하겠습니다",
+      "extracted_decision": "로그는 Loki에 14일간 보관한다.",
+      "auto": "FN 1 + FP 1 (문자열 유사도 < 0.5, evidence 포함 안 됨)",
+      "human": "같은 결정 (TP 1)",
+      "reason": "Loki 채택 + 14일 보관이라는 결정 내용이 동일. 추출문이 원문을 요약해 문자열 유사도만 낮음",
+      "fields_not_rescored": "이 쌍의 field-level(trigger·rationale 등)은 자동 채점 대상에서 빠진 상태 그대로 둔다"
+    }
+  ],
+  "fp_reviewed_not_gold_errors": [
+    {"file": "011_nodec_status_update.md", "why_fp_stands": "'푸시 알림은 지난 9월 회의에서 FCM 하나로 통일하기로 했었고' 등 과거 결정의 현황 설명. 이번 회의의 새 결정이 아님"},
+    {"file": "019_unresolved_cache.md", "why_fp_stands": "'Redis로 하나 더 띄우는 게 제일 무난하지 않을까요?' 질문형 제안, 이후 반론·미결"},
+    {"file": "010_nodec_brainstorm_ai.md", "why_fp_stands": "'오늘은 후보만 모으는 거니까요' — 브레인스토밍 후보 목록"},
+    {"file": "020_unresolved_search_engine.md", "why_fp_stands": "'검색 엔진은 오늘 결론 내기 어렵겠네요 ... PoC 해보고 그 결과 보고 정하죠' — PoC 진행은 작업 계획이며 검색 엔진 결정은 미결 (must_not_extract)"},
+    {"file": "021_unresolved_backup.md", "why_fp_stands": "추출 decision이 '오늘 결정은 없습니다.' (원문에 없는 문장, trigger null) — '결정 없음'을 결정 candidate로 저장"}
+  ]
+}

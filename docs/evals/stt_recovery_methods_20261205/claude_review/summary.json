@@ -1,0 +1,114 @@
+{
+ "generated": "2026-12-05",
+ "runs": {
+  "E1": 2,
+  "E2": 22
+ },
+ "all_return_codes_zero": true,
+ "E1_same_as_production_transcript": {
+  "full_db": true,
+  "full_ops": true
+ },
+ "E1_misrecognized_terms_min_p_percentile": [
+  [
+   "프로그레스",
+   "61.0s",
+   0.039
+  ],
+  [
+   "프로그레스",
+   "85.6s",
+   0.029
+  ],
+  [
+   "기터브",
+   "17.5s",
+   0.032
+  ],
+  [
+   "기터브",
+   "70.2s",
+   0.11
+  ],
+  [
+   "기터브",
+   "169.6s",
+   0.028
+  ]
+ ],
+ "E2_en_canonical_appeared": [
+  [
+   "일라스틱",
+   "183.5s",
+   "Well, then Elasticsearch"
+  ],
+  [
+   "기터브",
+   "17.5s",
+   "So GitHub Action"
+  ],
+  [
+   "기터브",
+   "169.6s",
+   "I'm going to go to Google and GitHub."
+  ]
+ ],
+ "E2_en_no_canonical": [
+  [
+   "프로그레스",
+   "61.0s",
+   "I'm not going to be a progress-key"
+  ],
+  [
+   "프로그레스",
+   "85.6s",
+   "I'm going to go over the top of the top."
+  ],
+  [
+   "레디스",
+   "99.1s",
+   "I was just a little bit of a story."
+  ],
+  [
+   "일라스틱",
+   "166.2s",
+   "MS."
+  ],
+  [
+   "기터브",
+   "70.2s",
+   "I'm going to go to the next one."
+  ]
+ ],
+ "E2_auto_canonical_appeared": [
+  [
+   "기터브",
+   "169.6s",
+   "지금 구글하고 github으로"
+  ]
+ ],
+ "E2_controls_tech_term_invented": 0,
+ "E2_controls": [
+  [
+   "사용자",
+   "But",
+   "어차피 나중에"
+  ],
+  [
+   "배포",
+   "I think it's a lot of people.",
+   "너무 또 그렇고"
+  ],
+  [
+   "기능",
+   "I'm going to use the MVP",
+   "지금 mbp 기능"
+  ]
+ ],
+ "limits": [
+  "같은 whisper 모델(독립 정답 아님)",
+  "청취 gold 없음 → 정확도/재현율 미측정",
+  "crop 경계는 whisper token 시간(근사) ±0.4s",
+  "대조군 3개뿐"
+ ]
+}

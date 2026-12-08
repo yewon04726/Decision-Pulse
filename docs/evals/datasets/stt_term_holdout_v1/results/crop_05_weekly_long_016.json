@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,600",
+				"to": "00:00:00,800"
+			},
+			"offsets": {
+				"from": 600,
+				"to": 800
+			},
+			"text": " Yes.",
+			"tokens": [
+				{
+					"text": " Yes",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,400"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 400
+					},
+					"id": 1079,
+					"p": 0.434938,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,700"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 700
+					},
+					"id": 13,
+					"p": 0.990021,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_40]",
+					"timestamps": {
+						"from": "00:00:00,800",
+						"to": "00:00:00,800"
+					},
+					"offsets": {
+						"from": 800,
+						"to": 800
+					},
+					"id": 50405,
+					"p": 0.989388,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

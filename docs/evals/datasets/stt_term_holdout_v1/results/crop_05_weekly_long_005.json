@@ -1,0 +1,269 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/yewon/models/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,120"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2120
+			},
+			"text": " is the \"Webbook\" of the \"Webbook\"",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " is",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 150
+					},
+					"id": 307,
+					"p": 0.315798,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,270"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 270
+					},
+					"id": 264,
+					"p": 0.408095,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:00,380",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 380,
+						"to": 440
+					},
+					"id": 503,
+					"p": 0.972066,
+					"t_dtw": -1
+				},
+				{
+					"text": "We",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,590"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 590
+					},
+					"id": 4360,
+					"p": 0.913293,
+					"t_dtw": -1
+				},
+				{
+					"text": "b",
+					"timestamps": {
+						"from": "00:00:00,590",
+						"to": "00:00:00,640"
+					},
+					"offsets": {
+						"from": 590,
+						"to": 640
+					},
+					"id": 65,
+					"p": 0.997223,
+					"t_dtw": -1
+				},
+				{
+					"text": "book",
+					"timestamps": {
+						"from": "00:00:00,850",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 850,
+						"to": 940
+					},
+					"id": 2939,
+					"p": 0.979361,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,030",
+						"to": "00:00:01,030"
+					},
+					"offsets": {
+						"from": 1030,
+						"to": 1030
+					},
+					"id": 1,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:01,080",
+						"to": "00:00:01,180"
+					},
+					"offsets": {
+						"from": 1080,
+						"to": 1180
+					},
+					"id": 295,
+					"p": 0.987956,
+					"t_dtw": -1
+				},
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:01,180",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1180,
+						"to": 1400
+					},
+					"id": 264,
+					"p": 0.997605,
+					"t_dtw": -1
+				},
+				{
+					"text": " \"",
+					"timestamps": {
+						"from": "00:00:01,400",
+						"to": "00:00:01,470"
+					},
+					"offsets": {
+						"from": 1400,
+						"to": 1470
+					},
+					"id": 503,
+					"p": 0.999489,
+					"t_dtw": -1
+				},
+				{
+					"text": "We",
+					"timestamps": {
+						"from": "00:00:01,470",
+						"to": "00:00:01,620"
+					},
+					"offsets": {
+						"from": 1470,
+						"to": 1620
+					},
+					"id": 4360,
+					"p": 0.999996,
+					"t_dtw": -1
+				},
+				{
+					"text": "b",
+					"timestamps": {
+						"from": "00:00:01,620",
+						"to": "00:00:01,690"
+					},
+					"offsets": {
+						"from": 1620,
+						"to": 1690
+					},
+					"id": 65,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "book",
+					"timestamps": {
+						"from": "00:00:01,690",
+						"to": "00:00:01,780"
+					},
+					"offsets": {
+						"from": 1690,
+						"to": 1780
+					},
+					"id": 2939,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": "\"",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:02,110"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 2110
+					},
+					"id": 1,
+					"p": 0.999992,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_106]",
+					"timestamps": {
+						"from": "00:00:02,120",
+						"to": "00:00:02,120"
+					},
+					"offsets": {
+						"from": 2120,
+						"to": 2120
+					},
+					"id": 50471,
+					"p": 0.851302,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

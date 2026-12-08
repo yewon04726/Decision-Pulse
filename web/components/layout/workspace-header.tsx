@@ -10,6 +10,7 @@ import { Brand } from "./brand";
 const NAV = [
   { href: "/overview", label: "Overview" },
   { href: "/decisions", label: "Decisions" },
+  { href: "/library", label: "결정 보관함" },
   { href: "/review", label: "Candidates" },
   { href: "/sources", label: "Sources" },
   { href: "/agent", label: "Ask Agent" },
